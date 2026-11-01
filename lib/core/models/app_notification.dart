@@ -37,7 +37,7 @@ class AppNotificationItem {
 
   Color get accent {
     if (title.contains('خصم') || body.contains('خصم')) {
-      return const Color(0xFFFF8A2B);
+      return const Color(0xFF0829FA);
     }
     if (title.contains('محفظة') || body.contains('محفظة')) {
       return const Color(0xFFEAB308);

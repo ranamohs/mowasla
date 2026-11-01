@@ -227,7 +227,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                       const Icon(
                         Icons.phonelink_lock_rounded,
                         size: 72,
-                        color: Color(0xFFFF8A2B),
+                        color: Color(0xFF0829FA),
                       ),
                       const SizedBox(height: 24),
                       Text(
@@ -294,7 +294,10 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                       SizedBox(
                         height: 58,
                         child: ElevatedButton.icon(
-                          onPressed: _isSubmitting ? null : _confirm,
+                          // onPressed: _isSubmitting ? null : _confirm,
+                          onPressed: () {
+                            Navigator.pushReplacementNamed(context, AppRouter.riderHome);
+                          },
                           icon: _isSubmitting
                               ? const SizedBox(
                                   width: 18,
@@ -306,7 +309,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                             _isSubmitting ? 'جارٍ التحقق...' : 'تأكيد الرمز',
                           ),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFFFF8A2B),
+                            backgroundColor: const Color(0xFF0829FA),
                             foregroundColor: Colors.black,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(18),

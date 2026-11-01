@@ -140,12 +140,12 @@ class _NewsPageState extends State<NewsPage> {
                     ),
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? const Color(0xFFFF8A2B)
+                          ? const Color(0xFF0829FA)
                           : const Color(0xFF181818),
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
                         color: isSelected
-                            ? const Color(0xFFFF8A2B)
+                            ? const Color(0xFF0829FA)
                             : const Color(0xFF2A2A2A),
                       ),
                     ),
@@ -281,7 +281,7 @@ class _NewsArticleCard extends StatelessWidget {
                     alignment: Alignment.center,
                     child: Icon(
                       article.icon,
-                      color: const Color(0xFFFF8A2B),
+                      color: const Color(0xFF0829FA),
                       size: 68,
                     ),
                   ),
@@ -300,7 +300,7 @@ class _NewsArticleCard extends StatelessWidget {
                       child: Text(
                         article.category,
                         style: const TextStyle(
-                          color: Color(0xFFFF8A2B),
+                          color: Color(0xFF0829FA),
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                         ),
@@ -348,7 +348,7 @@ class _NewsArticleCard extends StatelessWidget {
                       );
                     },
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFFFF8A2B),
+                      backgroundColor: const Color(0xFF0829FA),
                       foregroundColor: Colors.black,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(

@@ -94,7 +94,7 @@ class _TripHistoryPageState extends State<TripHistoryPage> {
                           child: Text(
                             ride['status'].toString(),
                             style: const TextStyle(
-                              color: Color(0xFFFF8A2B),
+                              color: Color(0xFF0829FA),
                               fontWeight: FontWeight.w800,
                             ),
                           ),

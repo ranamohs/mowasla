@@ -515,7 +515,7 @@ class _HomeTabState extends State<_HomeTab> {
           title: const Text(
             'مواصلة',
             style: TextStyle(
-              color: Color(0xFFFF8A2B),
+              color: Color(0xFF0829FA),
               fontSize: 26,
               fontWeight: FontWeight.w800,
             ),
@@ -546,7 +546,7 @@ class _HomeTabState extends State<_HomeTab> {
           decoration: BoxDecoration(
             color: const Color(0xFF161616),
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0x22FF8A2B)),
+            border: Border.all(color: const Color(0xFF0829FA)),
           ),
           child: Row(
             children: [
@@ -580,7 +580,7 @@ class _HomeTabState extends State<_HomeTab> {
           child: Text(
             'نوع المركبة',
             style: TextStyle(
-              color: Color(0xFFFF8A2B),
+              color: Color(0xFF0829FA),
               fontSize: 18,
               fontWeight: FontWeight.w700,
             ),
@@ -614,7 +614,7 @@ class _HomeTabState extends State<_HomeTab> {
           child: Text(
             'طريقة الدفع',
             style: TextStyle(
-              color: Color(0xFFFF8A2B),
+              color: Color(0xFF0829FA),
               fontSize: 18,
               fontWeight: FontWeight.w700,
             ),
@@ -695,14 +695,14 @@ class _HomeTabState extends State<_HomeTab> {
                 _isCalculatingRouteDistance
                     ? Icons.sync_rounded
                     : Icons.route_rounded,
-                color: const Color(0xFFFF8A2B),
+                color: const Color(0xFF0829FA),
                 size: 16,
               ),
               const SizedBox(width: 5),
               Text(
                 '${_isCalculatingRouteDistance ? 'جارٍ حساب مسافة الطريق: ' : 'مسافة الطريق: '}${_distanceToDestinationKm! < 1.0 ? '${(_distanceToDestinationKm! * 1000).round()} م' : '${_distanceToDestinationKm!.toStringAsFixed(1)} كم'}',
                 style: const TextStyle(
-                  color: Color(0xFFFF8A2B),
+                  color: Color(0xFF0829FA),
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                 ),
@@ -800,7 +800,7 @@ class _HomeTabState extends State<_HomeTab> {
         duration: const Duration(milliseconds: 220),
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFFFF8A2B) : Colors.transparent,
+          color: selected ? const Color(0xFF0829FA) : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Text(
@@ -827,11 +827,11 @@ class _HomeTabState extends State<_HomeTab> {
         duration: const Duration(milliseconds: 220),
         padding: const EdgeInsets.symmetric(vertical: 22),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFF2A1708) : const Color(0xFF181818),
+          color: selected ? const Color(0xFF0829FA) : const Color(0xFF181818),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: selected
-                ? const Color(0xFFFF8A2B)
+                ? const Color(0xFF0829FA)
                 : const Color(0xFF2A2A2A),
           ),
         ),
@@ -841,7 +841,7 @@ class _HomeTabState extends State<_HomeTab> {
               icon,
               size: 30,
               color: selected
-                  ? const Color(0xFFFF8A2B)
+                  ? const Color(0xFFFFFFFF)
                   : const Color(0xFF7C7C7C),
             ),
             const SizedBox(height: 10),
@@ -874,11 +874,11 @@ class _HomeTabState extends State<_HomeTab> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: selected
-                  ? const Color(0xFFFF8A2B)
+                  ? const Color(0xFF0829FA)
                   : const Color(0xFF232323),
               border: Border.all(
                 color: selected
-                    ? const Color(0xFFFF8A2B)
+                    ? const Color(0xFF0829FA)
                     : const Color(0xFF4B4B4B),
               ),
             ),
@@ -902,7 +902,7 @@ class _HomeTabState extends State<_HomeTab> {
       decoration: BoxDecoration(
         color: const Color(0xFF1B1B1B),
         shape: BoxShape.circle,
-        border: Border.all(color: const Color(0x22FF8A2B)),
+        border: Border.all(color: const Color(0xFF314CFD)),
       ),
       child: Icon(icon, color: Colors.white, size: 22),
     );
@@ -938,7 +938,7 @@ class _LocationInput extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(icon, color: const Color(0xFFFF8A2B)),
+              Icon(icon, color: const Color(0xFF0829FA)),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -959,7 +959,7 @@ class _LocationInput extends StatelessWidget {
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
                     valueColor: AlwaysStoppedAnimation<Color>(
-                      Color(0xFFFF8A2B),
+                      Color(0xFF0829FA),
                     ),
                   ),
                 ),
@@ -994,7 +994,7 @@ class _EditableLocationInput extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(icon, color: const Color(0xFFFF8A2B)),
+          Icon(icon, color: const Color(0xFF0829FA)),
           const SizedBox(width: 10),
           Expanded(
             child: TextField(

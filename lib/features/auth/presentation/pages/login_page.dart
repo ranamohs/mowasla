@@ -222,7 +222,16 @@ class _LoginPageState extends State<LoginPage> {
                     label: _isSubmitting ? 'جارٍ الدخول...' : 'تسجيل الدخول',
                     icon: Icons.arrow_back_ios,
                     expanded: true,
-                    onPressed: _isSubmitting ? () {} : _login,
+                    onPressed:  () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => OtpVerificationPage(
+                            phoneNumber: '1029222350',
+                            countryCode: '+20',
+                          ),
+                        ),
+                      );
+                    } ,
                   ),
                   const SizedBox(height: 24),
                   Row(

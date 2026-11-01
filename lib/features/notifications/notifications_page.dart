@@ -101,12 +101,12 @@ class _NotificationsPageState extends State<NotificationsPage> {
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF332400), Color(0xFF141414)],
+                  colors: [Color(0xFF020A40), Color(0xFF141414)],
                   begin: Alignment.topRight,
                   end: Alignment.bottomLeft,
                 ),
                 borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: const Color(0x22FF8A2B)),
+                border: Border.all(color: const Color(0xFF566BF4)),
               ),
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -115,7 +115,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                     'آخر التنبيهات عندك',
                     textAlign: TextAlign.right,
                     style: TextStyle(
-                      color: Color(0xFFFF8A2B),
+                      color: Color(0xFF0829FA),
                       fontSize: 26,
                       fontWeight: FontWeight.w900,
                     ),

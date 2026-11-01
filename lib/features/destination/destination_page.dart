@@ -370,7 +370,7 @@ class _DestinationHeader extends StatelessWidget {
           const Text(
             'مواصلة',
             style: TextStyle(
-              color: Color(0xFFFF8A2B),
+              color: Color(0xFF0829FA),
               fontSize: 24,
               fontWeight: FontWeight.w900,
             ),
@@ -436,7 +436,7 @@ class _SearchBar extends StatelessWidget {
               onTap: onSearchTap,
               child: const Icon(
                 Icons.search_rounded,
-                color: Color(0xFFFF8A2B),
+                color: Color(0xFF0829FA),
               ),
             ),
           ),
@@ -455,7 +455,7 @@ class _NearbyBanner extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFFFF8A2B), Color(0xFFE57A1D)],
+          colors: [Color(0xFF0829FA), Color(0xFFE57A1D)],
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
         ),
@@ -652,7 +652,7 @@ class _CategoryCard extends StatelessWidget {
             children: [
               Icon(
                 icon,
-                color: const Color(0xFFFF8A2B),
+                color: const Color(0xFF0829FA),
                 size: 30,
               ),
               const SizedBox(height: 16),
@@ -713,7 +713,7 @@ class _SearchResultsList extends StatelessWidget {
               children: [
                 const Icon(
                   Icons.location_on_rounded,
-                  color: Color(0xFFFF8A2B),
+                  color: Color(0xFF0829FA),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -917,7 +917,7 @@ class _CategoryPlacesPageState extends State<_CategoryPlacesPage> {
                   child: Text(
                     'تأكيد (${_selectedPlaces.length})',
                     style: const TextStyle(
-                      color: Color(0xFFFF8A2B),
+                      color: Color(0xFF0829FA),
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -973,7 +973,7 @@ class _CategoryPlacesPageState extends State<_CategoryPlacesPage> {
                                   borderRadius: BorderRadius.circular(18),
                                   border: Border.all(
                                     color: isSelected
-                                        ? const Color(0xFFFF8A2B)
+                                        ? const Color(0xFF0829FA)
                                         : const Color(0xFF2A2A2A),
                                   ),
                                 ),
@@ -992,7 +992,7 @@ class _CategoryPlacesPageState extends State<_CategoryPlacesPage> {
                                     ],
                                     const Icon(
                                       Icons.location_on_rounded,
-                                      color: Color(0xFFFF8A2B),
+                                      color: Color(0xFF0829FA),
                                     ),
                                     const SizedBox(width: 12),
                                     Expanded(
@@ -1515,13 +1515,13 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
                                       height: 18,
                                       child: CircularProgressIndicator(
                                         strokeWidth: 2,
-                                        color: Color(0xFFFF8A2B),
+                                        color: Color(0xFF0829FA),
                                       ),
                                     ),
                                   )
                                 : const Icon(
                                     Icons.search_rounded,
-                                    color: Color(0xFFFF8A2B),
+                                    color: Color(0xFF0829FA),
                                   ),
                           ),
                         ),
@@ -1568,7 +1568,7 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
                                 ),
                                 trailing: const Icon(
                                   Icons.location_on_rounded,
-                                  color: Color(0xFFFF8A2B),
+                                  color: Color(0xFF0829FA),
                                 ),
                                 onTap: () => _selectSearchResult(result),
                               );

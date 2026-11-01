@@ -228,10 +228,10 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             gradient: const LinearGradient(
-                              colors: [Color(0xFFFF8A2B), Color(0xFFD46A17)],
+                              colors: [Color(0xFF0829FA), Color(0xFFD46A17)],
                             ),
                             border: Border.all(
-                              color: const Color(0xFFFF8A2B),
+                              color: const Color(0xFF0829FA),
                               width: 2,
                             ),
                           ),
@@ -257,7 +257,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                               width: 34,
                               height: 34,
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFF8A2B),
+                                color: const Color(0xFF0829FA),
                                 shape: BoxShape.circle,
                                 border: Border.all(
                                   color: Colors.black,
@@ -332,7 +332,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                     child: Text(
                       'النوع',
                       style: TextStyle(
-                        color: Color(0xFFFF8A2B),
+                        color: Color(0xFF0829FA),
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                       ),
@@ -372,7 +372,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                     child: ElevatedButton(
                       onPressed: _isSaving ? null : _saveProfile,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFFF8A2B),
+                        backgroundColor: const Color(0xFF0829FA),
                         foregroundColor: Colors.black,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -427,7 +427,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
         Text(
           label,
           style: const TextStyle(
-            color: Color(0xFFFF8A2B),
+            color: Color(0xFF0829FA),
             fontSize: 14,
             fontWeight: FontWeight.w700,
           ),
@@ -460,7 +460,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
               ),
               prefixIcon: Icon(
                 icon,
-                color: const Color(0xFFFF8A2B),
+                color: const Color(0xFF0829FA),
               ),
             ),
           ),
@@ -491,10 +491,10 @@ class _GenderButton extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFFFF8A2B) : const Color(0xFF181818),
+          color: selected ? const Color(0xFF0829FA) : const Color(0xFF181818),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: selected ? const Color(0xFFFF8A2B) : const Color(0xFF2A2A2A),
+            color: selected ? const Color(0xFF0829FA) : const Color(0xFF2A2A2A),
           ),
         ),
         child: Row(

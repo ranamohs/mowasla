@@ -203,7 +203,7 @@ class _WalletPageState extends State<WalletPage> {
                 Container(
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFF8A2B),
+                    color: const Color(0xFF0829FA),
                     borderRadius: BorderRadius.circular(24),
                   ),
                   child: Column(
@@ -346,7 +346,7 @@ class _WalletPageState extends State<WalletPage> {
                       hintStyle: TextStyle(color: Color(0xFF757575)),
                       suffixIcon: Icon(
                         Icons.payments_rounded,
-                        color: Color(0xFFFF8A2B),
+                        color: Color(0xFF0829FA),
                       ),
                       border: InputBorder.none,
                       contentPadding: EdgeInsets.symmetric(
@@ -378,7 +378,7 @@ class _WalletPageState extends State<WalletPage> {
                       border: Border.all(
                         color: _receiptImage == null
                             ? const Color(0xFF2A2A2A)
-                            : const Color(0xFFFF8A2B),
+                            : const Color(0xFF0829FA),
                       ),
                     ),
                     child: _receiptImage == null
@@ -386,7 +386,7 @@ class _WalletPageState extends State<WalletPage> {
                             children: [
                               Icon(
                                 Icons.camera_alt_rounded,
-                                color: Color(0xFFFF8A2B),
+                                color: Color(0xFF0829FA),
                               ),
                               SizedBox(width: 10),
                               Expanded(
@@ -419,7 +419,7 @@ class _WalletPageState extends State<WalletPage> {
                   child: ElevatedButton(
                     onPressed: _isSubmitting ? null : _addFunds,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFFF8A2B),
+                      backgroundColor: const Color(0xFF0829FA),
                       foregroundColor: Colors.black,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(18),
@@ -471,7 +471,7 @@ class _WalletMethodTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
             color: isSelected
-                ? const Color(0xFFFF8A2B)
+                ? const Color(0xFF0829FA)
                 : const Color(0xFF2A2A2A),
           ),
         ),
@@ -479,7 +479,7 @@ class _WalletMethodTile extends StatelessWidget {
           children: [
             Icon(
               icon,
-              color: isSelected ? const Color(0xFFFF8A2B) : Colors.white70,
+              color: isSelected ? const Color(0xFF0829FA) : Colors.white70,
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -491,7 +491,7 @@ class _WalletMethodTile extends StatelessWidget {
                     textAlign: TextAlign.right,
                     style: TextStyle(
                       color: isSelected
-                          ? const Color(0xFFFF8A2B)
+                          ? const Color(0xFF0829FA)
                           : Colors.white,
                       fontSize: 16,
                       fontWeight: FontWeight.w800,

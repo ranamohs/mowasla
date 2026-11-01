@@ -74,7 +74,7 @@ class NewsDetailsPage extends StatelessWidget {
                       alignment: Alignment.center,
                       child: Icon(
                         article.icon,
-                        color: const Color(0xFFFF8A2B),
+                        color: const Color(0xFF0829FA),
                         size: 78,
                       ),
                     ),
@@ -94,7 +94,7 @@ class NewsDetailsPage extends StatelessWidget {
                 article.category,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  color: Color(0xFFFF8A2B),
+                  color: Color(0xFF0829FA),
                   fontWeight: FontWeight.w700,
                 ),
               ),

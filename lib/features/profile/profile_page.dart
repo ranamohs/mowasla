@@ -190,9 +190,9 @@ class _ProfileCard extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: const LinearGradient(
-                  colors: [Color(0xFFFF8A2B), Color(0xFFE0761E)],
+                  colors: [Color(0xFF081775), Color(0xFF0829FA)],
                 ),
-                border: Border.all(color: const Color(0xFFFF8A2B), width: 2),
+                border: Border.all(color: const Color(0xFF0829FA), width: 2),
               ),
               child: Padding(
                 padding: const EdgeInsets.all(4),
@@ -210,7 +210,7 @@ class _ProfileCard extends StatelessWidget {
                       : const Icon(
                           Icons.person_rounded,
                           size: 52,
-                          color: Color(0xFF7B5730),
+                          color: Color(0xFF0829FA),
                         ),
                 ),
               ),
@@ -231,7 +231,7 @@ class _ProfileCard extends StatelessWidget {
                   width: 28,
                   height: 28,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFF8A2B),
+                    color: const Color(0xFF0829FA),
                     shape: BoxShape.circle,
                     border: Border.all(color: Colors.black, width: 2),
                   ),
@@ -277,12 +277,12 @@ class _ProfileCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFFFFA347), Color(0xFFFF8A2B)],
+                colors: [Color(0xFF081775), Color(0xFF0829FA)],
               ),
               borderRadius: BorderRadius.circular(30),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFFFF8A2B).withValues(alpha: 0.18),
+                  color: const Color(0xFF0829FA).withValues(alpha: 0.18),
                   blurRadius: 18,
                 ),
               ],
@@ -292,14 +292,14 @@ class _ProfileCard extends StatelessWidget {
               children: [
                 const Icon(
                   Icons.account_balance_wallet_rounded,
-                  color: Colors.black,
+                  color: Colors.white,
                   size: 18,
                 ),
                 const SizedBox(width: 8),
                 Text(
                   '${profileState.walletBalance.toStringAsFixed(2)} جنيه',
                   style: const TextStyle(
-                    color: Colors.black,
+                    color: Colors.white,
                     fontWeight: FontWeight.w800,
                     fontSize: 13,
                   ),
@@ -362,7 +362,7 @@ class _ProfileMetricCard extends StatelessWidget {
           Text(
             value,
             style: const TextStyle(
-              color: Color(0xFFFF8A2B),
+              color: Color(0xFF0829FA),
               fontSize: 20,
               fontWeight: FontWeight.w800,
             ),
@@ -456,7 +456,7 @@ class _SettingsTile extends StatelessWidget {
         child: Row(
           children: [
             const Icon(
-              Icons.arrow_forward_ios_rounded,
+              Icons.arrow_back_ios_rounded,
               color: Color(0xFF666666),
               size: 14,
             ),
@@ -482,7 +482,7 @@ class _SettingsTile extends StatelessWidget {
               ),
               child: Icon(
                 item.icon,
-                color: const Color(0xFFFF8A2B),
+                color: const Color(0xFF0829FA),
                 size: 17,
               ),
             ),
@@ -602,7 +602,7 @@ class _SettingsTile extends StatelessWidget {
                 Navigator.of(dialogContext).pop(true);
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFFF8A2B),
+                backgroundColor: const Color(0xFF0829FA),
                 foregroundColor: Colors.black,
                 elevation: 0,
               ),
@@ -726,7 +726,7 @@ class _LogoutButton extends StatelessWidget {
                 Navigator.of(dialogContext).pop(true);
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFFF8A2B),
+                backgroundColor: const Color(0xFF0829FA),
                 foregroundColor: Colors.black,
                 elevation: 0,
               ),
@@ -819,7 +819,7 @@ class _RatingDialogState extends State<_RatingDialog> {
                     Icons.star_rounded,
                     size: 34,
                     color: starNumber <= _selectedRating
-                        ? const Color(0xFFFF8A2B)
+                        ? const Color(0xFF0829FA)
                         : const Color(0xFF555555),
                   ),
                 ),
@@ -835,7 +835,7 @@ class _RatingDialogState extends State<_RatingDialog> {
             Navigator.of(context).pop();
           },
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFFF8A2B),
+            backgroundColor: const Color(0xFF0829FA),
             foregroundColor: Colors.black,
             elevation: 0,
           ),
@@ -953,7 +953,7 @@ class _RemoteInfoDialogState extends State<_RemoteInfoDialog> {
             Navigator.of(context).pop();
           },
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFFF8A2B),
+            backgroundColor: const Color(0xFF0829FA),
             foregroundColor: Colors.black,
             elevation: 0,
           ),
@@ -1005,7 +1005,7 @@ class _ContactInfoTile extends StatelessWidget {
           children: [
             Icon(
               icon,
-              color: const Color(0xFFFF8A2B),
+              color: const Color(0xFF0829FA),
               size: 18,
             ),
             const SizedBox(width: 12),
@@ -1094,7 +1094,7 @@ class _NivexFooter extends StatelessWidget {
             child: const Text(
               'Nivex',
               style: TextStyle(
-                color: Color(0xFFFF8A2B),
+                color: Color(0xFF0829FA),
                 fontSize: 13,
                 fontWeight: FontWeight.w800,
               ),

@@ -49,7 +49,7 @@ class RiderBottomNavBar extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? const Color(0xFFFF8A2B)
+                        ? const Color(0xFF0829FA)
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(18),
                   ),
@@ -63,7 +63,7 @@ class RiderBottomNavBar extends StatelessWidget {
                           item.icon,
                           size: 20,
                           color:
-                              isSelected ? Colors.black : const Color(0xFFFF8A2B),
+                              isSelected ? Colors.black : const Color(0xFF0829FA),
                         ),
                         const SizedBox(height: 4),
                         Text(
