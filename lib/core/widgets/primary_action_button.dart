@@ -19,8 +19,8 @@ class PrimaryActionButton extends StatelessWidget {
     final button = FilledButton(
       onPressed: onPressed,
       style: FilledButton.styleFrom(
-        backgroundColor: const Color(0xFFFF8A2B),
-        foregroundColor: Colors.black,
+        backgroundColor: const Color(0xFF0000FF),
+        foregroundColor: Colors.white,
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
       ),

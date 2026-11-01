@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../app/router/app_router.dart';
 import '../../core/constants/app_assets.dart';
 import '../../core/network/api_client.dart';
+import '../../core/theme/app_theme.dart';
 import '../auth/data/rider_session_store.dart';
 import '../profile/profile_state.dart';
 
@@ -108,7 +109,7 @@ class _SplashPageState extends State<SplashPage>
                 child: Text(
                   'جاري التحميل...',
                   style: textTheme.bodyLarge?.copyWith(
-                    color: const Color(0xFFE7C15A),
+                    color: const Color(0xFFFFFEFE),
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -121,9 +122,9 @@ class _SplashPageState extends State<SplashPage>
                     value: _controller.value,
                     minHeight: 6,
                     borderRadius: BorderRadius.circular(20),
-                    backgroundColor: const Color(0xFF3C3210),
+                    backgroundColor: const Color(0xFFFFFEFE),
                     valueColor: const AlwaysStoppedAnimation<Color>(
-                      Color(0xFFFF8A2B),
+                      Color(0xFF0000FF),
                     ),
                   );
                 },
@@ -133,14 +134,14 @@ class _SplashPageState extends State<SplashPage>
                 'تجربه نقل فاخره في انتظارك',
                 textAlign: TextAlign.center,
                 style: textTheme.bodyMedium?.copyWith(
-                  color: const Color(0xFF8C7841),
+                  color: const Color(0xFFFFFEFE),
                 ),
               ),
               const SizedBox(height: 20),
               Text(
                 '© 2026 Mowsla',
                 style: textTheme.bodyMedium?.copyWith(
-                  color: const Color(0xFF6D5D32),
+                  color: const Color(0xFFFFFEFE),
                 ),
               ),
             ],

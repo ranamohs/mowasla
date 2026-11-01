@@ -127,11 +127,11 @@ class _LoginPageState extends State<LoginPage> {
                       width: 74,
                       height: 74,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFF8A2B),
+                        color: const Color(0xFF0000FF),
                         borderRadius: BorderRadius.circular(22),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFFFF8A2B).withValues(alpha: 0.18),
+                            color: const Color(0xFF0000FF).withValues(alpha: 0.18),
                             blurRadius: 24,
                             spreadRadius: 2,
                           ),
@@ -139,7 +139,7 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       child: const Icon(
                         Icons.directions_car_filled_rounded,
-                        color: Colors.black,
+                        color: Colors.white,
                         size: 34,
                       ),
                     ),
@@ -156,7 +156,7 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         TextSpan(
                           text: 'مواصلة',
-                          style: TextStyle(color: Color(0xFFFF8A2B)),
+                          style: TextStyle(color: Color(0xFF0000FF)),
                         ),
                       ],
                     ),
@@ -211,7 +211,7 @@ class _LoginPageState extends State<LoginPage> {
                       const SizedBox(width: 10),
                       const Icon(
                         Icons.info_rounded,
-                        color: Color(0xFFFF8A2B),
+                        color: Color(0xFF0058FF),
                         size: 16,
                       ),
                     ],
@@ -220,7 +220,7 @@ class _LoginPageState extends State<LoginPage> {
                   const Spacer(),
                   PrimaryActionButton(
                     label: _isSubmitting ? 'جارٍ الدخول...' : 'تسجيل الدخول',
-                    icon: Icons.send_rounded,
+                    icon: Icons.arrow_back_ios,
                     expanded: true,
                     onPressed: _isSubmitting ? () {} : _login,
                   ),
@@ -280,7 +280,7 @@ class _FieldLabel extends StatelessWidget {
       child: Text(
         label,
         style: const TextStyle(
-          color: Color(0xFFFF8A2B),
+          color: Color(0xFF0000FF),
           fontWeight: FontWeight.w700,
         ),
       ),
@@ -321,7 +321,7 @@ class _InputBox extends StatelessWidget {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: Color(0x55FF8A2B)),
+          borderSide: const BorderSide(color: Color(0xFF0058FF)),
         ),
       ),
     );
@@ -370,7 +370,7 @@ class _CodeField extends StatelessWidget {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: Color(0x55FF8A2B)),
+          borderSide: const BorderSide(color: Color(0xFF0058FF)),
         ),
       ),
     );

@@ -1,19 +1,21 @@
 ﻿import 'package:flutter/material.dart';
 
 class AppTheme {
-  static const Color _primary = Color(0xFFFF8A2B);
-  static const Color _secondary = Color(0xFFFFD54F);
+  static const Color _primary = Color(0xFF0058FF);
+  static const Color _secondary = Color(0xFF0000FF);
   static const Color _surface = Color(0xFF141414);
   static const Color _surfaceHigh = Color(0xFF1D1D1D);
   static const Color _background = Color(0xFF050505);
   static const Color _textPrimary = Color(0xFFFFF4CC);
-  static const Color _textSecondary = Color(0xFFE0B84B);
+  static const Color _textSecondary = Color(0xFF0080FF);
 
   static ThemeData get darkTheme {
     final colorScheme = ColorScheme.fromSeed(
       seedColor: _primary,
       primary: _primary,
       secondary: _secondary,
+      tertiary: _textPrimary,
+      tertiaryContainer: _textSecondary,
       surface: _surface,
       brightness: Brightness.dark,
     );

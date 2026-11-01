@@ -29,7 +29,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       title: 'احجز مشوارك في ثواني',
       subtitle: 'اختر وجهتك وحدد نوع السيارة اللي يناسبك بسهولة ولمسة واحدة فقط',
       buttonLabel: 'متابعة',
-      icon: Icons.chevron_right_rounded,
+      icon: Icons.arrow_forward_rounded,
     ),
     _OnboardingItem(
       imagePath: AppAssets.onboardingThree,
@@ -86,8 +86,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       child: const Text(
                         'تخطي',
                         style: TextStyle(
-                          color: Color(0xFFE7C15A),
-                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF0000FF),
+                          fontWeight: FontWeight.bold,
+                          fontSize: 20,
                         ),
                       ),
                     ),
@@ -149,7 +150,7 @@ class _OnboardingSlide extends StatelessWidget {
             width: double.infinity,
             constraints: const BoxConstraints(maxHeight: 360),
             decoration: BoxDecoration(
-              color: const Color(0xFFE8DED0),
+              color: const Color(0xFFFFFFFF),
               borderRadius: BorderRadius.circular(28),
             ),
             clipBehavior: Clip.antiAlias,
@@ -162,6 +163,7 @@ class _OnboardingSlide extends StatelessWidget {
             style: textTheme.headlineMedium?.copyWith(
               fontSize: 30,
               fontWeight: FontWeight.w900,
+              color: const Color(0xFFFFFFFF),
             ),
           ),
           const SizedBox(height: 14),
@@ -200,12 +202,12 @@ class _BrandHeader extends StatelessWidget {
           width: 34,
           height: 34,
           decoration: BoxDecoration(
-            color: const Color(0xFFFF8A2B),
+            color: const Color(0xFF0000FF),
             borderRadius: BorderRadius.circular(12),
           ),
           child: const Icon(
             Icons.directions_car_filled_rounded,
-            color: Colors.black,
+            color: Colors.white,
             size: 18,
           ),
         ),
@@ -238,8 +240,8 @@ class _PageIndicator extends StatelessWidget {
             height: 8,
             decoration: BoxDecoration(
               color: isActive
-                  ? const Color(0xFFFF8A2B)
-                  : const Color(0xFF3F320F),
+                  ? const Color(0xFF0000FF)
+                  : const Color(0xFFFFFEFE),
               borderRadius: BorderRadius.circular(20),
             ),
           ),
