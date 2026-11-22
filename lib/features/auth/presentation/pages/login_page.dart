@@ -56,10 +56,7 @@ class _LoginPageState extends State<LoginPage> {
     try {
       final result = await _apiClient.post(
         _isRegister ? '/rider/register' : '/rider/login',
-        body: {
-          'phone': phone,
-          'password': _passwordController.text,
-        },
+        body: {'phone': phone, 'password': _passwordController.text},
       );
       final token = result['token'];
       final user = result['user'];
@@ -70,15 +67,14 @@ class _LoginPageState extends State<LoginPage> {
       await RiderSessionStore.save(token: token, user: userData);
       ProfileState.instance.updateFromApi(userData);
       if (!mounted) return;
-      Navigator.of(context).pushNamedAndRemoveUntil(
-        AppRouter.riderHome,
-            (route) => false,
-      );
+      Navigator.of(
+        context,
+      ).pushNamedAndRemoveUntil(AppRouter.initialLocation, (route) => false);
     } on ApiException catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error.message)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(error.message)));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -206,7 +202,9 @@ class _LoginPageState extends State<LoginPage> {
                         ? 'أنشئ حسابك باستخدام رقم الهاتف وكلمة المرور'
                         : 'أدخل رقم الهاتف وكلمة المرور لتسجيل الدخول',
                     textAlign: TextAlign.right,
-                    style: textTheme.bodyMedium?.copyWith(color: AppTheme.mutedText),
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: AppTheme.mutedText,
+                    ),
                   ),
                   const SizedBox(height: 28),
                   _label('رقم الهاتف'),
@@ -231,11 +229,14 @@ class _LoginPageState extends State<LoginPage> {
                           textDirection: TextDirection.ltr,
                           textAlign: TextAlign.left,
                           inputFormatters: [
-                            FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
+                            FilteringTextInputFormatter.allow(
+                              RegExp(r'[0-9+]'),
+                            ),
                             LengthLimitingTextInputFormatter(15),
                           ],
                           decoration: _inputDecoration('01XXXXXXXXX'),
-                          validator: (value) => _normalizePhone(value ?? '') == null
+                          validator: (value) =>
+                              _normalizePhone(value ?? '') == null
                               ? 'أدخل رقم هاتف مصري صحيح'
                               : null,
                         ),
@@ -254,16 +255,22 @@ class _LoginPageState extends State<LoginPage> {
                     decoration: _inputDecoration(
                       'كلمة المرور',
                       suffix: IconButton(
-                        onPressed: () => setState(() => _passwordVisible = !_passwordVisible),
+                        onPressed: () => setState(
+                          () => _passwordVisible = !_passwordVisible,
+                        ),
                         icon: Icon(
-                          _passwordVisible ? Icons.visibility_off : Icons.visibility,
+                          _passwordVisible
+                              ? Icons.visibility_off
+                              : Icons.visibility,
                           color: AppTheme.primary,
                         ),
                       ),
                     ),
                     validator: (value) {
-                      if (value == null || value.isEmpty) return 'أدخل كلمة المرور';
-                      if (_isRegister && (value.length < 8 || value.length > 128)) {
+                      if (value == null || value.isEmpty)
+                        return 'أدخل كلمة المرور';
+                      if (_isRegister &&
+                          (value.length < 8 || value.length > 128)) {
                         return 'كلمة المرور يجب أن تكون من 8 إلى 128 حرفًا';
                       }
                       return null;
@@ -286,16 +293,19 @@ class _LoginPageState extends State<LoginPage> {
                         'أعد كتابة كلمة المرور',
                         suffix: IconButton(
                           onPressed: () => setState(
-                                () => _confirmationVisible = !_confirmationVisible,
+                            () => _confirmationVisible = !_confirmationVisible,
                           ),
                           icon: Icon(
-                            _confirmationVisible ? Icons.visibility_off : Icons.visibility,
+                            _confirmationVisible
+                                ? Icons.visibility_off
+                                : Icons.visibility,
                             color: AppTheme.primary,
                           ),
                         ),
                       ),
                       validator: (value) {
-                        if (value == null || value.isEmpty) return 'أكّد كلمة المرور';
+                        if (value == null || value.isEmpty)
+                          return 'أكّد كلمة المرور';
                         if (value != _passwordController.text) {
                           return 'كلمتا المرور غير متطابقتين';
                         }
