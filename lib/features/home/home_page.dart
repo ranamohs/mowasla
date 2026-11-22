@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 
+import '../../core/theme/app_theme.dart';
 import '../../core/models/driver_offer.dart';
 import '../../core/models/place.dart';
 import '../../core/models/ride_summary.dart';
@@ -538,7 +539,7 @@ class _HomeTabState extends State<_HomeTab> {
           title: const Text(
             'مواصلة',
             style: TextStyle(
-              color: Color(0xFF0829FA),
+              color: AppTheme.primary,
               fontSize: 26,
               fontWeight: FontWeight.w800,
             ),
@@ -567,9 +568,9 @@ class _HomeTabState extends State<_HomeTab> {
         Container(
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
-            color: const Color(0xFF161616),
+            color: AppTheme.surface,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0xFF0829FA)),
+            border: Border.all(color: AppTheme.primary),
           ),
           child: Row(
             children: [
@@ -603,7 +604,7 @@ class _HomeTabState extends State<_HomeTab> {
           child: Text(
             'نوع المركبة',
             style: TextStyle(
-              color: Color(0xFF0829FA),
+              color: AppTheme.primary,
               fontSize: 18,
               fontWeight: FontWeight.w700,
             ),
@@ -637,7 +638,7 @@ class _HomeTabState extends State<_HomeTab> {
           child: Text(
             'طريقة الدفع',
             style: TextStyle(
-              color: Color(0xFF0829FA),
+              color: AppTheme.primary,
               fontSize: 18,
               fontWeight: FontWeight.w700,
             ),
@@ -718,14 +719,14 @@ class _HomeTabState extends State<_HomeTab> {
                 _isCalculatingRouteDistance
                     ? Icons.sync_rounded
                     : Icons.route_rounded,
-                color: const Color(0xFF0829FA),
+                color: AppTheme.primary,
                 size: 16,
               ),
               const SizedBox(width: 5),
               Text(
                 '${_isCalculatingRouteDistance ? 'جارٍ حساب مسافة الطريق: ' : 'مسافة الطريق: '}${_distanceToDestinationKm! < 1.0 ? '${(_distanceToDestinationKm! * 1000).round()} م' : '${_distanceToDestinationKm!.toStringAsFixed(1)} كم'}',
                 style: const TextStyle(
-                  color: Color(0xFF0829FA),
+                  color: AppTheme.primary,
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                 ),
@@ -738,9 +739,9 @@ class _HomeTabState extends State<_HomeTab> {
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: const Color(0xFF181818),
+              color: AppTheme.surface,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFF2A2A2A)),
+              border: Border.all(color: AppTheme.outline),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -748,7 +749,7 @@ class _HomeTabState extends State<_HomeTab> {
                 Text(
                   'المحطات المختارة (${_selectedDestinations.length})',
                   style: const TextStyle(
-                    color: Colors.red,
+                    color: AppTheme.error,
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
                   ),
@@ -765,7 +766,7 @@ class _HomeTabState extends State<_HomeTab> {
                           onTap: () => _removeDestinationAt(index),
                           child: const Icon(
                             Icons.close_rounded,
-                            color: Colors.white54,
+                            color: AppTheme.mutedText,
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -774,7 +775,7 @@ class _HomeTabState extends State<_HomeTab> {
                             '${index + 1}. ${place.name}',
                             textAlign: TextAlign.right,
                             style: const TextStyle(
-                              color: Colors.white,
+                              color: AppTheme.text,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -823,14 +824,14 @@ class _HomeTabState extends State<_HomeTab> {
         duration: const Duration(milliseconds: 220),
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFF0829FA) : Colors.transparent,
+          color: selected ? AppTheme.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Text(
           label,
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: selected ? Colors.black : const Color(0xFFB7B7B7),
+            color: selected ? Colors.white : AppTheme.mutedText,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -850,12 +851,12 @@ class _HomeTabState extends State<_HomeTab> {
         duration: const Duration(milliseconds: 220),
         padding: const EdgeInsets.symmetric(vertical: 22),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFF0829FA) : const Color(0xFF181818),
+          color: selected ? AppTheme.accent : AppTheme.surface,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: selected
-                ? const Color(0xFF0829FA)
-                : const Color(0xFF2A2A2A),
+                ? AppTheme.primary
+                : AppTheme.outline,
           ),
         ),
         child: Column(
@@ -864,14 +865,14 @@ class _HomeTabState extends State<_HomeTab> {
               icon,
               size: 30,
               color: selected
-                  ? Colors.red
-                  : const Color(0xFF7C7C7C),
+                  ? AppTheme.primary
+                  : AppTheme.mutedText,
             ),
             const SizedBox(height: 10),
             Text(
               label,
               style: TextStyle(
-                color: selected ? Colors.red : const Color(0xFFB7B7B7),
+                color: selected ? AppTheme.primary : AppTheme.mutedText,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -897,11 +898,11 @@ class _HomeTabState extends State<_HomeTab> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: selected
-                  ? const Color(0xFF0829FA)
-                  : const Color(0xFF232323),
+                  ? AppTheme.primary
+                  : AppTheme.subtleSurface,
               border: Border.all(
                 color: selected
-                    ? const Color(0xFF0829FA)
+                    ? AppTheme.primary
                     : const Color(0xFF4B4B4B),
               ),
             ),
@@ -910,7 +911,7 @@ class _HomeTabState extends State<_HomeTab> {
           Text(
             label,
             style: TextStyle(
-              color: Colors.red.withValues(alpha: selected ? 1 : 0.7),
+              color: selected ? AppTheme.primary : AppTheme.mutedText,
             ),
           ),
         ],
@@ -955,13 +956,13 @@ class _LocationInput extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 18),
           decoration: BoxDecoration(
-            color: const Color(0xFF181818),
+            color: AppTheme.surface,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0xFF2A2A2A)),
+            border: Border.all(color: AppTheme.outline),
           ),
           child: Row(
             children: [
-              Icon(icon, color: const Color(0xFF0829FA)),
+              Icon(icon, color: AppTheme.primary),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -969,7 +970,7 @@ class _LocationInput extends StatelessWidget {
                   textAlign: TextAlign.right,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: Color(0xFF7E7E7E),
+                    color: AppTheme.mutedText,
                     fontSize: 16,
                   ),
                 ),
@@ -982,7 +983,7 @@ class _LocationInput extends StatelessWidget {
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
                     valueColor: AlwaysStoppedAnimation<Color>(
-                      Color(0xFF0829FA),
+                      AppTheme.primary,
                     ),
                   ),
                 ),
@@ -1011,23 +1012,23 @@ class _EditableLocationInput extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
       decoration: BoxDecoration(
-        color: const Color(0xFF181818),
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFF2A2A2A)),
+        border: Border.all(color: AppTheme.outline),
       ),
       child: Row(
         children: [
-          Icon(icon, color: const Color(0xFF0829FA)),
+          Icon(icon, color: AppTheme.primary),
           const SizedBox(width: 10),
           Expanded(
             child: TextField(
               controller: controller,
               textAlign: TextAlign.right,
-              style: const TextStyle(color: Colors.red, fontSize: 16),
+              style: const TextStyle(color: AppTheme.error, fontSize: 16),
               decoration: InputDecoration(
                 hintText: hint,
                 hintStyle: const TextStyle(
-                  color: Color(0xFF7E7E7E),
+                  color: AppTheme.mutedText,
                   fontSize: 16,
                 ),
                 border: InputBorder.none,

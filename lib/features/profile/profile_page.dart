@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/theme/app_theme.dart';
 import '../../app/router/app_router.dart';
 import '../../core/models/app_settings.dart';
 import '../../core/network/api_client.dart';
@@ -39,7 +40,7 @@ class _ProfilePageState extends State<ProfilePage> {
     try {
       final response = await _apiClient.get('/rides/history', token: token);
       final rides =
-          (response['rides'] as List<dynamic>).cast<Map<String, dynamic>>();
+      (response['rides'] as List<dynamic>).cast<Map<String, dynamic>>();
       final completedRideCount =
           rides.where((ride) => ride['status'] == 'completed').length;
 
@@ -144,7 +145,7 @@ class _ProfileHeader extends StatelessWidget {
       title: const Text(
         'الملف الشخصي',
         style: TextStyle(
-          color: Colors.white,
+          color: AppTheme.text,
           fontSize: 20,
           fontWeight: FontWeight.w800,
         ),
@@ -155,13 +156,13 @@ class _ProfileHeader extends StatelessWidget {
           height: 38,
           margin: const EdgeInsetsDirectional.only(end: 6),
           decoration: BoxDecoration(
-            color: const Color(0xFF171717),
+            color: AppTheme.surface,
             shape: BoxShape.circle,
-            border: Border.all(color: const Color(0x22FF8A2B)),
+            border: Border.all(color: AppTheme.outline),
           ),
           child: const Icon(
             Icons.arrow_forward_ios_rounded,
-            color: Colors.white,
+            color: AppTheme.text,
             size: 16,
           ),
         ),
@@ -190,9 +191,9 @@ class _ProfileCard extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF081775), Color(0xFF0829FA)],
+                  colors: [AppTheme.accent, AppTheme.surface],
                 ),
-                border: Border.all(color: const Color(0xFF0829FA), width: 2),
+                border: Border.all(color: AppTheme.primary, width: 2),
               ),
               child: Padding(
                 padding: const EdgeInsets.all(4),
@@ -204,14 +205,14 @@ class _ProfileCard extends StatelessWidget {
                   clipBehavior: Clip.antiAlias,
                   child: imageFile != null && imageFile.existsSync()
                       ? Image.file(
-                          imageFile,
-                          fit: BoxFit.cover,
-                        )
+                    imageFile,
+                    fit: BoxFit.cover,
+                  )
                       : const Icon(
-                          Icons.person_rounded,
-                          size: 52,
-                          color: Color(0xFF0829FA),
-                        ),
+                    Icons.person_rounded,
+                    size: 52,
+                    color: AppTheme.primary,
+                  ),
                 ),
               ),
             ),
@@ -231,14 +232,14 @@ class _ProfileCard extends StatelessWidget {
                   width: 28,
                   height: 28,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0829FA),
+                    color: AppTheme.primary,
                     shape: BoxShape.circle,
-                    border: Border.all(color: Colors.black, width: 2),
+                    border: Border.all(color: AppTheme.surface, width: 2),
                   ),
                   child: const Icon(
                     Icons.edit_rounded,
                     size: 14,
-                    color: Colors.black,
+                    color: Colors.white,
                   ),
                 ),
               ),
@@ -249,7 +250,7 @@ class _ProfileCard extends StatelessWidget {
         Text(
           profileState.name,
           style: const TextStyle(
-            color: Colors.white,
+            color: AppTheme.text,
             fontSize: 22,
             fontWeight: FontWeight.w800,
           ),
@@ -258,7 +259,7 @@ class _ProfileCard extends StatelessWidget {
         Text(
           profileState.phone,
           style: const TextStyle(
-            color: Color(0xFF8A8A8A),
+            color: AppTheme.mutedText,
             fontSize: 13,
             fontWeight: FontWeight.w600,
           ),
@@ -277,12 +278,12 @@ class _ProfileCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFF081775), Color(0xFF0829FA)],
+                colors: [AppTheme.accent, AppTheme.surface],
               ),
               borderRadius: BorderRadius.circular(30),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF0829FA).withValues(alpha: 0.18),
+                  color: AppTheme.primary.withValues(alpha: 0.18),
                   blurRadius: 18,
                 ),
               ],
@@ -292,14 +293,14 @@ class _ProfileCard extends StatelessWidget {
               children: [
                 const Icon(
                   Icons.account_balance_wallet_rounded,
-                  color: Colors.white,
+                  color: AppTheme.text,
                   size: 18,
                 ),
                 const SizedBox(width: 8),
                 Text(
                   '${profileState.walletBalance.toStringAsFixed(2)} جنيه',
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppTheme.text,
                     fontWeight: FontWeight.w800,
                     fontSize: 13,
                   ),
@@ -353,16 +354,16 @@ class _ProfileMetricCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFF171717),
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFF232323)),
+        border: Border.all(color: AppTheme.outline),
       ),
       child: Column(
         children: [
           Text(
             value,
             style: const TextStyle(
-              color: Color(0xFF0829FA),
+              color: AppTheme.primary,
               fontSize: 20,
               fontWeight: FontWeight.w800,
             ),
@@ -372,7 +373,7 @@ class _ProfileMetricCard extends StatelessWidget {
             label,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              color: Color(0xFF8A8A8A),
+              color: AppTheme.mutedText,
               fontSize: 12,
               fontWeight: FontWeight.w600,
             ),
@@ -395,7 +396,7 @@ class _SectionLabel extends StatelessWidget {
       child: Text(
         title,
         style: const TextStyle(
-          color: Color(0xFF7A7A7A),
+          color: AppTheme.mutedText,
           fontSize: 12,
           fontWeight: FontWeight.w700,
         ),
@@ -415,9 +416,9 @@ class _SettingsGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF191919),
+        color: AppTheme.subtleSurface,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFF232323)),
+        border: Border.all(color: AppTheme.outline),
       ),
       child: Column(
         children: List.generate(items.length, (index) {
@@ -429,7 +430,7 @@ class _SettingsGroup extends StatelessWidget {
                 const Divider(
                   height: 1,
                   thickness: 1,
-                  color: Color(0xFF242424),
+                  color: AppTheme.subtleSurface,
                 ),
             ],
           );
@@ -466,7 +467,7 @@ class _SettingsTile extends StatelessWidget {
                 item.title,
                 textAlign: TextAlign.right,
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: AppTheme.text,
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                 ),
@@ -477,12 +478,12 @@ class _SettingsTile extends StatelessWidget {
               width: 28,
               height: 28,
               decoration: BoxDecoration(
-                color: const Color(0x22FF8A2B),
+                color: AppTheme.accent,
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Icon(
                 item.icon,
-                color: const Color(0xFF0829FA),
+                color: AppTheme.primary,
                 size: 17,
               ),
             ),
@@ -561,16 +562,16 @@ class _SettingsTile extends StatelessWidget {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          backgroundColor: const Color(0xFF171717),
+          backgroundColor: AppTheme.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
-            side: const BorderSide(color: Color(0xFF2A2A2A)),
+            side: const BorderSide(color: AppTheme.outline),
           ),
           title: const Text(
             'إعدادات الإشعارات',
             textAlign: TextAlign.right,
             style: TextStyle(
-              color: Colors.white,
+              color: AppTheme.text,
               fontSize: 18,
               fontWeight: FontWeight.w800,
             ),
@@ -579,7 +580,7 @@ class _SettingsTile extends StatelessWidget {
             'هل تريد السماح بالإشعارات؟',
             textAlign: TextAlign.right,
             style: TextStyle(
-              color: Color(0xFFBDBDBD),
+              color: AppTheme.mutedText,
               fontSize: 14,
             ),
           ),
@@ -592,7 +593,7 @@ class _SettingsTile extends StatelessWidget {
               child: const Text(
                 'رفض',
                 style: TextStyle(
-                  color: Color(0xFFFF6A6A),
+                  color: AppTheme.error,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -602,8 +603,8 @@ class _SettingsTile extends StatelessWidget {
                 Navigator.of(dialogContext).pop(true);
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF0829FA),
-                foregroundColor: Colors.black,
+                backgroundColor: AppTheme.primary,
+                foregroundColor: Colors.white,
                 elevation: 0,
               ),
               child: const Text(
@@ -651,15 +652,15 @@ class _LogoutButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         decoration: BoxDecoration(
-          color: const Color(0xFF260909),
+          color: const Color(0xFFFFF1F2),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFF4A1010)),
+          border: Border.all(color: const Color(0xFFF4C4CA)),
         ),
         child: const Row(
           children: [
             Icon(
               Icons.logout_rounded,
-              color: Color(0xFFFF6A6A),
+              color: AppTheme.error,
               size: 20,
             ),
             SizedBox(width: 10),
@@ -668,7 +669,7 @@ class _LogoutButton extends StatelessWidget {
                 'تسجيل الخروج',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Color(0xFFFF6A6A),
+                  color: AppTheme.error,
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
                 ),
@@ -685,16 +686,16 @@ class _LogoutButton extends StatelessWidget {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          backgroundColor: const Color(0xFF171717),
+          backgroundColor: AppTheme.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
-            side: const BorderSide(color: Color(0xFF2A2A2A)),
+            side: const BorderSide(color: AppTheme.outline),
           ),
           title: const Text(
             'تسجيل الخروج',
             textAlign: TextAlign.right,
             style: TextStyle(
-              color: Colors.white,
+              color: AppTheme.text,
               fontSize: 18,
               fontWeight: FontWeight.w800,
             ),
@@ -703,7 +704,7 @@ class _LogoutButton extends StatelessWidget {
             'أنت متأكد أنك عاوز تطلع؟',
             textAlign: TextAlign.right,
             style: TextStyle(
-              color: Color(0xFFBDBDBD),
+              color: AppTheme.mutedText,
               fontSize: 14,
             ),
           ),
@@ -716,7 +717,7 @@ class _LogoutButton extends StatelessWidget {
               child: const Text(
                 'لا',
                 style: TextStyle(
-                  color: Colors.white70,
+                  color: AppTheme.mutedText,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -726,8 +727,8 @@ class _LogoutButton extends StatelessWidget {
                 Navigator.of(dialogContext).pop(true);
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF0829FA),
-                foregroundColor: Colors.black,
+                backgroundColor: AppTheme.primary,
+                foregroundColor: Colors.white,
                 elevation: 0,
               ),
               child: const Text(
@@ -751,7 +752,7 @@ class _LogoutButton extends StatelessWidget {
 
     Navigator.of(context).pushNamedAndRemoveUntil(
       AppRouter.login,
-      (route) => false,
+          (route) => false,
     );
   }
 }
@@ -775,16 +776,16 @@ class _RatingDialogState extends State<_RatingDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      backgroundColor: const Color(0xFF171717),
+      backgroundColor: AppTheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: Color(0xFF2A2A2A)),
+        side: const BorderSide(color: AppTheme.outline),
       ),
       title: Text(
         widget.title,
         textAlign: TextAlign.right,
         style: const TextStyle(
-          color: Colors.white,
+          color: AppTheme.text,
           fontSize: 18,
           fontWeight: FontWeight.w800,
         ),
@@ -797,7 +798,7 @@ class _RatingDialogState extends State<_RatingDialog> {
             widget.description,
             textAlign: TextAlign.right,
             style: const TextStyle(
-              color: Color(0xFFBDBDBD),
+              color: AppTheme.mutedText,
               fontSize: 14,
             ),
           ),
@@ -819,7 +820,7 @@ class _RatingDialogState extends State<_RatingDialog> {
                     Icons.star_rounded,
                     size: 34,
                     color: starNumber <= _selectedRating
-                        ? const Color(0xFF0829FA)
+                        ? AppTheme.primary
                         : const Color(0xFF555555),
                   ),
                 ),
@@ -835,8 +836,8 @@ class _RatingDialogState extends State<_RatingDialog> {
             Navigator.of(context).pop();
           },
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF0829FA),
-            foregroundColor: Colors.black,
+            backgroundColor: AppTheme.primary,
+            foregroundColor: Colors.white,
             elevation: 0,
           ),
           child: const Text(
@@ -874,17 +875,17 @@ class _RemoteInfoDialogState extends State<_RemoteInfoDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      backgroundColor: const Color(0xFF171717),
+      backgroundColor: AppTheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: Color(0xFF2A2A2A)),
+        side: const BorderSide(color: AppTheme.outline),
       ),
       title: Text(
         widget.mode == _RemoteInfoMode.aboutApp ? 'عن التطبيق' : 'تواصل معنا',
         textAlign: TextAlign.right,
       ),
       titleTextStyle: const TextStyle(
-        color: Colors.white,
+        color: AppTheme.text,
         fontSize: 18,
         fontWeight: FontWeight.w800,
       ),
@@ -904,7 +905,7 @@ class _RemoteInfoDialogState extends State<_RemoteInfoDialog> {
               'تعذر تحميل البيانات من السيرفر.',
               textAlign: TextAlign.right,
               style: TextStyle(
-                color: Color(0xFFBDBDBD),
+                color: AppTheme.mutedText,
                 fontSize: 14,
               ),
             );
@@ -920,7 +921,7 @@ class _RemoteInfoDialogState extends State<_RemoteInfoDialog> {
                   settings.aboutApp,
                   textAlign: TextAlign.right,
                   style: const TextStyle(
-                    color: Color(0xFFBDBDBD),
+                    color: AppTheme.mutedText,
                     fontSize: 14,
                     height: 1.7,
                   ),
@@ -953,8 +954,8 @@ class _RemoteInfoDialogState extends State<_RemoteInfoDialog> {
             Navigator.of(context).pop();
           },
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF0829FA),
-            foregroundColor: Colors.black,
+            backgroundColor: AppTheme.primary,
+            foregroundColor: Colors.white,
             elevation: 0,
           ),
           child: const Text(
@@ -997,15 +998,15 @@ class _ContactInfoTile extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         decoration: BoxDecoration(
-          color: const Color(0xFF202020),
+          color: AppTheme.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFF2A2A2A)),
+          border: Border.all(color: AppTheme.outline),
         ),
         child: Row(
           children: [
             Icon(
               icon,
-              color: const Color(0xFF0829FA),
+              color: AppTheme.primary,
               size: 18,
             ),
             const SizedBox(width: 12),
@@ -1017,7 +1018,7 @@ class _ContactInfoTile extends StatelessWidget {
                     label,
                     textAlign: TextAlign.right,
                     style: const TextStyle(
-                      color: Color(0xFF8F8F8F),
+                      color: AppTheme.mutedText,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                     ),
@@ -1027,7 +1028,7 @@ class _ContactInfoTile extends StatelessWidget {
                     value,
                     textAlign: TextAlign.right,
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: AppTheme.text,
                       fontSize: 14,
                       fontWeight: FontWeight.w800,
                     ),
@@ -1044,16 +1045,16 @@ class _ContactInfoTile extends StatelessWidget {
 
 class _SettingsItemData {
   const _SettingsItemData(
-    this.title,
-    this.icon, {
-    this.opensAccountSettings = false,
-    this.opensNotifications = false,
-    this.opensTripHistory = false,
-    this.opensCompanyRating = false,
-    this.opensAboutApp = false,
-    this.opensAppRating = false,
-    this.opensContactUs = false,
-  });
+      this.title,
+      this.icon, {
+        this.opensAccountSettings = false,
+        this.opensNotifications = false,
+        this.opensTripHistory = false,
+        this.opensCompanyRating = false,
+        this.opensAboutApp = false,
+        this.opensAppRating = false,
+        this.opensContactUs = false,
+      });
 
   final String title;
   final IconData icon;
@@ -1084,7 +1085,7 @@ class _NivexFooter extends StatelessWidget {
           const Text(
             'صنع من خلال ',
             style: TextStyle(
-              color: Color(0xFF7A7A7A),
+              color: AppTheme.mutedText,
               fontSize: 13,
               fontWeight: FontWeight.w600,
             ),
@@ -1094,7 +1095,7 @@ class _NivexFooter extends StatelessWidget {
             child: const Text(
               'Nivex',
               style: TextStyle(
-                color: Color(0xFF0829FA),
+                color: AppTheme.primary,
                 fontSize: 13,
                 fontWeight: FontWeight.w800,
               ),

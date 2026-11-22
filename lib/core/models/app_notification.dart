@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_theme.dart';
+
 class AppNotificationItem {
   const AppNotificationItem({
     required this.id,
@@ -37,11 +39,11 @@ class AppNotificationItem {
 
   Color get accent {
     if (title.contains('خصم') || body.contains('خصم')) {
-      return const Color(0xFF0829FA);
+      return AppTheme.primary;
     }
     if (title.contains('محفظة') || body.contains('محفظة')) {
-      return const Color(0xFFEAB308);
+      return AppTheme.warning;
     }
-    return const Color(0xFFF59E0B);
+    return const Color(0xFF9A4600);
   }
 }

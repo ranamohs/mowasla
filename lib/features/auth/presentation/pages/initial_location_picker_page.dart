@@ -6,6 +6,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../../../core/theme/app_theme.dart';
 import '../../../../app/router/app_router.dart';
 import '../../../../core/widgets/primary_action_button.dart';
 import '../../data/rider_session_store.dart';
@@ -217,14 +218,14 @@ class _InitialLocationPickerPageState extends State<InitialLocationPickerPage> {
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.black87,
+                        color: AppTheme.accent,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: const Color(0xFF0829FA)),
+                        border: Border.all(color: AppTheme.primary),
                       ),
                       child: const Text(
                         'حرك الخريطة لاختيار موقعك',
                         style: TextStyle(
-                          color: Colors.white,
+                          color: AppTheme.text,
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
                         ),
@@ -234,7 +235,7 @@ class _InitialLocationPickerPageState extends State<InitialLocationPickerPage> {
                     const Icon(
                       Icons.location_pin,
                       size: 48,
-                      color: Color(0xFF0829FA),
+                      color: AppTheme.primary,
                     ),
                   ],
                 ),
@@ -245,7 +246,7 @@ class _InitialLocationPickerPageState extends State<InitialLocationPickerPage> {
               bottom: 180,
               child: FloatingActionButton(
                 mini: true,
-                backgroundColor: const Color(0xFF181818),
+                backgroundColor: AppTheme.surface,
                 onPressed: _isLoadingCurrentLocation
                     ? null
                     : _fetchCurrentLocation,
@@ -255,12 +256,12 @@ class _InitialLocationPickerPageState extends State<InitialLocationPickerPage> {
                   height: 20,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: Color(0xFF0829FA),
+                    color: AppTheme.primary,
                   ),
                 )
                     : const Icon(
                   Icons.my_location_rounded,
-                  color: Color(0xFF0829FA),
+                  color: AppTheme.primary,
                 ),
               ),
             ),
@@ -271,7 +272,7 @@ class _InitialLocationPickerPageState extends State<InitialLocationPickerPage> {
               child: Container(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 30),
                 decoration: const BoxDecoration(
-                  color:Colors.white,
+                  color: AppTheme.surface,
                   borderRadius: BorderRadius.vertical(
                     top: Radius.circular(24),
                   ),
@@ -291,7 +292,7 @@ class _InitialLocationPickerPageState extends State<InitialLocationPickerPage> {
                       children: [
                         const Icon(
                           Icons.place_rounded,
-                          color: Color(0xFF0829FA),
+                          color: AppTheme.primary,
                           size: 26,
                         ),
                         const SizedBox(width: 10),
@@ -304,14 +305,14 @@ class _InitialLocationPickerPageState extends State<InitialLocationPickerPage> {
                                 height: 14,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
-                                  color: Color(0xFF0829FA),
+                                  color: AppTheme.primary,
                                 ),
                               ),
                               SizedBox(width: 8),
                               Text(
                                 'جارٍ جلب العنوان...',
                                 style: TextStyle(
-                                  color: Colors.white70,
+                                  color: AppTheme.mutedText,
                                   fontSize: 14,
                                 ),
                               ),

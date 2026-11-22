@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_theme.dart';
 import '../../core/network/api_client.dart';
 import '../auth/data/rider_session_store.dart';
 
@@ -50,9 +51,9 @@ class _TripHistoryPageState extends State<TripHistoryPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppTheme.background,
       appBar: AppBar(
-        backgroundColor: Colors.black,
+        backgroundColor: AppTheme.background,
         surfaceTintColor: Colors.transparent,
         centerTitle: true,
         title: const Text('سجل طلباتك'),
@@ -67,57 +68,57 @@ class _TripHistoryPageState extends State<TripHistoryPage> {
             else if (_errorMessage != null)
               Center(child: Text(_errorMessage!))
             else if (_rides.isEmpty)
-              const Center(child: Text('لا توجد رحلات بعد'))
-            else
-              ..._rides.map(
-                (ride) => Padding(
-                  padding: const EdgeInsets.only(bottom: 14),
-                  child: Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF171717),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFF262626)),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 6,
+                const Center(child: Text('لا توجد رحلات بعد'))
+              else
+                ..._rides.map(
+                      (ride) => Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: AppTheme.surface,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: AppTheme.outline),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppTheme.accent,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text(
+                              ride['status'].toString(),
+                              style: const TextStyle(
+                                color: AppTheme.primary,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
                           ),
-                          decoration: BoxDecoration(
-                            color: const Color(0x22FF8A2B),
-                            borderRadius: BorderRadius.circular(20),
+                          const SizedBox(height: 12),
+                          Text(
+                            'من ${ride['pickup_name']} إلى ${ride['destination_name']}',
+                            textAlign: TextAlign.right,
+                            style: const TextStyle(color: AppTheme.text),
                           ),
-                          child: Text(
-                            ride['status'].toString(),
+                          const SizedBox(height: 10),
+                          Text(
+                            '${(ride['estimated_fare'] as num).toStringAsFixed(0)} جنيه',
                             style: const TextStyle(
-                              color: Color(0xFF0829FA),
+                              color: AppTheme.text,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          'من ${ride['pickup_name']} إلى ${ride['destination_name']}',
-                          textAlign: TextAlign.right,
-                          style: const TextStyle(color: Colors.white),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          '${(ride['estimated_fare'] as num).toStringAsFixed(0)} جنيه',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
           ],
         ),
       ),

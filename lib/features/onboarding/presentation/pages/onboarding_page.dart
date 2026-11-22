@@ -1,5 +1,7 @@
 ﻿import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_theme.dart';
+
 import '../../../../app/router/app_router.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/widgets/primary_action_button.dart';
@@ -86,7 +88,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       child: const Text(
                         'تخطي',
                         style: TextStyle(
-                          color: Color(0xFF0000FF),
+                          color: AppTheme.primary,
                           fontWeight: FontWeight.bold,
                           fontSize: 20,
                         ),
@@ -150,7 +152,7 @@ class _OnboardingSlide extends StatelessWidget {
             width: double.infinity,
             constraints: const BoxConstraints(maxHeight: 360),
             decoration: BoxDecoration(
-              color: const Color(0xFF0829FA),
+              color: AppTheme.primary,
               borderRadius: BorderRadius.circular(28),
             ),
             clipBehavior: Clip.antiAlias,
@@ -163,7 +165,7 @@ class _OnboardingSlide extends StatelessWidget {
             style: textTheme.headlineMedium?.copyWith(
               fontSize: 30,
               fontWeight: FontWeight.w900,
-              color: const Color(0xFF0829FA),
+              color: AppTheme.primary,
             ),
           ),
           const SizedBox(height: 14),
@@ -171,7 +173,7 @@ class _OnboardingSlide extends StatelessWidget {
             item.subtitle,
             textAlign: TextAlign.center,
             style: textTheme.bodyLarge?.copyWith(
-              color: const Color(0xFFB3B3B3),
+              color: AppTheme.mutedText,
               height: 1.6,
             ),
           ),
@@ -192,7 +194,7 @@ class _BrandHeader extends StatelessWidget {
         const Text(
           'مواصلة',
           style: TextStyle(
-            color: const Color(0xFF0000FF),
+            color: AppTheme.primary,
             fontSize: 24,
             fontWeight: FontWeight.w800,
           ),
@@ -202,7 +204,7 @@ class _BrandHeader extends StatelessWidget {
           width: 34,
           height: 34,
           decoration: BoxDecoration(
-            color: const Color(0xFF0000FF),
+            color: AppTheme.primary,
             borderRadius: BorderRadius.circular(12),
           ),
           child: const Icon(
@@ -240,8 +242,8 @@ class _PageIndicator extends StatelessWidget {
             height: 8,
             decoration: BoxDecoration(
               color: isActive
-                  ? const Color(0xFF0000FF)
-                  : const Color(0xFFB3B3B3),
+                  ? AppTheme.primary
+                  : AppTheme.mutedText,
               borderRadius: BorderRadius.circular(20),
             ),
           ),

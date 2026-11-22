@@ -1,109 +1,124 @@
 ﻿import 'package:flutter/material.dart';
 
 class AppTheme {
-  static const Color _primary = Color(0xFF0058FF);
-  static const Color _secondary = Color(0xFF0000FF);
-  static const Color _surface = Color(0xFFFFFFFF);
-  static const Color _surfaceHigh = Color(0xFF1D1D1D);
-  static const Color _background = Color(0xFFFFFFFF);
-  static const Color _textPrimary = Color(0xFFFFF4CC);
-  static const Color _textSecondary = Color(0xFF0080FF);
+  static const primary = Color(0xFF2946D3);
+  static const background = Color(0xFFF6F8FC);
+  static const surface = Colors.white;
+  static const subtleSurface = Color(0xFFEDF1F7);
+  static const accent = Color(0xFFE7EDFF);
+  static const outline = Color(0xFFD3DBE8);
+  static const text = Color(0xFF182235);
+  static const mutedText = Color(0xFF526078);
+  static const warning = Color(0xFF865600);
+  static const error = Color(0xFFB42337);
 
-  static ThemeData get darkTheme {
+  static ThemeData get lightTheme {
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: _primary,
-      primary: _primary,
-      secondary: _secondary,
-      tertiary: _textPrimary,
-      tertiaryContainer: _textSecondary,
-      surface: _surface,
-      brightness: Brightness.dark,
+      seedColor: primary,
+      primary: primary,
+      onPrimary: Colors.white,
+      primaryContainer: accent,
+      onPrimaryContainer: text,
+      surface: surface,
+      onSurface: text,
+      onSurfaceVariant: mutedText,
+      outlineVariant: outline,
+      error: error,
+      brightness: Brightness.light,
     );
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: _background,
-      dividerColor: Colors.white12,
+      scaffoldBackgroundColor: background,
+      dividerColor: outline,
       textTheme: const TextTheme(
         headlineLarge: TextStyle(
           fontSize: 34,
           height: 1.1,
           fontWeight: FontWeight.w800,
-          color: _textPrimary,
+          color: text,
         ),
         headlineMedium: TextStyle(
           fontSize: 24,
           height: 1.2,
           fontWeight: FontWeight.w700,
-          color: _textPrimary,
+          color: text,
         ),
         titleLarge: TextStyle(
           fontSize: 20,
           fontWeight: FontWeight.w700,
-          color: _textPrimary,
+          color: text,
         ),
         bodyLarge: TextStyle(
           fontSize: 16,
           height: 1.4,
-          color: Color(0xFFE7D69C),
+          color: text,
         ),
         bodyMedium: TextStyle(
           fontSize: 14,
           height: 1.4,
-          color: _textSecondary,
+          color: mutedText,
         ),
       ),
       appBarTheme: const AppBarTheme(
         surfaceTintColor: Colors.transparent,
-        backgroundColor: Colors.transparent,
+        backgroundColor: background,
+        foregroundColor: text,
       ),
-      iconTheme: const IconThemeData(color: _primary),
+      inputDecorationTheme: const InputDecorationTheme(
+        hintStyle: TextStyle(color: mutedText),
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: surface,
+        modalBackgroundColor: surface,
+      ),
+      iconTheme: const IconThemeData(color: primary),
       cardTheme: CardThemeData(
-        color: _surfaceHigh,
+        color: surface,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(28),
-          side: const BorderSide(color: Color(0x22FF8A2B)),
+          side: const BorderSide(color: outline),
         ),
       ),
       chipTheme: ChipThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         side: BorderSide.none,
-        selectedColor: _primary,
-        backgroundColor: _surfaceHigh,
+        selectedColor: accent,
+        backgroundColor: surface,
         labelStyle: const TextStyle(
           fontWeight: FontWeight.w600,
-          color: _textPrimary,
+          color: text,
         ),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       ),
-      dividerTheme: const DividerThemeData(color: Colors.white12),
+      dividerTheme: const DividerThemeData(color: outline),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: _surfaceHigh,
-        contentTextStyle: const TextStyle(color: _textPrimary),
+        backgroundColor: surface,
+        contentTextStyle: const TextStyle(color: text),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         behavior: SnackBarBehavior.floating,
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: _textPrimary,
-          side: const BorderSide(color: Color(0x55FF8A2B)),
+          foregroundColor: text,
+          side: const BorderSide(color: outline),
         ),
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return _primary;
+            return primary;
           }
-          return Colors.white70;
+          return mutedText;
         }),
         trackColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return _primary.withValues(alpha: 0.4);
+            return primary.withValues(alpha: 0.4);
           }
-          return Colors.white24;
+          return subtleSurface;
         }),
       ),
     );

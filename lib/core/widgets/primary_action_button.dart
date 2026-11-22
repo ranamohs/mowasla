@@ -1,5 +1,7 @@
 ﻿import 'package:flutter/material.dart';
 
+import '../theme/app_theme.dart';
+
 class PrimaryActionButton extends StatelessWidget {
   const PrimaryActionButton({
     super.key,
@@ -19,7 +21,7 @@ class PrimaryActionButton extends StatelessWidget {
     final button = FilledButton(
       onPressed: onPressed,
       style: FilledButton.styleFrom(
-        backgroundColor: const Color(0xFF0000FF),
+        backgroundColor: AppTheme.primary,
         foregroundColor: Colors.white,
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),

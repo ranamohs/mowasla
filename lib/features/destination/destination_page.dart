@@ -5,6 +5,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../core/theme/app_theme.dart';
 import '../../core/config/app_config.dart';
 import '../../core/models/place.dart';
 import '../../core/network/api_client.dart';
@@ -208,7 +209,7 @@ class _DestinationBrowserPageState extends State<DestinationBrowserPage> {
           multiSelect: widget.multiSelect,
           initialSelectedPlaces: _selectedPlaces,
           center:
-              widget.scope == 'inside' ? _fayoumCenter : _fayoumOutsideCenter,
+          widget.scope == 'inside' ? _fayoumCenter : _fayoumOutsideCenter,
         ),
       ),
     );
@@ -249,7 +250,7 @@ class _DestinationBrowserPageState extends State<DestinationBrowserPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF020202),
+      backgroundColor: AppTheme.background,
       body: SafeArea(
         child: Column(
           children: [
@@ -280,7 +281,7 @@ class _DestinationBrowserPageState extends State<DestinationBrowserPage> {
                     child: Text(
                       'تريد الذهاب إلى مكان آخر؟',
                       style: TextStyle(
-                        color: Colors.white,
+                        color: AppTheme.text,
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                       ),
@@ -324,7 +325,7 @@ class _DestinationBrowserPageState extends State<DestinationBrowserPage> {
                       child: Text(
                         _errorMessage!,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(color: Colors.white70),
+                        style: const TextStyle(color: AppTheme.mutedText),
                       ),
                     ),
                   if (_isLoading && _searchController.text.trim().isNotEmpty)
@@ -370,7 +371,7 @@ class _DestinationHeader extends StatelessWidget {
           const Text(
             'مواصلة',
             style: TextStyle(
-              color: Color(0xFF0829FA),
+              color: AppTheme.primary,
               fontSize: 24,
               fontWeight: FontWeight.w900,
             ),
@@ -403,14 +404,14 @@ class _SearchBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF171717),
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFF2A2A2A)),
+        border: Border.all(color: AppTheme.outline),
       ),
       child: Row(
         children: [
           const SizedBox(width: 8),
-          const Icon(Icons.tune_rounded, color: Color(0xFF787878)),
+          const Icon(Icons.tune_rounded, color: AppTheme.mutedText),
           Expanded(
             child: TextField(
               controller: controller,
@@ -418,10 +419,10 @@ class _SearchBar extends StatelessWidget {
               onSubmitted: onSubmitted,
               textInputAction: TextInputAction.search,
               textAlign: TextAlign.right,
-              style: const TextStyle(color: Colors.white),
+              style: const TextStyle(color: AppTheme.text),
               decoration: const InputDecoration(
                 hintText: 'ابحث عن وجهتك...',
-                hintStyle: TextStyle(color: Color(0xFF7A7A7A)),
+                hintStyle: TextStyle(color: AppTheme.mutedText),
                 border: InputBorder.none,
                 contentPadding: EdgeInsets.symmetric(
                   horizontal: 14,
@@ -436,7 +437,7 @@ class _SearchBar extends StatelessWidget {
               onTap: onSearchTap,
               child: const Icon(
                 Icons.search_rounded,
-                color: Color(0xFF0829FA),
+                color: AppTheme.primary,
               ),
             ),
           ),
@@ -455,7 +456,7 @@ class _NearbyBanner extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF0829FA), Color(0xFFE57A1D)],
+          colors: [AppTheme.accent, Color(0xFFFFEFDB)],
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
         ),
@@ -467,7 +468,7 @@ class _NearbyBanner extends StatelessWidget {
             width: 56,
             height: 56,
             decoration: BoxDecoration(
-              color: const Color(0x33FFFFFF),
+              color: AppTheme.surface,
               borderRadius: BorderRadius.circular(28),
             ),
             child: const Icon(
@@ -485,7 +486,7 @@ class _NearbyBanner extends StatelessWidget {
                   'اكتشف الأماكن القريبة',
                   textAlign: TextAlign.right,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: AppTheme.text,
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
                   ),
@@ -495,7 +496,7 @@ class _NearbyBanner extends StatelessWidget {
                   'اعثر على أفضل الخدمات في منطقتك',
                   textAlign: TextAlign.right,
                   style: TextStyle(
-                    color: Color(0xFFFCE5D1),
+                    color: AppTheme.mutedText,
                     fontSize: 13,
                   ),
                 ),
@@ -540,7 +541,7 @@ class _MapLauncherCard extends StatelessWidget {
                   gradient: const LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [Color(0x11000000), Color(0xAA000000)],
+                    colors: [Color(0xD9FFFFFF), Color(0xB3FFFFFF)],
                   ),
                 ),
               ),
@@ -549,7 +550,7 @@ class _MapLauncherCard extends StatelessWidget {
                   'اختار وجهتك من مواصلة',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: AppTheme.text,
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
                   ),
@@ -643,23 +644,23 @@ class _CategoryCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(22),
         child: Ink(
           decoration: BoxDecoration(
-            color: const Color(0xFF181818),
+            color: AppTheme.surface,
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: const Color(0xFF262626)),
+            border: Border.all(color: AppTheme.outline),
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
                 icon,
-                color: const Color(0xFF0829FA),
+                color: AppTheme.primary,
                 size: 30,
               ),
               const SizedBox(height: 16),
               Text(
                 title,
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: AppTheme.text,
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
                 ),
@@ -687,7 +688,7 @@ class _SearchResultsList extends StatelessWidget {
         child: Text(
           'لا توجد نتائج حاليا',
           textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.white70),
+          style: TextStyle(color: AppTheme.mutedText),
         ),
       );
     }
@@ -705,15 +706,15 @@ class _SearchResultsList extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFF181818),
+              color: AppTheme.surface,
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: const Color(0xFF2A2A2A)),
+              border: Border.all(color: AppTheme.outline),
             ),
             child: Row(
               children: [
                 const Icon(
                   Icons.location_on_rounded,
-                  color: Color(0xFF0829FA),
+                  color: AppTheme.primary,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -724,7 +725,7 @@ class _SearchResultsList extends StatelessWidget {
                         place.name,
                         textAlign: TextAlign.right,
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: AppTheme.text,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -732,7 +733,7 @@ class _SearchResultsList extends StatelessWidget {
                       Text(
                         place.category,
                         style: const TextStyle(
-                          color: Color(0xFF9B9B9B),
+                          color: AppTheme.mutedText,
                         ),
                       ),
                     ],
@@ -761,9 +762,9 @@ class _SelectedPlacesPanel extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFF181818),
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFF2A2A2A)),
+        border: Border.all(color: AppTheme.outline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -771,7 +772,7 @@ class _SelectedPlacesPanel extends StatelessWidget {
           Text(
             'الوجهات المختارة (${places.length})',
             style: const TextStyle(
-              color: Colors.white,
+              color: AppTheme.text,
               fontSize: 16,
               fontWeight: FontWeight.w800,
             ),
@@ -788,7 +789,7 @@ class _SelectedPlacesPanel extends StatelessWidget {
                     onTap: () => onRemove(place),
                     child: const Icon(
                       Icons.close_rounded,
-                      color: Colors.white54,
+                      color: AppTheme.mutedText,
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -797,7 +798,7 @@ class _SelectedPlacesPanel extends StatelessWidget {
                       '${index + 1}. ${place.name}',
                       textAlign: TextAlign.right,
                       style: const TextStyle(
-                        color: Colors.white,
+                        color: AppTheme.text,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -902,27 +903,27 @@ class _CategoryPlacesPageState extends State<_CategoryPlacesPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF020202),
+      backgroundColor: AppTheme.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF020202),
+        backgroundColor: AppTheme.background,
         surfaceTintColor: Colors.transparent,
         title: Text(widget.category),
         centerTitle: true,
         actions: widget.multiSelect
             ? [
-                TextButton(
-                  onPressed: _selectedPlaces.isEmpty
-                      ? null
-                      : () => Navigator.of(context).pop(_selectedPlaces),
-                  child: Text(
-                    'تأكيد (${_selectedPlaces.length})',
-                    style: const TextStyle(
-                      color: Color(0xFF0829FA),
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ]
+          TextButton(
+            onPressed: _selectedPlaces.isEmpty
+                ? null
+                : () => Navigator.of(context).pop(_selectedPlaces),
+            child: Text(
+              'تأكيد (${_selectedPlaces.length})',
+              style: const TextStyle(
+                color: AppTheme.primary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ]
             : null,
       ),
       body: SafeArea(
@@ -932,99 +933,99 @@ class _CategoryPlacesPageState extends State<_CategoryPlacesPage> {
           child: _isLoading
               ? const Center(child: CircularProgressIndicator())
               : _errorMessage != null
-                  ? Center(
-                      child: Text(
-                        _errorMessage!,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: Colors.white70),
-                      ),
-                    )
-                  : _places.isEmpty
-                      ? const Center(
-                          child: Text(
-                            'لا توجد أماكن داخل هذا القسم حاليا',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white70,
-                              fontSize: 16,
-                            ),
-                          ),
-                        )
-                      : ListView.separated(
-                          itemCount: _places.length,
-                          separatorBuilder: (_, _) =>
-                              const SizedBox(height: 10),
-                          itemBuilder: (context, index) {
-                            final place = _places[index];
-                            final isSelected = _isSelected(place);
-                            return InkWell(
-                              onTap: () {
-                                if (widget.multiSelect) {
-                                  _togglePlace(place);
-                                  return;
-                                }
-                                Navigator.of(context).pop(place);
-                              },
-                              borderRadius: BorderRadius.circular(18),
-                              child: Container(
-                                padding: const EdgeInsets.all(16),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFF181818),
-                                  borderRadius: BorderRadius.circular(18),
-                                  border: Border.all(
-                                    color: isSelected
-                                        ? const Color(0xFF0829FA)
-                                        : const Color(0xFF2A2A2A),
-                                  ),
-                                ),
-                                child: Row(
-                                  children: [
-                                    if (widget.multiSelect) ...[
-                                      Icon(
-                                        isSelected
-                                            ? Icons.check_circle_rounded
-                                            : Icons.radio_button_unchecked_rounded,
-                                        color: isSelected
-                                            ? const Color(0xFF49D17D)
-                                            : const Color(0xFF8A8A8A),
-                                      ),
-                                      const SizedBox(width: 12),
-                                    ],
-                                    const Icon(
-                                      Icons.location_on_rounded,
-                                      color: Color(0xFF0829FA),
-                                    ),
-                                    const SizedBox(width: 12),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.end,
-                                        children: [
-                                          Text(
-                                            place.name,
-                                            textAlign: TextAlign.right,
-                                            style: const TextStyle(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.w700,
-                                              fontSize: 16,
-                                            ),
-                                          ),
-                                          const SizedBox(height: 4),
-                                          Text(
-                                            place.category,
-                                            style: const TextStyle(
-                                              color: Color(0xFF9B9B9B),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            );
-                          },
+              ? Center(
+            child: Text(
+              _errorMessage!,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: AppTheme.mutedText),
+            ),
+          )
+              : _places.isEmpty
+              ? const Center(
+            child: Text(
+              'لا توجد أماكن داخل هذا القسم حاليا',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppTheme.mutedText,
+                fontSize: 16,
+              ),
+            ),
+          )
+              : ListView.separated(
+            itemCount: _places.length,
+            separatorBuilder: (_, _) =>
+            const SizedBox(height: 10),
+            itemBuilder: (context, index) {
+              final place = _places[index];
+              final isSelected = _isSelected(place);
+              return InkWell(
+                onTap: () {
+                  if (widget.multiSelect) {
+                    _togglePlace(place);
+                    return;
+                  }
+                  Navigator.of(context).pop(place);
+                },
+                borderRadius: BorderRadius.circular(18),
+                child: Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: AppTheme.surface,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: isSelected
+                          ? AppTheme.primary
+                          : AppTheme.outline,
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      if (widget.multiSelect) ...[
+                        Icon(
+                          isSelected
+                              ? Icons.check_circle_rounded
+                              : Icons.radio_button_unchecked_rounded,
+                          color: isSelected
+                              ? const Color(0xFF187548)
+                              : AppTheme.mutedText,
                         ),
+                        const SizedBox(width: 12),
+                      ],
+                      const Icon(
+                        Icons.location_on_rounded,
+                        color: AppTheme.primary,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment:
+                          CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              place.name,
+                              textAlign: TextAlign.right,
+                              style: const TextStyle(
+                                color: AppTheme.text,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 16,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              place.category,
+                              style: const TextStyle(
+                                color: AppTheme.mutedText,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
         ),
       ),
     );
@@ -1043,7 +1044,7 @@ class _CircleButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: const Color(0xFF171717),
+      color: AppTheme.surface,
       shape: const CircleBorder(),
       child: InkWell(
         customBorder: const CircleBorder(),
@@ -1051,7 +1052,7 @@ class _CircleButton extends StatelessWidget {
         child: SizedBox(
           width: 44,
           height: 44,
-          child: Icon(icon, color: Colors.white),
+          child: Icon(icon, color: AppTheme.text),
         ),
       ),
     );
@@ -1147,7 +1148,7 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
 
     _mapSearchDebounce = Timer(
       const Duration(milliseconds: 350),
-      () => _searchMapPlaces(query),
+          () => _searchMapPlaces(query),
     );
   }
 
@@ -1168,13 +1169,13 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
       final results = (data['results'] as List<dynamic>? ?? const [])
           .map(
             (item) => Place.fromMapSearchResult(
-              item as Map<String, dynamic>,
-              scope: widget.scope,
-            ),
-          )
+          item as Map<String, dynamic>,
+          scope: widget.scope,
+        ),
+      )
           .where(
             (place) => place.latitude != 0 || place.longitude != 0,
-          )
+      )
           .toList();
 
       if (!mounted || _mapSearchController.text.trim() != query) {
@@ -1216,16 +1217,16 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
       final fallbackResults = locations
           .map(
             (location) => Place(
-              id: Object.hash(query, location.latitude, location.longitude),
-              category: widget.scope == 'inside'
-                  ? 'خريطة الفيوم'
-                  : 'خريطة خارج المدينة',
-              name: query,
-              scope: widget.scope,
-              latitude: location.latitude,
-              longitude: location.longitude,
-            ),
-          )
+          id: Object.hash(query, location.latitude, location.longitude),
+          category: widget.scope == 'inside'
+              ? 'خريطة الفيوم'
+              : 'خريطة خارج المدينة',
+          name: query,
+          scope: widget.scope,
+          latitude: location.latitude,
+          longitude: location.longitude,
+        ),
+      )
           .toList();
 
       setState(() {
@@ -1274,9 +1275,9 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
         _selectedPlaces.length,
       ),
       category:
-          widget.scope == 'inside' ? 'خريطة الفيوم' : 'خريطة خارج المدينة',
+      widget.scope == 'inside' ? 'خريطة الفيوم' : 'خريطة خارج المدينة',
       name:
-          'موقع مختار (${point.latitude.toStringAsFixed(4)}, ${point.longitude.toStringAsFixed(4)})',
+      'موقع مختار (${point.latitude.toStringAsFixed(4)}, ${point.longitude.toStringAsFixed(4)})',
       scope: widget.scope,
       latitude: point.latitude,
       longitude: point.longitude,
@@ -1290,8 +1291,8 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
     }
 
     final exists = _selectedPlaces.any(
-      (place) =>
-          (place.latitude - point.latitude).abs() < 0.00001 &&
+          (place) =>
+      (place.latitude - point.latitude).abs() < 0.00001 &&
           (place.longitude - point.longitude).abs() < 0.00001,
     );
 
@@ -1352,7 +1353,7 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
             .toList();
 
         if (normalized.any(
-          (value) => value.contains('fayoum') || value.contains('الفيوم'),
+              (value) => value.contains('fayoum') || value.contains('الفيوم'),
         )) {
           return true;
         }
@@ -1399,8 +1400,8 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
 
       if (widget.multiSelect) {
         final exists = _selectedPlaces.any(
-          (place) =>
-              (place.latitude - point.latitude).abs() < 0.00001 &&
+              (place) =>
+          (place.latitude - point.latitude).abs() < 0.00001 &&
               (place.longitude - point.longitude).abs() < 0.00001,
         );
         final places = exists
@@ -1421,9 +1422,9 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF020202),
+      backgroundColor: AppTheme.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF020202),
+        backgroundColor: AppTheme.background,
         surfaceTintColor: Colors.transparent,
         title: Text(widget.title),
       ),
@@ -1451,16 +1452,16 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
                         markers: _selectedPlaces
                             .map(
                               (place) => Marker(
-                                point: LatLng(place.latitude, place.longitude),
-                                width: 44,
-                                height: 44,
-                                child: const Icon(
-                                  Icons.location_on_rounded,
-                                  color: Color(0xFF49D17D),
-                                  size: 38,
-                                ),
-                              ),
-                            )
+                            point: LatLng(place.latitude, place.longitude),
+                            width: 44,
+                            height: 44,
+                            child: const Icon(
+                              Icons.location_on_rounded,
+                              color: Color(0xFF187548),
+                              size: 38,
+                            ),
+                          ),
+                        )
                             .toList(),
                       )
                     else if (_selectedPoint != null)
@@ -1472,7 +1473,7 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
                             height: 44,
                             child: const Icon(
                               Icons.location_on_rounded,
-                              color: Color(0xFFFF4D4F),
+                              color: AppTheme.error,
                               size: 40,
                             ),
                           ),
@@ -1488,19 +1489,19 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
                     children: [
                       Container(
                         decoration: BoxDecoration(
-                          color: const Color(0xF2171717),
+                          color: AppTheme.surface,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: const Color(0xFF2A2A2A)),
+                          border: Border.all(color: AppTheme.outline),
                         ),
                         child: TextField(
                           controller: _mapSearchController,
                           onChanged: _onMapSearchChanged,
                           textAlign: TextAlign.right,
-                          style: const TextStyle(color: Colors.white),
+                          style: const TextStyle(color: AppTheme.text),
                           decoration: InputDecoration(
                             hintText: 'ابحثي عن المكان الذي تريدين الذهاب إليه',
                             hintStyle: const TextStyle(
-                              color: Color(0xFF7A7A7A),
+                              color: AppTheme.mutedText,
                             ),
                             border: InputBorder.none,
                             contentPadding: const EdgeInsets.symmetric(
@@ -1509,20 +1510,20 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
                             ),
                             prefixIcon: _isSearchingMap
                                 ? const Padding(
-                                    padding: EdgeInsets.all(12),
-                                    child: SizedBox(
-                                      width: 18,
-                                      height: 18,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: Color(0xFF0829FA),
-                                      ),
-                                    ),
-                                  )
+                              padding: EdgeInsets.all(12),
+                              child: SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: AppTheme.primary,
+                                ),
+                              ),
+                            )
                                 : const Icon(
-                                    Icons.search_rounded,
-                                    color: Color(0xFF0829FA),
-                                  ),
+                              Icons.search_rounded,
+                              color: AppTheme.primary,
+                            ),
                           ),
                         ),
                       ),
@@ -1531,9 +1532,9 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
                         Container(
                           constraints: const BoxConstraints(maxHeight: 170),
                           decoration: BoxDecoration(
-                            color: const Color(0xF2171717),
+                            color: AppTheme.surface,
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: const Color(0xFF2A2A2A)),
+                            border: Border.all(color: AppTheme.outline),
                           ),
                           child: ListView.separated(
                             shrinkWrap: true,
@@ -1541,7 +1542,7 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
                             itemCount: _mapSearchResults.length,
                             separatorBuilder: (context, index) => const Divider(
                               height: 1,
-                              color: Color(0xFF2A2A2A),
+                              color: AppTheme.outline,
                             ),
                             itemBuilder: (context, index) {
                               final result = _mapSearchResults[index];
@@ -1553,7 +1554,7 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
-                                    color: Colors.white,
+                                    color: AppTheme.text,
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -1562,13 +1563,13 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
                                   '${result.latitude.toStringAsFixed(5)}, ${result.longitude.toStringAsFixed(5)}',
                                   textAlign: TextAlign.right,
                                   style: const TextStyle(
-                                    color: Colors.white54,
+                                    color: AppTheme.mutedText,
                                     fontSize: 12,
                                   ),
                                 ),
                                 trailing: const Icon(
                                   Icons.location_on_rounded,
-                                  color: Color(0xFF0829FA),
+                                  color: AppTheme.primary,
                                 ),
                                 onTap: () => _selectSearchResult(result),
                               );
@@ -1590,7 +1591,7 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
                           vertical: 12,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xE6141414),
+                          color: AppTheme.surface,
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: Text(
@@ -1599,7 +1600,7 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
                               : 'الموقع المختار: ${_selectedPoint!.latitude.toStringAsFixed(5)}, ${_selectedPoint!.longitude.toStringAsFixed(5)}',
                           textAlign: TextAlign.right,
                           style: const TextStyle(
-                            color: Colors.white,
+                            color: AppTheme.text,
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
                           ),
@@ -1617,12 +1618,12 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
               width: double.infinity,
               child: FilledButton(
                 onPressed:
-                    ((widget.multiSelect
-                                ? _selectedPlaces.isEmpty && _selectedPoint == null
-                                : _selectedPoint == null) ||
-                            _isConfirmingSelection)
-                        ? null
-                        : _confirmSelection,
+                ((widget.multiSelect
+                    ? _selectedPlaces.isEmpty && _selectedPoint == null
+                    : _selectedPoint == null) ||
+                    _isConfirmingSelection)
+                    ? null
+                    : _confirmSelection,
                 style: FilledButton.styleFrom(
                   backgroundColor: const Color(0xFF49D17D),
                   foregroundColor: Colors.black,
@@ -1635,8 +1636,8 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
                   _isConfirmingSelection
                       ? 'جارٍ التحقق من الوجهة...'
                       : (widget.multiSelect
-                          ? 'تأكيد الوجهات من الخريطة'
-                          : 'تأكيد الوجهة من الخريطة'),
+                      ? 'تأكيد الوجهات من الخريطة'
+                      : 'تأكيد الوجهة من الخريطة'),
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,

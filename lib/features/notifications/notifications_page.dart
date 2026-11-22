@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_theme.dart';
 import '../../core/models/app_notification.dart';
 import '../../core/network/api_client.dart';
 import '../auth/data/rider_session_store.dart';
@@ -40,9 +41,9 @@ class _NotificationsPageState extends State<NotificationsPage> {
       final notifications = (response['notifications'] as List<dynamic>)
           .map(
             (item) => AppNotificationItem.fromJson(
-              item as Map<String, dynamic>,
-            ),
-          )
+          item as Map<String, dynamic>,
+        ),
+      )
           .toList();
 
       if (!mounted) {
@@ -67,7 +68,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF020202),
+      backgroundColor: AppTheme.background,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 20),
@@ -81,7 +82,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
               title: const Text(
                 'الإشعارات والعروض',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: AppTheme.text,
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
                 ),
@@ -91,7 +92,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                   onPressed: () => Navigator.of(context).pop(),
                   icon: const Icon(
                     Icons.arrow_forward_rounded,
-                    color: Colors.white,
+                    color: AppTheme.text,
                   ),
                 ),
               ],
@@ -101,7 +102,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF020A40), Color(0xFF141414)],
+                  colors: [AppTheme.accent, AppTheme.surface],
                   begin: Alignment.topRight,
                   end: Alignment.bottomLeft,
                 ),
@@ -115,7 +116,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                     'آخر التنبيهات عندك',
                     textAlign: TextAlign.right,
                     style: TextStyle(
-                      color: Color(0xFF0829FA),
+                      color: AppTheme.primary,
                       fontSize: 26,
                       fontWeight: FontWeight.w900,
                     ),
@@ -125,7 +126,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                     'الإشعارات دي جاية مباشرة من لوحة التحكم في الباك إند.',
                     textAlign: TextAlign.right,
                     style: TextStyle(
-                      color: Color(0xFFB8B8B8),
+                      color: AppTheme.mutedText,
                       fontSize: 14,
                       height: 1.6,
                     ),
@@ -142,25 +143,25 @@ class _NotificationsPageState extends State<NotificationsPage> {
                 child: Text(
                   _errorMessage!,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white70),
+                  style: const TextStyle(color: AppTheme.mutedText),
                 ),
               )
             else if (_notifications.isEmpty)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 32),
-                child: Text(
-                  'لا توجد إشعارات حالياً',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white70),
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 32),
+                  child: Text(
+                    'لا توجد إشعارات حالياً',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: AppTheme.mutedText),
+                  ),
+                )
+              else
+                ..._notifications.map(
+                      (item) => Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: _OfferCard(notification: item),
+                  ),
                 ),
-              )
-            else
-              ..._notifications.map(
-                (item) => Padding(
-                  padding: const EdgeInsets.only(bottom: 14),
-                  child: _OfferCard(notification: item),
-                ),
-              ),
           ],
         ),
       ),
@@ -179,9 +180,9 @@ class _OfferCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF151515),
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: const Color(0xFF252525)),
+        border: Border.all(color: AppTheme.outline),
         boxShadow: [
           BoxShadow(
             color: notification.accent.withValues(alpha: 0.08),
@@ -233,7 +234,7 @@ class _OfferCard extends StatelessWidget {
                     notification.title,
                     textAlign: TextAlign.right,
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: AppTheme.text,
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
                       height: 1.35,
@@ -244,7 +245,7 @@ class _OfferCard extends StatelessWidget {
                     notification.body,
                     textAlign: TextAlign.right,
                     style: const TextStyle(
-                      color: Color(0xFFB7B7B7),
+                      color: AppTheme.mutedText,
                       fontSize: 13,
                       height: 1.6,
                     ),

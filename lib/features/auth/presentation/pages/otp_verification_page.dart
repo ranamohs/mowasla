@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../../core/theme/app_theme.dart';
 import '../../../../app/router/app_router.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../profile/profile_state.dart';
@@ -237,11 +238,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [
-                Color(0xFF111111),
-                Color(0xFF050505),
-                Color(0xFF000000),
-              ],
+              colors: [AppTheme.accent, AppTheme.background],
             ),
           ),
           child: SafeArea(
@@ -261,7 +258,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                         IconButton(
                           onPressed: () => Navigator.of(context).maybePop(),
                           style: IconButton.styleFrom(
-                            backgroundColor: const Color(0xFF191919).withValues(alpha: 0.9),
+                            backgroundColor: AppTheme.subtleSurface.withValues(alpha: 0.9),
                           ),
                           icon: const Icon(Icons.arrow_forward_rounded),
                         ),
@@ -281,7 +278,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                     const Icon(
                       Icons.phonelink_lock_rounded,
                       size: 72,
-                      color: Color(0xFF0829FA),
+                      color: AppTheme.primary,
                     ),
                     const SizedBox(height: 24),
                     Text(
@@ -297,7 +294,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                       'أدخل رمز التحقق للرقم\n$_internationalPhone',
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodyMedium?.copyWith(
-                        color: const Color(0xFF979797),
+                        color: AppTheme.mutedText,
                         height: 1.5,
                       ),
                     ),
@@ -328,12 +325,12 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                                 decoration: InputDecoration(
                                   counterText: '',
                                   filled: true,
-                                  fillColor: const Color(0xFF191919),
+                                  fillColor: AppTheme.subtleSurface,
                                   contentPadding: EdgeInsets.zero,
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(18),
                                     borderSide: const BorderSide(
-                                      color: Color(0xFF2A2A2A),
+                                      color: AppTheme.outline,
                                     ),
                                   ),
                                 ),
@@ -351,7 +348,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                           : 'يمكنك إعادة الإرسال بعد $_formattedTime',
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodyMedium?.copyWith(
-                        color: const Color(0xFF979797),
+                        color: AppTheme.mutedText,
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -377,7 +374,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                             : const Icon(Icons.verified_rounded),
                         label: Text(_isSubmitting ? 'جارٍ التحقق...' : 'تأكيد الرمز'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF0829FA),
+                          backgroundColor: AppTheme.primary,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(18),

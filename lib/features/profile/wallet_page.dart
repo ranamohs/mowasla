@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../core/theme/app_theme.dart';
 import '../../core/models/app_settings.dart';
 import '../../core/network/api_client.dart';
 import '../auth/data/rider_session_store.dart';
@@ -42,7 +43,7 @@ class _WalletPageState extends State<WalletPage> {
     _pollTopupRequests(showDecisionSnack: false);
     _requestPollTimer = Timer.periodic(
       const Duration(seconds: 6),
-      (_) => _pollTopupRequests(showDecisionSnack: true),
+          (_) => _pollTopupRequests(showDecisionSnack: true),
     );
   }
 
@@ -83,8 +84,8 @@ class _WalletPageState extends State<WalletPage> {
       }
 
       final requests =
-          (response['requests'] as List<dynamic>? ?? const <dynamic>[])
-              .cast<Map<String, dynamic>>();
+      (response['requests'] as List<dynamic>? ?? const <dynamic>[])
+          .cast<Map<String, dynamic>>();
       if (requests.isEmpty || !showDecisionSnack || !mounted) {
         return;
       }
@@ -188,9 +189,9 @@ class _WalletPageState extends State<WalletPage> {
         final File? imageFile = _profileState.imageFile;
 
         return Scaffold(
-          backgroundColor: Colors.black,
+          backgroundColor: AppTheme.background,
           appBar: AppBar(
-            backgroundColor: Colors.black,
+            backgroundColor: AppTheme.background,
             surfaceTintColor: Colors.transparent,
             centerTitle: true,
             title: const Text('المحفظة'),
@@ -203,7 +204,7 @@ class _WalletPageState extends State<WalletPage> {
                 Container(
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0829FA),
+                    color: AppTheme.primary,
                     borderRadius: BorderRadius.circular(24),
                   ),
                   child: Column(
@@ -212,15 +213,15 @@ class _WalletPageState extends State<WalletPage> {
                         radius: 36,
                         backgroundColor: const Color(0xFFF5E9D7),
                         backgroundImage:
-                            imageFile != null && imageFile.existsSync()
+                        imageFile != null && imageFile.existsSync()
                             ? FileImage(imageFile)
                             : null,
                         child: imageFile == null || !imageFile.existsSync()
                             ? const Icon(
-                                Icons.person_rounded,
-                                size: 36,
-                                color: Color(0xFF7B5730),
-                              )
+                          Icons.person_rounded,
+                          size: 36,
+                          color: Color(0xFF7B5730),
+                        )
                             : null,
                       ),
                       const SizedBox(height: 12),
@@ -239,7 +240,7 @@ class _WalletPageState extends State<WalletPage> {
                           vertical: 12,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.14),
+                          color: AppTheme.surface,
                           borderRadius: BorderRadius.circular(18),
                         ),
                         child: Column(
@@ -274,18 +275,18 @@ class _WalletPageState extends State<WalletPage> {
                     final settings = snapshot.data;
                     final methods = [
                       (
-                        'إنستا باي',
-                        settings?.instapayNumber.trim().isNotEmpty == true
-                            ? settings!.instapayNumber.trim()
-                            : 'mowasla@instapay',
-                        Icons.account_balance_rounded,
+                      'إنستا باي',
+                      settings?.instapayNumber.trim().isNotEmpty == true
+                          ? settings!.instapayNumber.trim()
+                          : 'mowasla@instapay',
+                      Icons.account_balance_rounded,
                       ),
                       (
-                        'فودافون كاش',
-                        settings?.vodafoneCashNumber.trim().isNotEmpty == true
-                            ? settings!.vodafoneCashNumber.trim()
-                            : '01012345678',
-                        Icons.phone_android_rounded,
+                      'فودافون كاش',
+                      settings?.vodafoneCashNumber.trim().isNotEmpty == true
+                          ? settings!.vodafoneCashNumber.trim()
+                          : '01012345678',
+                      Icons.phone_android_rounded,
                       ),
                     ];
 
@@ -296,14 +297,14 @@ class _WalletPageState extends State<WalletPage> {
                           'اختر طريقة الشحن',
                           textAlign: TextAlign.right,
                           style: TextStyle(
-                            color: Colors.white,
+                            color: AppTheme.text,
                             fontSize: 18,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
                         const SizedBox(height: 14),
                         ...methods.map(
-                          (method) => Padding(
+                              (method) => Padding(
                             padding: const EdgeInsets.only(bottom: 12),
                             child: _WalletMethodTile(
                               title: method.$1,
@@ -324,7 +325,7 @@ class _WalletPageState extends State<WalletPage> {
                   'قيمة الشحن',
                   textAlign: TextAlign.right,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: AppTheme.text,
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
                   ),
@@ -332,21 +333,21 @@ class _WalletPageState extends State<WalletPage> {
                 const SizedBox(height: 10),
                 Container(
                   decoration: BoxDecoration(
-                    color: const Color(0xFF181818),
+                    color: AppTheme.surface,
                     borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: const Color(0xFF2A2A2A)),
+                    border: Border.all(color: AppTheme.outline),
                   ),
                   child: TextField(
                     controller: _amountController,
                     keyboardType: TextInputType.number,
                     textAlign: TextAlign.right,
-                    style: const TextStyle(color: Colors.white, fontSize: 16),
+                    style: const TextStyle(color: AppTheme.text, fontSize: 16),
                     decoration: const InputDecoration(
                       hintText: 'اكتب المبلغ',
-                      hintStyle: TextStyle(color: Color(0xFF757575)),
+                      hintStyle: TextStyle(color: AppTheme.mutedText),
                       suffixIcon: Icon(
                         Icons.payments_rounded,
-                        color: Color(0xFF0829FA),
+                        color: AppTheme.primary,
                       ),
                       border: InputBorder.none,
                       contentPadding: EdgeInsets.symmetric(
@@ -361,7 +362,7 @@ class _WalletPageState extends State<WalletPage> {
                   'إيصال الدفع',
                   textAlign: TextAlign.right,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: AppTheme.text,
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
                   ),
@@ -373,44 +374,44 @@ class _WalletPageState extends State<WalletPage> {
                   child: Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF181818),
+                      color: AppTheme.surface,
                       borderRadius: BorderRadius.circular(18),
                       border: Border.all(
                         color: _receiptImage == null
-                            ? const Color(0xFF2A2A2A)
-                            : const Color(0xFF0829FA),
+                            ? AppTheme.outline
+                            : AppTheme.primary,
                       ),
                     ),
                     child: _receiptImage == null
                         ? const Row(
-                            children: [
-                              Icon(
-                                Icons.camera_alt_rounded,
-                                color: Color(0xFF0829FA),
-                              ),
-                              SizedBox(width: 10),
-                              Expanded(
-                                child: Text(
-                                  'اضغط لرفع صورة إيصال الدفع',
-                                  textAlign: TextAlign.right,
-                                  style: TextStyle(
-                                    color: Colors.white70,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          )
-                        : ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: Image.file(
-                              File(_receiptImage!.path),
-                              height: 180,
-                              width: double.infinity,
-                              fit: BoxFit.cover,
+                      children: [
+                        Icon(
+                          Icons.camera_alt_rounded,
+                          color: AppTheme.primary,
+                        ),
+                        SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            'اضغط لرفع صورة إيصال الدفع',
+                            textAlign: TextAlign.right,
+                            style: TextStyle(
+                              color: AppTheme.mutedText,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
+                        ),
+                      ],
+                    )
+                        : ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.file(
+                        File(_receiptImage!.path),
+                        height: 180,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 22),
@@ -419,8 +420,8 @@ class _WalletPageState extends State<WalletPage> {
                   child: ElevatedButton(
                     onPressed: _isSubmitting ? null : _addFunds,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF0829FA),
-                      foregroundColor: Colors.black,
+                      backgroundColor: AppTheme.primary,
+                      foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(18),
                       ),
@@ -467,19 +468,19 @@ class _WalletMethodTile extends StatelessWidget {
         duration: const Duration(milliseconds: 220),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0x22FF8A2B) : const Color(0xFF181818),
+          color: isSelected ? AppTheme.accent : AppTheme.surface,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
             color: isSelected
-                ? const Color(0xFF0829FA)
-                : const Color(0xFF2A2A2A),
+                ? AppTheme.primary
+                : AppTheme.outline,
           ),
         ),
         child: Row(
           children: [
             Icon(
               icon,
-              color: isSelected ? const Color(0xFF0829FA) : Colors.white70,
+              color: isSelected ? AppTheme.primary : AppTheme.mutedText,
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -491,8 +492,8 @@ class _WalletMethodTile extends StatelessWidget {
                     textAlign: TextAlign.right,
                     style: TextStyle(
                       color: isSelected
-                          ? const Color(0xFF0829FA)
-                          : Colors.white,
+                          ? AppTheme.primary
+                          : AppTheme.text,
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
                     ),
@@ -504,7 +505,7 @@ class _WalletMethodTile extends StatelessWidget {
                     style: TextStyle(
                       color: isSelected
                           ? const Color(0xFFFFD09A)
-                          : Colors.white60,
+                          : AppTheme.mutedText,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),

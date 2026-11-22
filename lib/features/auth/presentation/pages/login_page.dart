@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/services.dart';
 
+import '../../../../app/router/app_router.dart';
+import '../../../../core/network/api_client.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/primary_action_button.dart';
-import 'otp_verification_page.dart';
+import '../../../profile/profile_state.dart';
+import '../../data/rider_session_store.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -12,112 +16,154 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final TextEditingController _phoneController = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+  final _phoneController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
+  final _apiClient = ApiClient();
   bool _isSubmitting = false;
+  bool _isRegister = false;
+  bool _passwordVisible = false;
+  bool _confirmationVisible = false;
 
   @override
   void dispose() {
     _phoneController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
     super.dispose();
   }
 
-  Future<void> _login() async {
-    var phone = _phoneController.text.trim().replaceAll(RegExp(r'\s+'), '');
-    if (phone.startsWith('+20')) phone = phone.substring(3);
-    if (phone.startsWith('20') && phone.length == 12)
-      phone = phone.substring(2);
-    if (phone.startsWith('0')) phone = phone.substring(1);
-
-    if (!RegExp(r'^1[0125]\d{8}$').hasMatch(phone)) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('أدخل رقم هاتف مصري صحيح')));
-      return;
+  String? _normalizePhone(String value) {
+    var digits = value.replaceAll(RegExp(r'\D'), '');
+    if (digits.startsWith('0020')) {
+      digits = digits.substring(4);
+    } else if (digits.startsWith('20') && digits.length == 12) {
+      digits = digits.substring(2);
     }
+    if (RegExp(r'^1[0125]\d{8}$').hasMatch(digits)) {
+      digits = '0$digits';
+    }
+    return RegExp(r'^01[0125]\d{8}$').hasMatch(digits) ? digits : null;
+  }
 
+  Future<void> _submit() async {
+    if (_isSubmitting || !(_formKey.currentState?.validate() ?? false)) return;
+    final phone = _normalizePhone(_phoneController.text);
+    if (phone == null) return;
+    FocusScope.of(context).unfocus();
     setState(() => _isSubmitting = true);
-    final normalizedPhone = '+20$phone';
-
     try {
-      await FirebaseAuth.instance.verifyPhoneNumber(
-        phoneNumber: normalizedPhone,
-        timeout: const Duration(seconds: 60),
-        verificationCompleted: (credential) {},
-        verificationFailed: (error) {
-          if (!mounted) return;
-          setState(() => _isSubmitting = false);
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(error.message ?? 'تعذر إرسال رمز التحقق')),
-          );
-        },
-        codeSent: (verificationId, resendToken) {
-          if (!mounted) return;
-          setState(() => _isSubmitting = false);
-          Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => OtpVerificationPage(
-                phoneNumber: phone,
-                countryCode: '+20',
-                verificationId: verificationId,
-                resendToken: resendToken,
-              ),
-            ),
-          );
-        },
-        codeAutoRetrievalTimeout: (verificationId) {
-          if (mounted) setState(() => _isSubmitting = false);
+      final result = await _apiClient.post(
+        _isRegister ? '/rider/register' : '/rider/login',
+        body: {
+          'phone': phone,
+          'password': _passwordController.text,
         },
       );
-    } on FirebaseAuthException catch (error) {
+      final token = result['token'];
+      final user = result['user'];
+      if (token is! String || token.trim().isEmpty || user is! Map) {
+        throw ApiException('استجابة الخادم غير مكتملة.');
+      }
+      final userData = Map<String, dynamic>.from(user);
+      await RiderSessionStore.save(token: token, user: userData);
+      ProfileState.instance.updateFromApi(userData);
+      if (!mounted) return;
+      Navigator.of(context).pushNamedAndRemoveUntil(
+        AppRouter.riderHome,
+            (route) => false,
+      );
+    } on ApiException catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error.message ?? 'تعذر إرسال رمز التحقق')),
+        SnackBar(content: Text(error.message)),
       );
-      setState(() => _isSubmitting = false);
-    } catch (error) {
+    } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('حدث خطأ أثناء إرسال رمز التحقق: $error')),
+        const SnackBar(content: Text('حدث خطأ أثناء الاتصال. حاول مرة أخرى.')),
       );
-      setState(() => _isSubmitting = false);
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
     }
   }
+
+  void _toggleMode() {
+    if (_isSubmitting) return;
+    setState(() {
+      _isRegister = !_isRegister;
+      _passwordController.clear();
+      _confirmPasswordController.clear();
+      _passwordVisible = false;
+      _confirmationVisible = false;
+    });
+    _formKey.currentState?.reset();
+  }
+
+  InputDecoration _inputDecoration(String hint, {Widget? suffix}) {
+    return InputDecoration(
+      hintText: hint,
+      hintStyle: const TextStyle(color: Color(0xFF5A5A5A)),
+      filled: true,
+      fillColor: const Color(0xFFE0E4FF),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+      suffixIcon: suffix,
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(18),
+        borderSide: const BorderSide(color: AppTheme.primary),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(18),
+        borderSide: const BorderSide(color: AppTheme.primary, width: 1.6),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(18),
+        borderSide: const BorderSide(color: Colors.red),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(18),
+        borderSide: const BorderSide(color: Colors.red, width: 1.6),
+      ),
+    );
+  }
+
+  Widget _label(String value) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Text(
+      value,
+      textAlign: TextAlign.right,
+      style: const TextStyle(
+        color: AppTheme.primary,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-
-    return Scaffold(
-      backgroundColor: Color(0xFFFFFFFF),
-      appBar: AppBar(
-        surfaceTintColor: Colors.transparent,
-        centerTitle: true,
-        actions: [
-          IconButton(
-            onPressed: () => Navigator.pop(context),
-            icon: const Icon(
-              Icons.arrow_forward_rounded,
-              color: const Color(0xFF0000FF),
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        appBar: AppBar(
+          backgroundColor: Colors.white,
+          surfaceTintColor: Colors.transparent,
+          centerTitle: true,
+          title: Text(
+            _isRegister ? 'إنشاء حساب' : 'تسجيل الدخول',
+            style: const TextStyle(
+              color: AppTheme.primary,
+              fontWeight: FontWeight.w800,
             ),
-          ),
-        ],
-        title: const Text(
-          'تسجيل الدخول',
-          style: TextStyle(
-            color: const Color(0xFF0000FF),
-            fontWeight: FontWeight.w800,
           ),
         ),
-      ),
-      body: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(22, 16, 22, 24),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: MediaQuery.of(context).size.height - 120,
-            ),
-            child: IntrinsicHeight(
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(22, 16, 22, 24),
+            child: Form(
+              key: _formKey,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -127,13 +173,11 @@ class _LoginPageState extends State<LoginPage> {
                       width: 74,
                       height: 74,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF0000FF),
+                        color: AppTheme.primary,
                         borderRadius: BorderRadius.circular(22),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(
-                              0xFF0000FF,
-                            ).withValues(alpha: 0.18),
+                            color: AppTheme.primary.withValues(alpha: 0.18),
                             blurRadius: 24,
                             spreadRadius: 2,
                           ),
@@ -147,223 +191,150 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   ),
                   const SizedBox(height: 30),
-                  RichText(
+                  Text(
+                    _isRegister ? 'انضم إلى مواصلة' : 'مرحبًا بك في مواصلة',
                     textAlign: TextAlign.right,
-                    text: TextSpan(
-                      style: textTheme.headlineMedium?.copyWith(fontSize: 26),
-                      children: const [
-                        TextSpan(
-                          text: 'مرحبًا بك في ',
-                          style: TextStyle(color: Color(0xFF0000FF)),
-                        ),
-                        TextSpan(
-                          text: 'مواصلة',
-                          style: TextStyle(color: Color(0xFF0000FF)),
-                        ),
-                      ],
+                    style: textTheme.headlineMedium?.copyWith(
+                      color: AppTheme.primary,
+                      fontSize: 26,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    'أدخل رقم هاتفك لاستلام رمز التحقق عبر رسالة SMS',
+                    _isRegister
+                        ? 'أنشئ حسابك باستخدام رقم الهاتف وكلمة المرور'
+                        : 'أدخل رقم الهاتف وكلمة المرور لتسجيل الدخول',
                     textAlign: TextAlign.right,
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: const Color(0xFF979797),
-                    ),
+                    style: textTheme.bodyMedium?.copyWith(color: AppTheme.mutedText),
                   ),
                   const SizedBox(height: 28),
-                  Row(
-                    children: [
-                      const Expanded(flex: 2, child: _CodeBox()),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        flex: 4,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            const _FieldLabel('رقم الهاتف'),
-                            const SizedBox(height: 10),
-                            _InputBox(
-                              controller: _phoneController,
-                              hintText: 'XXXXXXXXXX',
-                              textAlign: TextAlign.left,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
+                  _label('رقم الهاتف'),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: Text(
-                          'باستمرارك فإنك توافق على شروط الخدمة وسياسة الخصوصية الخاصة بمواصلة',
-                          textAlign: TextAlign.right,
-                          style: textTheme.bodySmall?.copyWith(
-                            color: const Color(0xFF979797),
-                            height: 1.5,
-                          ),
+                      SizedBox(
+                        width: 80,
+                        child: TextFormField(
+                          initialValue: '+20',
+                          readOnly: true,
+                          textDirection: TextDirection.ltr,
+                          textAlign: TextAlign.center,
+                          decoration: _inputDecoration('+20'),
                         ),
                       ),
                       const SizedBox(width: 10),
-                      const Icon(
-                        Icons.info_rounded,
-                        color: Color(0xFF0058FF),
-                        size: 16,
+                      Expanded(
+                        child: TextFormField(
+                          controller: _phoneController,
+                          keyboardType: TextInputType.phone,
+                          textDirection: TextDirection.ltr,
+                          textAlign: TextAlign.left,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
+                            LengthLimitingTextInputFormatter(15),
+                          ],
+                          decoration: _inputDecoration('01XXXXXXXXX'),
+                          validator: (value) => _normalizePhone(value ?? '') == null
+                              ? 'أدخل رقم هاتف مصري صحيح'
+                              : null,
+                        ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 50),
-                  const Spacer(),
+                  const SizedBox(height: 20),
+                  _label('كلمة المرور'),
+                  TextFormField(
+                    controller: _passwordController,
+                    obscureText: !_passwordVisible,
+                    enableSuggestions: false,
+                    autocorrect: false,
+                    textDirection: TextDirection.ltr,
+                    textAlign: TextAlign.left,
+                    decoration: _inputDecoration(
+                      'كلمة المرور',
+                      suffix: IconButton(
+                        onPressed: () => setState(() => _passwordVisible = !_passwordVisible),
+                        icon: Icon(
+                          _passwordVisible ? Icons.visibility_off : Icons.visibility,
+                          color: AppTheme.primary,
+                        ),
+                      ),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) return 'أدخل كلمة المرور';
+                      if (_isRegister && (value.length < 8 || value.length > 128)) {
+                        return 'كلمة المرور يجب أن تكون من 8 إلى 128 حرفًا';
+                      }
+                      return null;
+                    },
+                    onFieldSubmitted: (_) {
+                      if (!_isRegister) _submit();
+                    },
+                  ),
+                  if (_isRegister) ...[
+                    const SizedBox(height: 20),
+                    _label('تأكيد كلمة المرور'),
+                    TextFormField(
+                      controller: _confirmPasswordController,
+                      obscureText: !_confirmationVisible,
+                      enableSuggestions: false,
+                      autocorrect: false,
+                      textDirection: TextDirection.ltr,
+                      textAlign: TextAlign.left,
+                      decoration: _inputDecoration(
+                        'أعد كتابة كلمة المرور',
+                        suffix: IconButton(
+                          onPressed: () => setState(
+                                () => _confirmationVisible = !_confirmationVisible,
+                          ),
+                          icon: Icon(
+                            _confirmationVisible ? Icons.visibility_off : Icons.visibility,
+                            color: AppTheme.primary,
+                          ),
+                        ),
+                      ),
+                      validator: (value) {
+                        if (value == null || value.isEmpty) return 'أكّد كلمة المرور';
+                        if (value != _passwordController.text) {
+                          return 'كلمتا المرور غير متطابقتين';
+                        }
+                        return null;
+                      },
+                      onFieldSubmitted: (_) => _submit(),
+                    ),
+                  ],
+                  const SizedBox(height: 24),
+                  Text(
+                    'باستمرارك فإنك توافق على شروط الخدمة وسياسة الخصوصية الخاصة بمواصلة',
+                    textAlign: TextAlign.right,
+                    style: textTheme.bodySmall?.copyWith(
+                      color: AppTheme.mutedText,
+                      height: 1.5,
+                    ),
+                  ),
+                  const SizedBox(height: 32),
                   PrimaryActionButton(
-                    label: _isSubmitting ? 'جارٍ الدخول...' : 'تسجيل الدخول',
+                    label: _isSubmitting
+                        ? 'جارٍ التحميل...'
+                        : (_isRegister ? 'إنشاء حساب' : 'تسجيل الدخول'),
                     icon: Icons.arrow_back_ios,
                     expanded: true,
-                    onPressed: _isSubmitting ? () {} : _login,
+                    onPressed: _isSubmitting ? () {} : _submit,
+                  ),
+                  const SizedBox(height: 16),
+                  TextButton(
+                    onPressed: _isSubmitting ? null : _toggleMode,
+                    child: Text(
+                      _isRegister
+                          ? 'لديك حساب بالفعل؟ تسجيل الدخول'
+                          : 'ليس لديك حساب؟ إنشاء حساب جديد',
+                      style: const TextStyle(color: AppTheme.primary),
+                    ),
                   ),
                   const SizedBox(height: 24),
                 ],
               ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _FieldLabel extends StatelessWidget {
-  const _FieldLabel(this.label);
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Align(
-      alignment: Alignment.centerRight,
-      child: Text(
-        label,
-        style: const TextStyle(
-          color: Color(0xFF0000FF),
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    );
-  }
-}
-
-class _InputBox extends StatelessWidget {
-  const _InputBox({
-    required this.controller,
-    required this.hintText,
-    required this.textAlign,
-  });
-
-  final TextEditingController controller;
-  final String hintText;
-  final TextAlign textAlign;
-
-  @override
-  Widget build(BuildContext context) {
-    return TextField(
-      controller: controller,
-      textAlign: textAlign,
-      keyboardType: TextInputType.phone,
-      style: const TextStyle(color: Color(0xFF0829FA)),
-      decoration: InputDecoration(
-        hintText: hintText,
-        hintStyle: const TextStyle(color: Color(0xFF5A5A5A)),
-        filled: true,
-        fillColor: const Color(0xFFE0E4FF),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 18,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: Color(0xFF0829FA)),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: Color(0xFF0058FF)),
-        ),
-      ),
-    );
-  }
-}
-
-class _CodeBox extends StatelessWidget {
-  const _CodeBox();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Column(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [_FieldLabel('الرمز'), SizedBox(height: 10), _CodeField()],
-    );
-  }
-}
-
-class _CodeField extends StatelessWidget {
-  const _CodeField();
-
-  @override
-  Widget build(BuildContext context) {
-    return TextField(
-      readOnly: true,
-      textAlign: TextAlign.center,
-      controller: TextEditingController(text: '+20'),
-      style: const TextStyle(
-        color: Color(0xFF0058FF),
-        fontWeight: FontWeight.w700,
-      ),
-      decoration: InputDecoration(
-        filled: true,
-        fillColor: const Color(0xFFD4DAFF),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 12,
-          vertical: 18,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: Color(0xFF0058FF)),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: Color(0xFF0058FF)),
-        ),
-      ),
-    );
-  }
-}
-
-class _SocialButton extends StatelessWidget {
-  const _SocialButton({required this.label, required this.onTap});
-
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        height: 66,
-        decoration: BoxDecoration(
-          color: const Color(0xFF181818),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFF262626)),
-        ),
-        child: Center(
-          child: Text(
-            label,
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.w700,
-              fontSize: 18,
             ),
           ),
         ),

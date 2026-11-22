@@ -3,6 +3,7 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_theme.dart';
 import '../../app/router/app_router.dart';
 import '../../core/models/driver_offer.dart';
 import '../../core/models/ride_summary.dart';
@@ -136,7 +137,7 @@ class _RideRequestFlowPageState extends State<RideRequestFlowPage> {
     _syncRideState();
     _ridePollingTimer = Timer.periodic(
       const Duration(milliseconds: 1500),
-      (_) => _syncRideState(),
+          (_) => _syncRideState(),
     );
   }
 
@@ -283,7 +284,7 @@ class _RideRequestFlowPageState extends State<RideRequestFlowPage> {
       case 'completed':
         unawaited(NotificationService.instance.showTripCompleted());
         await _showTripCompletedWithFareMessage();
-      // Wait for rider payment confirmation from the completed card.
+    // Wait for rider payment confirmation from the completed card.
       case 'wallet_credited':
         await _playButtonSound();
         if (mounted) {
@@ -292,7 +293,7 @@ class _RideRequestFlowPageState extends State<RideRequestFlowPage> {
               content: Text(
                 'تم إضافة ${_pendingWalletCreditAmount.toStringAsFixed(2)} جنيه إلى محفظتك كباقي المبلغ',
               ),
-              backgroundColor: const Color(0xFF1B5E20),
+              backgroundColor: const Color(0xFFE3F3E9),
               duration: const Duration(seconds: 5),
             ),
           );
@@ -343,11 +344,11 @@ class _RideRequestFlowPageState extends State<RideRequestFlowPage> {
       vehicleModel: json['vehicle_model'] as String?,
       plateNumber: json['plate_number'] as String?,
       etaMinutes:
-          (json['eta_minutes'] as num?)?.toInt() ??
+      (json['eta_minutes'] as num?)?.toInt() ??
           _selectedDriver?.etaMinutes ??
           5,
       distanceKm:
-          (json['distance_km'] as num?)?.toDouble() ??
+      (json['distance_km'] as num?)?.toDouble() ??
           _selectedDriver?.distanceKm ??
           0,
       fare: _ride.estimatedFare,
@@ -357,7 +358,7 @@ class _RideRequestFlowPageState extends State<RideRequestFlowPage> {
   _TripStage _stageFromStatus(String status) {
     switch (status) {
       case 'accepted':
-        // Driver self-accepted; rider needs to confirm.
+      // Driver self-accepted; rider needs to confirm.
         return _TripStage.driverRequested;
       case 'driver_assigned':
         return _TripStage.driverAssigned;
@@ -368,8 +369,8 @@ class _RideRequestFlowPageState extends State<RideRequestFlowPage> {
       case 'completed':
         return _TripStage.completed;
       default:
-        // If status is still pending but we already have a selected driver,
-        // keep driverAssigned so the UI doesn't regress.
+      // If status is still pending but we already have a selected driver,
+      // keep driverAssigned so the UI doesn't regress.
         if (_selectedDriver != null) {
           return _TripStage.driverAssigned;
         }
@@ -558,12 +559,12 @@ class _RideRequestFlowPageState extends State<RideRequestFlowPage> {
 
     final shouldChargeFee =
         !widget.requestData.isDelivery &&
-        const {
-          'accepted',
-          'driver_assigned',
-          'arrived',
-          'on_trip',
-        }.contains(_ride.status);
+            const {
+              'accepted',
+              'driver_assigned',
+              'arrived',
+              'on_trip',
+            }.contains(_ride.status);
 
     if (mounted) {
       final confirmed = await showDialog<bool>(
@@ -731,9 +732,9 @@ class _RideRequestFlowPageState extends State<RideRequestFlowPage> {
     final driver = _selectedDriver ?? _currentOffer;
 
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppTheme.background,
       appBar: AppBar(
-        backgroundColor: Colors.black,
+        backgroundColor: AppTheme.background,
         surfaceTintColor: Colors.transparent,
         title: Text(_pageTitle),
         centerTitle: true,
@@ -754,9 +755,9 @@ class _RideRequestFlowPageState extends State<RideRequestFlowPage> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Color(0x12000000),
-                    Color(0x35000000),
-                    Color(0xCC000000),
+                    Color(0x26FFFFFF),
+                    Color(0x99F6F8FC),
+                    AppTheme.background,
                   ],
                 ),
               ),
@@ -803,8 +804,8 @@ class _RideRequestFlowPageState extends State<RideRequestFlowPage> {
           onButtonTap: _playButtonSound,
         );
       case _TripStage.driverRequested:
-        // Use _selectedDriver if available, otherwise fall back to current offer.
-        // Never show SearchingCard here — the driver has already accepted.
+      // Use _selectedDriver if available, otherwise fall back to current offer.
+      // Never show SearchingCard here — the driver has already accepted.
         final confirmedOffer = driver;
         if (confirmedOffer == null) {
           // Driver data not yet loaded — show a holding card.
@@ -918,7 +919,7 @@ class _FullScreenMapBackground extends StatelessWidget {
                 point: LatLng(destinationLat!, destinationLng!),
                 child: const Icon(
                   Icons.location_on,
-                  color: Colors.red,
+                  color: AppTheme.error,
                   size: 40,
                 ),
               ),
@@ -942,10 +943,10 @@ class _HeroStatusCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(28),
-        color: const Color(0xCC343434),
+        color: AppTheme.accent,
         boxShadow: const [
           BoxShadow(
-            color: Color(0x44000000),
+            color: Color(0x1A182235),
             blurRadius: 24,
             offset: Offset(0, 10),
           ),
@@ -955,7 +956,7 @@ class _HeroStatusCard extends StatelessWidget {
         message,
         textAlign: TextAlign.center,
         style: const TextStyle(
-          color: Colors.white,
+          color: AppTheme.text,
           fontSize: 17,
           fontWeight: FontWeight.w800,
           height: 1.45,
@@ -982,9 +983,9 @@ class _TripSummaryBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.black,
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: const Color(0xFF1F1F1F)),
+        border: Border.all(color: AppTheme.outline),
       ),
       child: Row(
         children: [
@@ -1020,21 +1021,21 @@ class _SummaryTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
       decoration: const BoxDecoration(
-        border: Border(left: BorderSide(color: Color(0xFF1F1F1F))),
+        border: Border(left: BorderSide(color: AppTheme.outline)),
       ),
       child: Column(
         children: [
           Text(
             label,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Color(0xFF8E8E8E), fontSize: 11),
+            style: const TextStyle(color: AppTheme.mutedText, fontSize: 11),
           ),
           const SizedBox(height: 8),
           Text(
             value,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              color: Colors.white,
+              color: AppTheme.text,
               fontSize: 18,
               fontWeight: FontWeight.w800,
             ),
@@ -1057,7 +1058,7 @@ class _SearchingCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFF111111),
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(28),
       ),
       child: Column(
@@ -1079,7 +1080,7 @@ class _SearchingCard extends StatelessWidget {
             'جاري البحث عن أقرب سائق مناسب لرحلتك',
             textAlign: TextAlign.right,
             style: TextStyle(
-              color: Colors.white,
+              color: AppTheme.text,
               fontSize: 20,
               fontWeight: FontWeight.w800,
             ),
@@ -1088,11 +1089,11 @@ class _SearchingCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _DarkInfoBox(label: 'المسافة الحالية', value: _formatDist(ride.distanceKm)),
+                child: _RideInfoBox(label: 'المسافة الحالية', value: _formatDist(ride.distanceKm)),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: const _DarkInfoBox(
+                child: const _RideInfoBox(
                   label: 'زمن الوصول المتوقع',
                   value: '5 دقائق',
                 ),
@@ -1105,7 +1106,7 @@ class _SearchingCard extends StatelessWidget {
             child: OutlinedButton(
               onPressed: onCancelRide,
               style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: Color(0xFFBD6D78)),
+                side: const BorderSide(color: Color(0xFFB75D6A)),
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
@@ -1114,7 +1115,7 @@ class _SearchingCard extends StatelessWidget {
               child: const Text(
                 'إلغاء الطلب',
                 style: TextStyle(
-                  color: Color(0xFFE0A2A9),
+                  color: AppTheme.error,
                   fontWeight: FontWeight.w800,
                 ),
               ),
@@ -1147,7 +1148,7 @@ class _OfferFoundCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFF111111),
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(24),
       ),
       child: Column(
@@ -1156,7 +1157,7 @@ class _OfferFoundCard extends StatelessWidget {
           const Text(
             'أكد التوصيلة',
             style: TextStyle(
-              color: Colors.white,
+              color: AppTheme.text,
               fontSize: 22,
               fontWeight: FontWeight.w800,
             ),
@@ -1167,11 +1168,11 @@ class _OfferFoundCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _DarkInfoBox(label: 'الوصول خلال', value: '${offer.etaMinutes} دقيقة'),
+                child: _RideInfoBox(label: 'الوصول خلال', value: '${offer.etaMinutes} دقيقة'),
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: _DarkInfoBox(label: 'الكابتن يبعد', value: _formatDist(offer.distanceKm)),
+                child: _RideInfoBox(label: 'الكابتن يبعد', value: _formatDist(offer.distanceKm)),
               ),
             ],
           ),
@@ -1182,7 +1183,7 @@ class _OfferFoundCard extends StatelessWidget {
                 child: OutlinedButton(
                   onPressed: isBusy ? null : onReject,
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Color(0xFFBD6D78)),
+                    side: const BorderSide(color: Color(0xFFB75D6A)),
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -1191,7 +1192,7 @@ class _OfferFoundCard extends StatelessWidget {
                   child: const Text(
                     'إلغاء',
                     style: TextStyle(
-                      color: Color(0xFFE0A2A9),
+                      color: AppTheme.error,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -1203,7 +1204,7 @@ class _OfferFoundCard extends StatelessWidget {
                   onPressed: isBusy ? null : onConfirm,
                   style: FilledButton.styleFrom(
                     backgroundColor: const Color(0xFF64C6F2),
-                    foregroundColor: Colors.white,
+                    foregroundColor: AppTheme.text,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -1313,7 +1314,7 @@ class _TripTrackingCardState extends State<_TripTrackingCard> {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFF111111),
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(24),
       ),
       child: Column(
@@ -1331,9 +1332,9 @@ class _TripTrackingCardState extends State<_TripTrackingCard> {
             width: double.infinity,
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
-              color: const Color(0xFF1A1A1A),
+              color: AppTheme.surface,
               borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: const Color(0xFF303030)),
+              border: Border.all(color: AppTheme.outline),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -1341,7 +1342,7 @@ class _TripTrackingCardState extends State<_TripTrackingCard> {
                 Text(
                   _trackingTitle(widget.stage),
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppTheme.text,
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
                   ),
@@ -1351,10 +1352,10 @@ class _TripTrackingCardState extends State<_TripTrackingCard> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      _DarkInfoBox(
+                      _RideInfoBox(
                         label: 'سعر الرحلة',
                         value:
-                            '${widget.ride.estimatedFare.toStringAsFixed(0)} جنيه',
+                        '${widget.ride.estimatedFare.toStringAsFixed(0)} جنيه',
                       ),
                       const SizedBox(height: 14),
                       SizedBox(
@@ -1381,7 +1382,7 @@ class _TripTrackingCardState extends State<_TripTrackingCard> {
                   Row(
                     children: [
                       Expanded(
-                        child: _DarkInfoBox(
+                        child: _RideInfoBox(
                           label: 'رقم اللوحة',
                           value: widget.offer?.plateNumber ?? '-',
                           valueFontSize: 16,
@@ -1389,7 +1390,7 @@ class _TripTrackingCardState extends State<_TripTrackingCard> {
                       ),
                       const SizedBox(width: 12),
                       Expanded(
-                        child: _DarkInfoBox(
+                        child: _RideInfoBox(
                           label: widget.stage == _TripStage.driverAssigned
                               ? 'الوصول خلال'
                               : 'قيمة الرحلة',
@@ -1404,16 +1405,16 @@ class _TripTrackingCardState extends State<_TripTrackingCard> {
                   Row(
                     children: [
                       Expanded(
-                        child: _DarkInfoBox(
+                        child: _RideInfoBox(
                           label: 'مسافة الرحلة',
                           value: _formatDist(widget.ride.distanceKm),
                         ),
                       ),
                       if (widget.stage == _TripStage.driverAssigned &&
-                          widget.offer != null) ...[  
+                          widget.offer != null) ...[
                         const SizedBox(width: 12),
                         Expanded(
-                          child: _DarkInfoBox(
+                          child: _RideInfoBox(
                             label: 'الكابتن يبعد',
                             value: _formatDist(widget.offer!.distanceKm),
                           ),
@@ -1427,7 +1428,7 @@ class _TripTrackingCardState extends State<_TripTrackingCard> {
                     child: OutlinedButton.icon(
                       onPressed: null,
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFFE1B052),
+                        foregroundColor: AppTheme.warning,
                         side: const BorderSide(color: Color(0xFF8A6B2A)),
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         shape: RoundedRectangleBorder(
@@ -1448,7 +1449,7 @@ class _TripTrackingCardState extends State<_TripTrackingCard> {
                   child: OutlinedButton(
                     onPressed: widget.isBusy ? null : widget.onCancelRide,
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: Color(0xFFBD6D78)),
+                      side: const BorderSide(color: Color(0xFFB75D6A)),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
@@ -1457,7 +1458,7 @@ class _TripTrackingCardState extends State<_TripTrackingCard> {
                     child: const Text(
                       'إلغاء الرحلة',
                       style: TextStyle(
-                        color: Color(0xFFE0A2A9),
+                        color: AppTheme.error,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -1556,7 +1557,7 @@ class _DriverHeader extends StatelessWidget {
                               Text(
                                 offer.name,
                                 style: const TextStyle(
-                                  color: Colors.white,
+                                  color: AppTheme.text,
                                   fontSize: 18,
                                   fontWeight: FontWeight.w800,
                                 ),
@@ -1565,7 +1566,7 @@ class _DriverHeader extends StatelessWidget {
                               Text(
                                 '${offer.rating.toStringAsFixed(1)} ⭐',
                                 style: const TextStyle(
-                                  color: Color(0xFFFFC94D),
+                                  color: AppTheme.warning,
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -1627,7 +1628,7 @@ class _DriverHeader extends StatelessWidget {
                           offer.name,
                           textAlign: TextAlign.right,
                           style: const TextStyle(
-                            color: Colors.white,
+                            color: AppTheme.text,
                             fontSize: 18,
                             fontWeight: FontWeight.w800,
                           ),
@@ -1637,7 +1638,7 @@ class _DriverHeader extends StatelessWidget {
                           '${offer.fare.toStringAsFixed(0)} جنيه',
                           textAlign: TextAlign.right,
                           style: const TextStyle(
-                            color: Color(0xFFE6E6E6),
+                            color: AppTheme.mutedText,
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                           ),
@@ -1668,7 +1669,7 @@ class _DriverHeader extends StatelessWidget {
             Text(
               '${offer.rating.toStringAsFixed(1)} ⭐',
               style: const TextStyle(
-                color: Color(0xFFFFC94D),
+                color: AppTheme.warning,
                 fontSize: 14,
                 fontWeight: FontWeight.w800,
               ),
@@ -1679,7 +1680,7 @@ class _DriverHeader extends StatelessWidget {
                 offer.vehicleModel ?? offer.vehicleType ?? 'سيارة',
                 textAlign: TextAlign.right,
                 style: const TextStyle(
-                  color: Color(0xFFCDCDCD),
+                  color: AppTheme.mutedText,
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                 ),
@@ -1710,16 +1711,16 @@ class _PhoneActionButton extends StatelessWidget {
           context: context,
           builder: (dialogContext) {
             return AlertDialog(
-              backgroundColor: const Color(0xFF171717),
+              backgroundColor: AppTheme.surface,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(18),
-                side: const BorderSide(color: Color(0xFF2A2A2A)),
+                side: const BorderSide(color: AppTheme.outline),
               ),
               title: const Text(
                 'رقم السائق',
                 textAlign: TextAlign.right,
                 style: TextStyle(
-                  color: Colors.white,
+                  color: AppTheme.text,
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
                 ),
@@ -1728,7 +1729,7 @@ class _PhoneActionButton extends StatelessWidget {
                 phone.isEmpty ? 'رقم السائق غير متوفر حاليا' : phone,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: AppTheme.text,
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
                 ),
@@ -1745,7 +1746,7 @@ class _PhoneActionButton extends StatelessWidget {
                   child: const Text(
                     'إغلاق',
                     style: TextStyle(
-                      color: Color(0xFFFFB425),
+                      color: AppTheme.warning,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -1783,13 +1784,13 @@ class _MiniBadge extends StatelessWidget {
         vertical: compact ? 9 : 10,
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFF1C1C1C),
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(compact ? 12 : 14),
       ),
       child: Text(
         text,
         style: TextStyle(
-          color: Color(0xFFCDCDCD),
+          color: AppTheme.mutedText,
           fontWeight: FontWeight.w700,
           fontSize: compact ? 13 : 14,
         ),
@@ -1798,8 +1799,8 @@ class _MiniBadge extends StatelessWidget {
   }
 }
 
-class _DarkInfoBox extends StatelessWidget {
-  const _DarkInfoBox({
+class _RideInfoBox extends StatelessWidget {
+  const _RideInfoBox({
     required this.label,
     required this.value,
     this.valueFontSize = 22,
@@ -1814,7 +1815,7 @@ class _DarkInfoBox extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
       decoration: BoxDecoration(
-        color: const Color(0xFF171717),
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -1822,14 +1823,14 @@ class _DarkInfoBox extends StatelessWidget {
           Text(
             label,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Color(0xFF828282), fontSize: 12),
+            style: const TextStyle(color: AppTheme.mutedText, fontSize: 12),
           ),
           const SizedBox(height: 8),
           Text(
             value,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: Colors.white,
+              color: AppTheme.text,
               fontSize: valueFontSize,
               fontWeight: FontWeight.w900,
             ),
@@ -1870,12 +1871,14 @@ class _ProgressActions extends StatelessWidget {
           final isDone = index < currentIndex;
           final background = isActive
               ? const Color(0xFFFFB425)
-              : const Color(0xFF1B1B1B);
+              : isDone
+              ? AppTheme.accent
+              : AppTheme.subtleSurface;
           final foreground = isActive
               ? Colors.black
               : isDone
-              ? const Color(0xFFD6D6D6)
-              : const Color(0xFF6F6F6F);
+              ? AppTheme.primary
+              : AppTheme.mutedText;
 
           return Expanded(
             child: Padding(
@@ -1928,7 +1931,7 @@ class _NoDriversCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: const Color(0xFF111111),
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(28),
       ),
       child: Column(
@@ -1937,7 +1940,7 @@ class _NoDriversCard extends StatelessWidget {
           const Text(
             'لا يوجد سائق متاح الآن',
             style: TextStyle(
-              color: Colors.white,
+              color: AppTheme.text,
               fontSize: 22,
               fontWeight: FontWeight.w800,
             ),
@@ -1946,7 +1949,7 @@ class _NoDriversCard extends StatelessWidget {
           const Text(
             'جرّبي البحث مرة أخرى أو ألغِ الطلب الحالي.',
             textAlign: TextAlign.right,
-            style: TextStyle(color: Color(0xFFA8A8A8), fontSize: 15),
+            style: TextStyle(color: AppTheme.mutedText, fontSize: 15),
           ),
           const SizedBox(height: 18),
           Row(
@@ -1955,7 +1958,7 @@ class _NoDriversCard extends StatelessWidget {
                 child: OutlinedButton(
                   onPressed: onCancel,
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Color(0xFFBD6D78)),
+                    side: const BorderSide(color: Color(0xFFB75D6A)),
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -1964,7 +1967,7 @@ class _NoDriversCard extends StatelessWidget {
                   child: const Text(
                     'إلغاء الطلب',
                     style: TextStyle(
-                      color: Color(0xFFE0A2A9),
+                      color: AppTheme.error,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -2008,9 +2011,9 @@ class _DriverFoundWaitingCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: const Color(0xFF111111),
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: const Color(0xFF4A3A10), width: 1.4),
+        border: Border.all(color: const Color(0xFFEBD498), width: 1.4),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -2018,12 +2021,12 @@ class _DriverFoundWaitingCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: const Color(0xFF1E1600),
+              color: const Color(0xFFFFF4D6),
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.directions_car_rounded,
-              color: Color(0xFFFFB425),
+              color: AppTheme.warning,
               size: 36,
             ),
           ),
@@ -2031,7 +2034,7 @@ class _DriverFoundWaitingCard extends StatelessWidget {
           const Text(
             'سائق قبل رحلتك!',
             style: TextStyle(
-              color: Colors.white,
+              color: AppTheme.text,
               fontSize: 22,
               fontWeight: FontWeight.w900,
             ),
@@ -2039,7 +2042,7 @@ class _DriverFoundWaitingCard extends StatelessWidget {
           const SizedBox(height: 8),
           const Text(
             'جارٍ تحميل بيانات الكابتن...',
-            style: TextStyle(color: Color(0xFFAAAAAA), fontSize: 14),
+            style: TextStyle(color: AppTheme.mutedText, fontSize: 14),
           ),
           const SizedBox(height: 18),
           const SizedBox(
@@ -2047,7 +2050,7 @@ class _DriverFoundWaitingCard extends StatelessWidget {
             height: 36,
             child: CircularProgressIndicator(
               strokeWidth: 3,
-              color: Color(0xFFFFB425),
+              color: AppTheme.warning,
             ),
           ),
           const SizedBox(height: 20),
@@ -2056,7 +2059,7 @@ class _DriverFoundWaitingCard extends StatelessWidget {
             child: OutlinedButton(
               onPressed: onCancel,
               style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: Color(0xFFBD6D78)),
+                side: const BorderSide(color: Color(0xFFB75D6A)),
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
@@ -2065,7 +2068,7 @@ class _DriverFoundWaitingCard extends StatelessWidget {
               child: const Text(
                 'إلغاء الطلب',
                 style: TextStyle(
-                  color: Color(0xFFE0A2A9),
+                  color: AppTheme.error,
                   fontWeight: FontWeight.w800,
                 ),
               ),
@@ -2100,9 +2103,9 @@ class _DriverRequestedCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: const Color(0xFF111111),
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: const Color(0xFF4A3A10), width: 1.4),
+        border: Border.all(color: const Color(0xFFEBD498), width: 1.4),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -2131,7 +2134,7 @@ class _DriverRequestedCard extends StatelessWidget {
                   'سائق قبل رحلتك!',
                   textAlign: TextAlign.right,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: AppTheme.text,
                     fontSize: 20,
                     fontWeight: FontWeight.w900,
                   ),
@@ -2147,14 +2150,14 @@ class _DriverRequestedCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _DarkInfoBox(
+                child: _RideInfoBox(
                   label: 'الأجرة المقدرة',
                   value: '${offer.fare.toStringAsFixed(0)} جنيه',
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: _DarkInfoBox(
+                child: _RideInfoBox(
                   label: 'وقت الوصول',
                   value: '${offer.etaMinutes} دقائق',
                 ),
@@ -2166,7 +2169,7 @@ class _DriverRequestedCard extends StatelessWidget {
             'هل تقبل هذا الكابتن؟',
             textAlign: TextAlign.right,
             style: TextStyle(
-              color: Color(0xFFCACACA),
+              color: AppTheme.mutedText,
               fontSize: 15,
               fontWeight: FontWeight.w700,
             ),
@@ -2179,7 +2182,7 @@ class _DriverRequestedCard extends StatelessWidget {
                 child: OutlinedButton(
                   onPressed: isBusy ? null : onReject,
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Color(0xFFBD6D78)),
+                    side: const BorderSide(color: Color(0xFFB75D6A)),
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -2188,7 +2191,7 @@ class _DriverRequestedCard extends StatelessWidget {
                   child: const Text(
                     'رفض',
                     style: TextStyle(
-                      color: Color(0xFFE0A2A9),
+                      color: AppTheme.error,
                       fontWeight: FontWeight.w800,
                       fontSize: 16,
                     ),

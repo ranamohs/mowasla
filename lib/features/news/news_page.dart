@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_theme.dart';
 import '../../core/constants/app_assets.dart';
 import '../../core/models/app_news.dart';
 import '../../core/network/api_client.dart';
@@ -90,7 +91,7 @@ class _NewsPageState extends State<NewsPage> {
           title: const Text(
             'أخبار مواصلة',
             style: TextStyle(
-              color: Colors.white,
+              color: AppTheme.text,
               fontSize: 20,
               fontWeight: FontWeight.w800,
             ),
@@ -113,7 +114,7 @@ class _NewsPageState extends State<NewsPage> {
               padding: const EdgeInsetsDirectional.only(end: 4),
               child: IconButton(
                 onPressed: _loadNews,
-                icon: const Icon(Icons.refresh_rounded, color: Colors.white),
+                icon: const Icon(Icons.refresh_rounded, color: AppTheme.text),
               ),
             ),
           ],
@@ -140,19 +141,19 @@ class _NewsPageState extends State<NewsPage> {
                     ),
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? const Color(0xFF0829FA)
-                          : const Color(0xFF181818),
+                          ? AppTheme.primary
+                          : AppTheme.surface,
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
                         color: isSelected
-                            ? const Color(0xFF0829FA)
-                            : const Color(0xFF2A2A2A),
+                            ? AppTheme.primary
+                            : AppTheme.outline,
                       ),
                     ),
                     child: Text(
                       filter,
                       style: TextStyle(
-                        color: isSelected ? Colors.black : const Color(0xFFB7B7B7),
+                        color: isSelected ? Colors.white : AppTheme.mutedText,
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
                       ),
@@ -177,7 +178,7 @@ class _NewsPageState extends State<NewsPage> {
                     child: Text(
                       _errorMessage!,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.white70),
+                      style: const TextStyle(color: AppTheme.mutedText),
                     ),
                   ),
                 );
@@ -188,7 +189,7 @@ class _NewsPageState extends State<NewsPage> {
                   child: Text(
                     'لا توجد أخبار حالياً',
                     style: TextStyle(
-                      color: Color(0xFFB7B7B7),
+                      color: AppTheme.mutedText,
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
                     ),
@@ -217,11 +218,11 @@ class _NewsPageState extends State<NewsPage> {
       width: 38,
       height: 38,
       decoration: BoxDecoration(
-        color: const Color(0xFF1B1B1B),
+        color: AppTheme.surface,
         shape: BoxShape.circle,
-        border: Border.all(color: const Color(0x22FF8A2B)),
+        border: Border.all(color: AppTheme.outline),
       ),
-      child: Icon(icon, color: Colors.white, size: 20),
+      child: Icon(icon, color: AppTheme.text, size: 20),
     );
   }
 }
@@ -237,12 +238,12 @@ class _NewsArticleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF141414),
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFF2A2A2A)),
+        border: Border.all(color: AppTheme.outline),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.22),
+            color: Colors.black.withValues(alpha: 0.10),
             blurRadius: 12,
             offset: const Offset(0, 6),
           ),
@@ -273,7 +274,7 @@ class _NewsArticleCard extends StatelessWidget {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [Color(0x11000000), Color(0x99000000)],
+                        colors: [Color(0xB3FFFFFF), Color(0xE6FFFFFF)],
                       ),
                     ),
                   ),
@@ -281,7 +282,7 @@ class _NewsArticleCard extends StatelessWidget {
                     alignment: Alignment.center,
                     child: Icon(
                       article.icon,
-                      color: const Color(0xFF0829FA),
+                      color: AppTheme.primary,
                       size: 68,
                     ),
                   ),
@@ -294,13 +295,13 @@ class _NewsArticleCard extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xCC111111),
+                        color: AppTheme.surface,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
                         article.category,
                         style: const TextStyle(
-                          color: Color(0xFF0829FA),
+                          color: AppTheme.primary,
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                         ),
@@ -320,7 +321,7 @@ class _NewsArticleCard extends StatelessWidget {
                   article.title,
                   textAlign: TextAlign.right,
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppTheme.text,
                     fontSize: 24,
                     fontWeight: FontWeight.w800,
                     height: 1.25,
@@ -331,7 +332,7 @@ class _NewsArticleCard extends StatelessWidget {
                   article.subtitle,
                   textAlign: TextAlign.right,
                   style: const TextStyle(
-                    color: Color(0xFFB8B8B8),
+                    color: AppTheme.mutedText,
                     fontSize: 13,
                     height: 1.6,
                   ),
@@ -348,8 +349,8 @@ class _NewsArticleCard extends StatelessWidget {
                       );
                     },
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF0829FA),
-                      foregroundColor: Colors.black,
+                      backgroundColor: AppTheme.primary,
+                      foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),

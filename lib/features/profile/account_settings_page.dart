@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import '../../core/theme/app_theme.dart';
 import '../../core/network/api_client.dart';
 import '../auth/data/rider_session_store.dart';
 import 'profile_state.dart';
@@ -196,16 +197,16 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
       animation: _profileState,
       builder: (context, _) {
         return Scaffold(
-          backgroundColor: Colors.black,
+          backgroundColor: AppTheme.background,
           appBar: AppBar(
-            backgroundColor: Colors.black,
+            backgroundColor: AppTheme.background,
             surfaceTintColor: Colors.transparent,
             elevation: 0,
             centerTitle: true,
             title: const Text(
               'إعدادات الحساب',
               style: TextStyle(
-                color: Colors.white,
+                color: AppTheme.text,
                 fontSize: 20,
                 fontWeight: FontWeight.w800,
               ),
@@ -228,10 +229,10 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             gradient: const LinearGradient(
-                              colors: [Color(0xFF0829FA), Color(0xFFD46A17)],
+                              colors: [AppTheme.primary, Color(0xFFD46A17)],
                             ),
                             border: Border.all(
-                              color: const Color(0xFF0829FA),
+                              color: AppTheme.primary,
                               width: 2,
                             ),
                           ),
@@ -240,7 +241,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                             child: Container(
                               decoration: const BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: Color(0xFF181818),
+                                color: AppTheme.surface,
                               ),
                               clipBehavior: Clip.antiAlias,
                               child: _buildAvatarContent(),
@@ -257,29 +258,29 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                               width: 34,
                               height: 34,
                               decoration: BoxDecoration(
-                                color: const Color(0xFF0829FA),
+                                color: AppTheme.primary,
                                 shape: BoxShape.circle,
                                 border: Border.all(
-                                  color: Colors.black,
+                                  color: AppTheme.surface,
                                   width: 2,
                                 ),
                               ),
                               child: _isPickingImage
                                   ? const Padding(
-                                      padding: EdgeInsets.all(8),
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2.2,
-                                        valueColor:
-                                            AlwaysStoppedAnimation<Color>(
-                                          Colors.black,
-                                        ),
-                                      ),
-                                    )
+                                padding: EdgeInsets.all(8),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2.2,
+                                  valueColor:
+                                  AlwaysStoppedAnimation<Color>(
+                                    Colors.white,
+                                  ),
+                                ),
+                              )
                                   : const Icon(
-                                      Icons.edit_rounded,
-                                      color: Colors.black,
-                                      size: 18,
-                                    ),
+                                Icons.edit_rounded,
+                                color: Colors.white,
+                                size: 18,
+                              ),
                             ),
                           ),
                         ),
@@ -291,7 +292,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                     'معلومات الحساب',
                     textAlign: TextAlign.right,
                     style: TextStyle(
-                      color: Colors.white,
+                      color: AppTheme.text,
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
                     ),
@@ -332,7 +333,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                     child: Text(
                       'النوع',
                       style: TextStyle(
-                        color: Color(0xFF0829FA),
+                        color: AppTheme.primary,
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                       ),
@@ -372,8 +373,8 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                     child: ElevatedButton(
                       onPressed: _isSaving ? null : _saveProfile,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF0829FA),
-                        foregroundColor: Colors.black,
+                        backgroundColor: AppTheme.primary,
+                        foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
@@ -427,7 +428,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
         Text(
           label,
           style: const TextStyle(
-            color: Color(0xFF0829FA),
+            color: AppTheme.primary,
             fontSize: 14,
             fontWeight: FontWeight.w700,
           ),
@@ -435,22 +436,22 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
         const SizedBox(height: 8),
         Container(
           decoration: BoxDecoration(
-            color: const Color(0xFF181818),
+            color: AppTheme.surface,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFF2A2A2A)),
+            border: Border.all(color: AppTheme.outline),
           ),
           child: TextField(
             controller: controller,
             keyboardType: keyboardType,
             textAlign: TextAlign.right,
             style: const TextStyle(
-              color: Colors.white,
+              color: AppTheme.text,
               fontSize: 16,
             ),
             decoration: InputDecoration(
               hintText: hint,
               hintStyle: const TextStyle(
-                color: Color(0xFF6E6E6E),
+                color: AppTheme.mutedText,
                 fontSize: 15,
               ),
               border: InputBorder.none,
@@ -460,7 +461,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
               ),
               prefixIcon: Icon(
                 icon,
-                color: const Color(0xFF0829FA),
+                color: AppTheme.primary,
               ),
             ),
           ),
@@ -491,10 +492,10 @@ class _GenderButton extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFF0829FA) : const Color(0xFF181818),
+          color: selected ? AppTheme.primary : AppTheme.surface,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: selected ? const Color(0xFF0829FA) : const Color(0xFF2A2A2A),
+            color: selected ? AppTheme.primary : AppTheme.outline,
           ),
         ),
         child: Row(
@@ -502,14 +503,14 @@ class _GenderButton extends StatelessWidget {
           children: [
             Icon(
               icon,
-              color: selected ? Colors.black : const Color(0xFF8A8A8A),
+              color: selected ? Colors.white : AppTheme.mutedText,
               size: 22,
             ),
             const SizedBox(width: 8),
             Text(
               label,
               style: TextStyle(
-                color: selected ? Colors.black : const Color(0xFF8A8A8A),
+                color: selected ? Colors.white : AppTheme.mutedText,
                 fontSize: 16,
                 fontWeight: FontWeight.w800,
               ),

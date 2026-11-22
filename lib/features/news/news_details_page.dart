@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_theme.dart';
 import '../../core/constants/app_assets.dart';
 import '../../core/models/app_news.dart';
 
@@ -14,7 +15,7 @@ class NewsDetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF020202),
+      backgroundColor: AppTheme.background,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 20),
@@ -28,7 +29,7 @@ class NewsDetailsPage extends StatelessWidget {
               title: const Text(
                 'تفاصيل الخبر',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: AppTheme.text,
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
                 ),
@@ -38,7 +39,7 @@ class NewsDetailsPage extends StatelessWidget {
                   onPressed: () => Navigator.of(context).pop(),
                   icon: const Icon(
                     Icons.arrow_forward_rounded,
-                    color: Colors.white,
+                    color: AppTheme.text,
                   ),
                 ),
               ],
@@ -66,7 +67,7 @@ class NewsDetailsPage extends StatelessWidget {
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          colors: [Color(0x11000000), Color(0xCC000000)],
+                          colors: [Color(0xB3FFFFFF), Color(0xE6FFFFFF)],
                         ),
                       ),
                     ),
@@ -74,7 +75,7 @@ class NewsDetailsPage extends StatelessWidget {
                       alignment: Alignment.center,
                       child: Icon(
                         article.icon,
-                        color: const Color(0xFF0829FA),
+                        color: AppTheme.primary,
                         size: 78,
                       ),
                     ),
@@ -86,15 +87,15 @@ class NewsDetailsPage extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: const Color(0xFF181818),
+                color: AppTheme.surface,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0x22FF8A2B)),
+                border: Border.all(color: AppTheme.outline),
               ),
               child: Text(
                 article.category,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  color: Color(0xFF0829FA),
+                  color: AppTheme.primary,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -104,7 +105,7 @@ class NewsDetailsPage extends StatelessWidget {
               article.title,
               textAlign: TextAlign.right,
               style: const TextStyle(
-                color: Colors.white,
+                color: AppTheme.text,
                 fontSize: 28,
                 fontWeight: FontWeight.w800,
                 height: 1.3,
@@ -115,7 +116,7 @@ class NewsDetailsPage extends StatelessWidget {
               article.subtitle,
               textAlign: TextAlign.right,
               style: const TextStyle(
-                color: Color(0xFFB8B8B8),
+                color: AppTheme.mutedText,
                 fontSize: 15,
                 height: 1.7,
               ),
@@ -124,15 +125,15 @@ class NewsDetailsPage extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFF141414),
+                color: AppTheme.surface,
                 borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: const Color(0xFF2A2A2A)),
+                border: Border.all(color: AppTheme.outline),
               ),
               child: Text(
                 article.details,
                 textAlign: TextAlign.right,
                 style: const TextStyle(
-                  color: Color(0xFFE5E5E5),
+                  color: AppTheme.mutedText,
                   fontSize: 15,
                   height: 1.9,
                 ),

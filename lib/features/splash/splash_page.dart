@@ -103,13 +103,13 @@ class _SplashPageState extends State<SplashPage>
                 ),
               ),
               const Spacer(),
-            //  const SizedBox(height: 20),
+              //  const SizedBox(height: 20),
               Align(
                 alignment: Alignment.centerRight,
                 child: Text(
                   'جاري التحميل...',
                   style: textTheme.bodyLarge?.copyWith(
-                    color: const Color(0xFF0000FF),
+                    color: AppTheme.primary,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -122,9 +122,9 @@ class _SplashPageState extends State<SplashPage>
                     value: _controller.value,
                     minHeight: 6,
                     borderRadius: BorderRadius.circular(20),
-                    backgroundColor: const Color(0xFF0000FF),
+                    backgroundColor: AppTheme.primary,
                     valueColor: const AlwaysStoppedAnimation<Color>(
-                      Color(0xFF0000FF),
+                      AppTheme.primary,
                     ),
                   );
                 },
@@ -134,14 +134,14 @@ class _SplashPageState extends State<SplashPage>
                 'تجربه نقل فاخره في انتظارك',
                 textAlign: TextAlign.center,
                 style: textTheme.bodyMedium?.copyWith(
-                  color: const Color(0xFF0000FF),
+                  color: AppTheme.primary,
                 ),
               ),
               const SizedBox(height: 20),
               Text(
                 '© 2026 Mowsla',
                 style: textTheme.bodyMedium?.copyWith(
-                  color: const Color(0xFF0000FF),
+                  color: AppTheme.primary,
                 ),
               ),
             ],

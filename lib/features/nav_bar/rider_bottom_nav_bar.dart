@@ -1,5 +1,7 @@
 ﻿import 'package:flutter/material.dart';
 
+import '../../core/theme/app_theme.dart';
+
 class RiderBottomNavBar extends StatelessWidget {
   const RiderBottomNavBar({
     super.key,
@@ -21,12 +23,12 @@ class RiderBottomNavBar extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
-        color: const Color(0xFF111111),
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0x22FF8A2B)),
+        border: Border.all(color: AppTheme.outline),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.28),
+            color: Colors.black.withValues(alpha: 0.10),
             blurRadius: 18,
             offset: const Offset(0, 8),
           ),
@@ -49,7 +51,7 @@ class RiderBottomNavBar extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? const Color(0xFF0829FA)
+                        ? AppTheme.primary
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(18),
                   ),
@@ -63,7 +65,7 @@ class RiderBottomNavBar extends StatelessWidget {
                           item.icon,
                           size: 20,
                           color:
-                              isSelected ? Colors.black : const Color(0xFF0829FA),
+                          isSelected ? Colors.white : AppTheme.primary,
                         ),
                         const SizedBox(height: 4),
                         Text(
@@ -72,7 +74,7 @@ class RiderBottomNavBar extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            color: isSelected ? Colors.black : Colors.white,
+                            color: isSelected ? Colors.white : AppTheme.text,
                             fontWeight: FontWeight.w700,
                             fontSize: 11,
                           ),
