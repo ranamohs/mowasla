@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
-import '../../../../core/network/api_client.dart';
 import '../../../../core/widgets/primary_action_button.dart';
 import 'otp_verification_page.dart';
 
@@ -12,7 +12,6 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final ApiClient _apiClient = ApiClient();
   final TextEditingController _phoneController = TextEditingController();
   bool _isSubmitting = false;
 
@@ -23,62 +22,64 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future<void> _login() async {
-    final phone = _phoneController.text.trim();
-    if (phone.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('أدخل رقم الهاتف أولاً')),
-      );
+    var phone = _phoneController.text.trim().replaceAll(RegExp(r'\s+'), '');
+    if (phone.startsWith('+20')) phone = phone.substring(3);
+    if (phone.startsWith('20') && phone.length == 12)
+      phone = phone.substring(2);
+    if (phone.startsWith('0')) phone = phone.substring(1);
+
+    if (!RegExp(r'^1[0125]\d{8}$').hasMatch(phone)) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('أدخل رقم هاتف مصري صحيح')));
       return;
     }
 
     setState(() => _isSubmitting = true);
+    final normalizedPhone = '+20$phone';
 
     try {
-      final response = await _apiClient.post(
-        '/rider/login',
-        body: {'phone': phone},
+      await FirebaseAuth.instance.verifyPhoneNumber(
+        phoneNumber: normalizedPhone,
+        timeout: const Duration(seconds: 60),
+        verificationCompleted: (credential) {},
+        verificationFailed: (error) {
+          if (!mounted) return;
+          setState(() => _isSubmitting = false);
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(error.message ?? 'تعذر إرسال رمز التحقق')),
+          );
+        },
+        codeSent: (verificationId, resendToken) {
+          if (!mounted) return;
+          setState(() => _isSubmitting = false);
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => OtpVerificationPage(
+                phoneNumber: phone,
+                countryCode: '+20',
+                verificationId: verificationId,
+                resendToken: resendToken,
+              ),
+            ),
+          );
+        },
+        codeAutoRetrievalTimeout: (verificationId) {
+          if (mounted) setState(() => _isSubmitting = false);
+        },
       );
-
-      if (!mounted) {
-        return;
-      }
-
-      final message = (response['message'] ?? 'تم إرسال رمز التحقق على واتساب.').toString();
+    } on FirebaseAuthException catch (error) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message)),
+        SnackBar(content: Text(error.message ?? 'تعذر إرسال رمز التحقق')),
       );
-
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => OtpVerificationPage(
-            phoneNumber: phone,
-            countryCode: '+20',
-          ),
-        ),
-      );
-    } on ApiException catch (error) {
-      if (!mounted) {
-        return;
-      }
-
+      setState(() => _isSubmitting = false);
+    } catch (error) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error.message)),
+        SnackBar(content: Text('حدث خطأ أثناء إرسال رمز التحقق: $error')),
       );
-    } catch (error, stackTrace) {
-      debugPrint('Rider login unexpected error: $error');
-      debugPrintStack(stackTrace: stackTrace);
-
-      if (!mounted) {
-        return;
-      }
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('حدث خطأ أثناء تسجيل الدخول: $error')),
-      );
-    } finally {
-      if (mounted) {
-        setState(() => _isSubmitting = false);
-      }
+      setState(() => _isSubmitting = false);
     }
   }
 
@@ -87,9 +88,8 @@ class _LoginPageState extends State<LoginPage> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF020202),
+      backgroundColor: Color(0xFFFFFFFF),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF020202),
         surfaceTintColor: Colors.transparent,
         centerTitle: true,
         actions: [
@@ -97,14 +97,14 @@ class _LoginPageState extends State<LoginPage> {
             onPressed: () => Navigator.pop(context),
             icon: const Icon(
               Icons.arrow_forward_rounded,
-              color: Colors.white,
+              color: const Color(0xFF0000FF),
             ),
           ),
         ],
         title: const Text(
           'تسجيل الدخول',
           style: TextStyle(
-            color: Colors.white,
+            color: const Color(0xFF0000FF),
             fontWeight: FontWeight.w800,
           ),
         ),
@@ -131,7 +131,9 @@ class _LoginPageState extends State<LoginPage> {
                         borderRadius: BorderRadius.circular(22),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF0000FF).withValues(alpha: 0.18),
+                            color: const Color(
+                              0xFF0000FF,
+                            ).withValues(alpha: 0.18),
                             blurRadius: 24,
                             spreadRadius: 2,
                           ),
@@ -152,7 +154,7 @@ class _LoginPageState extends State<LoginPage> {
                       children: const [
                         TextSpan(
                           text: 'مرحبًا بك في ',
-                          style: TextStyle(color: Colors.white),
+                          style: TextStyle(color: Color(0xFF0000FF)),
                         ),
                         TextSpan(
                           text: 'مواصلة',
@@ -163,7 +165,7 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    'أدخل رقم هاتفك للمتابعة المباشرة من خلال الخادم',
+                    'أدخل رقم هاتفك لاستلام رمز التحقق عبر رسالة SMS',
                     textAlign: TextAlign.right,
                     style: textTheme.bodyMedium?.copyWith(
                       color: const Color(0xFF979797),
@@ -172,10 +174,7 @@ class _LoginPageState extends State<LoginPage> {
                   const SizedBox(height: 28),
                   Row(
                     children: [
-                      const Expanded(
-                        flex: 2,
-                        child: _CodeBox(),
-                      ),
+                      const Expanded(flex: 2, child: _CodeBox()),
                       const SizedBox(width: 10),
                       Expanded(
                         flex: 4,
@@ -222,51 +221,9 @@ class _LoginPageState extends State<LoginPage> {
                     label: _isSubmitting ? 'جارٍ الدخول...' : 'تسجيل الدخول',
                     icon: Icons.arrow_back_ios,
                     expanded: true,
-                    onPressed:  () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => OtpVerificationPage(
-                            phoneNumber: '1029222350',
-                            countryCode: '+20',
-                          ),
-                        ),
-                      );
-                    } ,
+                    onPressed: _isSubmitting ? () {} : _login,
                   ),
                   const SizedBox(height: 24),
-                  Row(
-                    children: [
-                      const Expanded(child: Divider(color: Color(0xFF1C1C1C))),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Text(
-                          'أو عبر',
-                          style: textTheme.bodyMedium?.copyWith(
-                            color: const Color(0xFF7A7A7A),
-                          ),
-                        ),
-                      ),
-                      const Expanded(child: Divider(color: Color(0xFF1C1C1C))),
-                    ],
-                  ),
-                  const SizedBox(height: 18),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _SocialButton(
-                          label: 'iOS',
-                          onTap: () {},
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: _SocialButton(
-                          label: 'Google',
-                          onTap: () {},
-                        ),
-                      ),
-                    ],
-                  ),
                 ],
               ),
             ),
@@ -314,19 +271,19 @@ class _InputBox extends StatelessWidget {
       controller: controller,
       textAlign: textAlign,
       keyboardType: TextInputType.phone,
-      style: const TextStyle(color: Colors.white),
+      style: const TextStyle(color: Color(0xFF0829FA)),
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: const TextStyle(color: Color(0xFF5A5A5A)),
         filled: true,
-        fillColor: const Color(0xFF181818),
+        fillColor: const Color(0xFFE0E4FF),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 18,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: Color(0xFF262626)),
+          borderSide: const BorderSide(color: Color(0xFF0829FA)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
@@ -344,11 +301,7 @@ class _CodeBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Column(
       crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        _FieldLabel('الرمز'),
-        SizedBox(height: 10),
-        _CodeField(),
-      ],
+      children: [_FieldLabel('الرمز'), SizedBox(height: 10), _CodeField()],
     );
   }
 }
@@ -363,19 +316,19 @@ class _CodeField extends StatelessWidget {
       textAlign: TextAlign.center,
       controller: TextEditingController(text: '+20'),
       style: const TextStyle(
-        color: Colors.white,
+        color: Color(0xFF0058FF),
         fontWeight: FontWeight.w700,
       ),
       decoration: InputDecoration(
         filled: true,
-        fillColor: const Color(0xFF181818),
+        fillColor: const Color(0xFFD4DAFF),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 12,
           vertical: 18,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: Color(0xFF262626)),
+          borderSide: const BorderSide(color: Color(0xFF0058FF)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
@@ -387,10 +340,7 @@ class _CodeField extends StatelessWidget {
 }
 
 class _SocialButton extends StatelessWidget {
-  const _SocialButton({
-    required this.label,
-    required this.onTap,
-  });
+  const _SocialButton({required this.label, required this.onTap});
 
   final String label;
   final VoidCallback onTap;

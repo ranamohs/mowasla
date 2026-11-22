@@ -3,9 +3,9 @@
 class AppTheme {
   static const Color _primary = Color(0xFF0058FF);
   static const Color _secondary = Color(0xFF0000FF);
-  static const Color _surface = Color(0xFF141414);
+  static const Color _surface = Color(0xFFFFFFFF);
   static const Color _surfaceHigh = Color(0xFF1D1D1D);
-  static const Color _background = Color(0xFF050505);
+  static const Color _background = Color(0xFFFFFFFF);
   static const Color _textPrimary = Color(0xFFFFF4CC);
   static const Color _textSecondary = Color(0xFF0080FF);
 

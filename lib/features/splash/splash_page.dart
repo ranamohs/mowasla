@@ -85,7 +85,7 @@ class _SplashPageState extends State<SplashPage>
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF050505),
+      backgroundColor: Color(0xFFD6E9FD),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 26),
@@ -109,7 +109,7 @@ class _SplashPageState extends State<SplashPage>
                 child: Text(
                   'جاري التحميل...',
                   style: textTheme.bodyLarge?.copyWith(
-                    color: const Color(0xFFFFFEFE),
+                    color: const Color(0xFF0000FF),
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -122,7 +122,7 @@ class _SplashPageState extends State<SplashPage>
                     value: _controller.value,
                     minHeight: 6,
                     borderRadius: BorderRadius.circular(20),
-                    backgroundColor: const Color(0xFFFFFEFE),
+                    backgroundColor: const Color(0xFF0000FF),
                     valueColor: const AlwaysStoppedAnimation<Color>(
                       Color(0xFF0000FF),
                     ),
@@ -134,14 +134,14 @@ class _SplashPageState extends State<SplashPage>
                 'تجربه نقل فاخره في انتظارك',
                 textAlign: TextAlign.center,
                 style: textTheme.bodyMedium?.copyWith(
-                  color: const Color(0xFFFFFEFE),
+                  color: const Color(0xFF0000FF),
                 ),
               ),
               const SizedBox(height: 20),
               Text(
                 '© 2026 Mowsla',
                 style: textTheme.bodyMedium?.copyWith(
-                  color: const Color(0xFFFFFEFE),
+                  color: const Color(0xFF0000FF),
                 ),
               ),
             ],

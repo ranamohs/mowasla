@@ -73,7 +73,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
     return Scaffold(
       body: Container(
-        color: const Color(0xFF020202),
+        color: const Color(0xFFFFFFFF),
         child: SafeArea(
           child: Column(
             children: [
@@ -150,7 +150,7 @@ class _OnboardingSlide extends StatelessWidget {
             width: double.infinity,
             constraints: const BoxConstraints(maxHeight: 360),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFFFFF),
+              color: const Color(0xFF0829FA),
               borderRadius: BorderRadius.circular(28),
             ),
             clipBehavior: Clip.antiAlias,
@@ -163,7 +163,7 @@ class _OnboardingSlide extends StatelessWidget {
             style: textTheme.headlineMedium?.copyWith(
               fontSize: 30,
               fontWeight: FontWeight.w900,
-              color: const Color(0xFFFFFFFF),
+              color: const Color(0xFF0829FA),
             ),
           ),
           const SizedBox(height: 14),
@@ -192,7 +192,7 @@ class _BrandHeader extends StatelessWidget {
         const Text(
           'مواصلة',
           style: TextStyle(
-            color: Colors.white,
+            color: const Color(0xFF0000FF),
             fontSize: 24,
             fontWeight: FontWeight.w800,
           ),
@@ -241,7 +241,7 @@ class _PageIndicator extends StatelessWidget {
             decoration: BoxDecoration(
               color: isActive
                   ? const Color(0xFF0000FF)
-                  : const Color(0xFFFFFEFE),
+                  : const Color(0xFFB3B3B3),
               borderRadius: BorderRadius.circular(20),
             ),
           ),

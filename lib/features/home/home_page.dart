@@ -38,7 +38,6 @@ class _RiderHomePageState extends State<RiderHomePage> {
     ];
 
     return Scaffold(
-      backgroundColor: const Color(0xFF020202),
       body: SafeArea(
         child: Column(
           children: [
@@ -153,7 +152,7 @@ class _HomeTabState extends State<_HomeTab> {
     final points = [
       {'lat': _pickupLat, 'lng': _pickupLng},
       ..._selectedDestinations.map(
-        (place) => {'lat': place.latitude, 'lng': place.longitude},
+            (place) => {'lat': place.latitude, 'lng': place.longitude},
       ),
     ];
 
@@ -193,7 +192,31 @@ class _HomeTabState extends State<_HomeTab> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final arguments = ModalRoute.of(context)?.settings.arguments;
+      if (arguments is Map<String, dynamic> &&
+          arguments['pickupLat'] != null &&
+          arguments['pickupLng'] != null) {
+        setState(() {
+          _pickupLat = (arguments['pickupLat'] as num).toDouble();
+          _pickupLng = (arguments['pickupLng'] as num).toDouble();
+          _currentLocationLabel = arguments['pickupLabel']?.toString();
+        });
+        unawaited(_updateDistanceToDestination());
+        return;
+      }
+
+      final savedPickup = await RiderSessionStore.getPickupLocation();
+      if (savedPickup != null && mounted) {
+        setState(() {
+          _pickupLat = (savedPickup['lat'] as num).toDouble();
+          _pickupLng = (savedPickup['lng'] as num).toDouble();
+          _currentLocationLabel = savedPickup['label']?.toString();
+        });
+        unawaited(_updateDistanceToDestination());
+        return;
+      }
+
       _refreshCurrentLocation(showErrors: false);
     });
   }
@@ -209,13 +232,13 @@ class _HomeTabState extends State<_HomeTab> {
       MaterialPageRoute<dynamic>(
         builder: (_) => _insideCity
             ? DestinationPage(
-                multiSelect: _isMultiStopTrip,
-                initialSelectedPlaces: _selectedDestinations,
-              )
+          multiSelect: _isMultiStopTrip,
+          initialSelectedPlaces: _selectedDestinations,
+        )
             : OutsideCityDestinationPage(
-                multiSelect: _isMultiStopTrip,
-                initialSelectedPlaces: _selectedDestinations,
-              ),
+          multiSelect: _isMultiStopTrip,
+          initialSelectedPlaces: _selectedDestinations,
+        ),
       ),
     );
 
@@ -439,15 +462,15 @@ class _HomeTabState extends State<_HomeTab> {
             'route_stops': _selectedDestinations
                 .map(
                   (place) => {
-                    'id': place.id,
-                    'name': place.name,
-                    'category': place.category,
-                    'scope': place.scope,
-                    'latitude': place.latitude,
-                    'longitude': place.longitude,
-                    'price': place.price,
-                  },
-                )
+                'id': place.id,
+                'name': place.name,
+                'category': place.category,
+                'scope': place.scope,
+                'latitude': place.latitude,
+                'longitude': place.longitude,
+                'price': place.price,
+              },
+            )
                 .toList(),
           'inside_city': _insideCity,
           'trip_type': _selectedTripType.label,
@@ -488,7 +511,7 @@ class _HomeTabState extends State<_HomeTab> {
         if (mounted) {
           Navigator.of(context).pushNamedAndRemoveUntil(
             '/login',
-            (route) => false,
+                (route) => false,
           );
         }
         return;
@@ -725,7 +748,7 @@ class _HomeTabState extends State<_HomeTab> {
                 Text(
                   'المحطات المختارة (${_selectedDestinations.length})',
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: Colors.red,
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
                   ),
@@ -777,8 +800,8 @@ class _HomeTabState extends State<_HomeTab> {
           label: _isSubmittingRide
               ? 'جارٍ إنشاء الطلب...'
               : (_selectedTripType == _TripTypeOption.parcel
-                  ? 'أرسل طلب الطرد'
-                  : 'ابحث عن مواصلة'),
+              ? 'أرسل طلب الطرد'
+              : 'ابحث عن مواصلة'),
           icon: _selectedTripType == _TripTypeOption.parcel
               ? Icons.inventory_2_rounded
               : Icons.search_rounded,
@@ -841,14 +864,14 @@ class _HomeTabState extends State<_HomeTab> {
               icon,
               size: 30,
               color: selected
-                  ? const Color(0xFFFFFFFF)
+                  ? Colors.red
                   : const Color(0xFF7C7C7C),
             ),
             const SizedBox(height: 10),
             Text(
               label,
               style: TextStyle(
-                color: selected ? Colors.white : const Color(0xFFB7B7B7),
+                color: selected ? Colors.red : const Color(0xFFB7B7B7),
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -887,7 +910,7 @@ class _HomeTabState extends State<_HomeTab> {
           Text(
             label,
             style: TextStyle(
-              color: Colors.white.withValues(alpha: selected ? 1 : 0.7),
+              color: Colors.red.withValues(alpha: selected ? 1 : 0.7),
             ),
           ),
         ],
@@ -900,11 +923,11 @@ class _HomeTabState extends State<_HomeTab> {
       width: 42,
       height: 42,
       decoration: BoxDecoration(
-        color: const Color(0xFF1B1B1B),
+        color: const Color(0xFDE9E8FF),
         shape: BoxShape.circle,
         border: Border.all(color: const Color(0xFF314CFD)),
       ),
-      child: Icon(icon, color: Colors.white, size: 22),
+      child: Icon(icon, color: Color(0xFF314CFD), size: 22),
     );
   }
 }
@@ -1000,7 +1023,7 @@ class _EditableLocationInput extends StatelessWidget {
             child: TextField(
               controller: controller,
               textAlign: TextAlign.right,
-              style: const TextStyle(color: Colors.white, fontSize: 16),
+              style: const TextStyle(color: Colors.red, fontSize: 16),
               decoration: InputDecoration(
                 hintText: hint,
                 hintStyle: const TextStyle(

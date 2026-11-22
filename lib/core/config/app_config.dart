@@ -1,14 +1,15 @@
+
 import 'dart:io';
 
 abstract final class AppConfig {
   static const String productionBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://mowasla.nivex.com.eg/public/index.php',
+    defaultValue: 'https://mowsala.com/public/index.php',
   );
 
   static const String developmentBaseUrl = String.fromEnvironment(
     'DEV_API_BASE_URL',
-    defaultValue: 'http://mowasla.nivex.com.eg/public/index.php',
+    defaultValue: 'https://mowsala.com/public/index.php',
   );
 
   static const String mapProductionBaseUrl = String.fromEnvironment(
@@ -35,10 +36,6 @@ abstract final class AppConfig {
       return productionBaseUrl;
     }
 
-    if (Platform.isAndroid || Platform.isIOS || Platform.isWindows || Platform.isMacOS || Platform.isLinux) {
-      return developmentBaseUrl;
-    }
-
     return developmentBaseUrl;
   }
 
@@ -51,10 +48,6 @@ abstract final class AppConfig {
       return mapProductionBaseUrl;
     }
 
-    if (Platform.isAndroid || Platform.isIOS || Platform.isWindows || Platform.isMacOS || Platform.isLinux) {
-      return mapDevelopmentBaseUrl;
-    }
-
-    return mapDevelopmentBaseUrl;
+    return developmentBaseUrl;
   }
 }
