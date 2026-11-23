@@ -3,9 +3,9 @@
 import 'package:flutter/material.dart';
 
 import '../../app/router/app_router.dart';
-import '../../core/constants/app_assets.dart';
 import '../../core/network/api_client.dart';
-import '../../core/theme/app_theme.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/widgets/brand_logo.dart';
 import '../auth/data/rider_session_store.dart';
 import '../profile/profile_state.dart';
 
@@ -85,31 +85,21 @@ class _SplashPageState extends State<SplashPage>
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      backgroundColor: Color(0xFFD6E9FD),
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 16, 24, 26),
+          padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
           child: Column(
             children: [
               const Spacer(),
-              const SizedBox(height: 50),
-              Center(
-                child: Image.asset(
-                  AppAssets.brandBadge,
-                  width: 240,
-                  height: 240,
-                  fit: BoxFit.contain,
-                  filterQuality: FilterQuality.high,
-                ),
-              ),
-              const Spacer(),
-              //  const SizedBox(height: 20),
+              const BrandLogo(size: 280),
+              const SizedBox(height: 32),
               Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                  'جاري التحميل...',
+                  'جارٍ تشغيل التطبيق...',
                   style: textTheme.bodyLarge?.copyWith(
-                    color: AppTheme.primary,
+                    color: AppColors.accent,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -122,26 +112,26 @@ class _SplashPageState extends State<SplashPage>
                     value: _controller.value,
                     minHeight: 6,
                     borderRadius: BorderRadius.circular(20),
-                    backgroundColor: AppTheme.primary,
+                    backgroundColor: AppColors.accentSurface,
                     valueColor: const AlwaysStoppedAnimation<Color>(
-                      AppTheme.primary,
+                      AppColors.primary,
                     ),
                   );
                 },
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 18),
               Text(
-                'تجربه نقل فاخره في انتظارك',
+                'نجهز لك كل شيء قبل الدخول',
                 textAlign: TextAlign.center,
                 style: textTheme.bodyMedium?.copyWith(
-                  color: AppTheme.primary,
+                  color: AppColors.textSecondary,
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
               Text(
-                '© 2026 Mowsla',
+                '© 2026 مواصلة',
                 style: textTheme.bodyMedium?.copyWith(
-                  color: AppTheme.primary,
+                  color: AppColors.textSecondary,
                 ),
               ),
             ],

@@ -24,17 +24,18 @@ class DriverOffer {
   final double fare;
 
   factory DriverOffer.fromJson(Map<String, dynamic> json) {
+    num? number(dynamic value) => value is num ? value : num.tryParse(value?.toString() ?? '');
     return DriverOffer(
-      id: json['id'] as int,
-      name: json['name'] as String,
-      phone: json['phone'] as String? ?? '',
-      rating: (json['rating'] as num).toDouble(),
-      vehicleType: json['vehicle_type'] as String?,
-      vehicleModel: json['vehicle_model'] as String?,
-      plateNumber: json['plate_number'] as String?,
-      etaMinutes: json['eta_minutes'] as int,
-      distanceKm: (json['distance_km'] as num).toDouble(),
-      fare: (json['fare'] as num).toDouble(),
+      id: (number(json['id']) ?? 0).toInt(),
+      name: (json['name'] ?? 'الكابتن').toString(),
+      phone: (json['phone'] ?? '').toString(),
+      rating: (number(json['rating']) ?? 0).toDouble(),
+      vehicleType: json['vehicle_type']?.toString(),
+      vehicleModel: json['vehicle_model']?.toString(),
+      plateNumber: json['plate_number']?.toString(),
+      etaMinutes: (number(json['eta_minutes']) ?? 0).toInt(),
+      distanceKm: (number(json['distance_km']) ?? 0).toDouble(),
+      fare: (number(json['fare']) ?? 0).toDouble(),
     );
   }
 }

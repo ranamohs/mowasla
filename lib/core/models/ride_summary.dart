@@ -15,6 +15,8 @@ class RideSummary {
     required this.estimatedFare,
     required this.distanceKm,
     required this.status,
+    this.driverEtaMinutes,
+    this.tripEtaMinutes,
   });
 
   final int id;
@@ -32,24 +34,40 @@ class RideSummary {
   final double estimatedFare;
   final double distanceKm;
   final String status;
+  final int? driverEtaMinutes;
+  final int? tripEtaMinutes;
+
+  static double _doubleValue(dynamic value) {
+    if (value is num) return value.toDouble();
+    return double.tryParse(value?.toString() ?? '') ?? 0;
+  }
+
+  static int? _minutes(dynamic value) {
+    if (value == null) return null;
+    final parsed = value is num ? value.toInt() : int.tryParse(value.toString());
+    if (parsed == null || parsed < 0) return null;
+    return parsed;
+  }
 
   factory RideSummary.fromJson(Map<String, dynamic> json) {
     return RideSummary(
-      id: json['id'] as int,
-      pickupName: json['pickup_name'] as String,
-      pickupLat: (json['pickup_lat'] as num).toDouble(),
-      pickupLng: (json['pickup_lng'] as num).toDouble(),
-      destinationName: json['destination_name'] as String,
-      destinationLat: (json['destination_lat'] as num).toDouble(),
-      destinationLng: (json['destination_lng'] as num).toDouble(),
-      insideCity: json['inside_city'] == true || json['inside_city'] == 1,
-      tripType: json['trip_type'] as String,
-      vehicleType: json['vehicle_type'] as String,
-      paymentMethod: json['payment_method'] as String,
-      tripDetails: json['trip_details'] as String? ?? '',
-      estimatedFare: (json['estimated_fare'] as num).toDouble(),
-      distanceKm: (json['distance_km'] as num).toDouble(),
-      status: json['status'] as String,
+      id: (json['id'] as num).toInt(),
+      pickupName: (json['pickup_name'] ?? '').toString(),
+      pickupLat: _doubleValue(json['pickup_lat']),
+      pickupLng: _doubleValue(json['pickup_lng']),
+      destinationName: (json['destination_name'] ?? json['dropoff_name'] ?? '').toString(),
+      destinationLat: _doubleValue(json['destination_lat'] ?? json['dropoff_lat']),
+      destinationLng: _doubleValue(json['destination_lng'] ?? json['dropoff_lng']),
+      insideCity: json['inside_city'] == true || json['inside_city'] == 1 || json['inside_city'] == '1',
+      tripType: (json['trip_type'] ?? '').toString(),
+      vehicleType: (json['vehicle_type'] ?? '').toString(),
+      paymentMethod: (json['payment_method'] ?? '').toString(),
+      tripDetails: (json['trip_details'] ?? '').toString(),
+      estimatedFare: _doubleValue(json['estimated_fare'] ?? json['price']),
+      distanceKm: _doubleValue(json['distance_km']),
+      status: (json['status'] ?? 'pending').toString(),
+      driverEtaMinutes: _minutes(json['driver_eta_minutes']),
+      tripEtaMinutes: _minutes(json['trip_eta_minutes']),
     );
   }
 }

@@ -198,7 +198,9 @@ class _RideRequestFlowPageState extends State<RideRequestFlowPage> {
 
       setState(() {
         _ride = ride!;
-        _selectedDriver = driver ?? _selectedDriver;
+        if (driver != null) {
+          _selectedDriver = driver;
+        }
         _tripStage = _stageFromStatus(ride.status);
       });
 
@@ -343,10 +345,7 @@ class _RideRequestFlowPageState extends State<RideRequestFlowPage> {
       vehicleType: json['vehicle_type'] as String?,
       vehicleModel: json['vehicle_model'] as String?,
       plateNumber: json['plate_number'] as String?,
-      etaMinutes:
-      (json['eta_minutes'] as num?)?.toInt() ??
-          _selectedDriver?.etaMinutes ??
-          5,
+      etaMinutes: (json['eta_minutes'] as num?)?.toInt() ?? 0,
       distanceKm:
       (json['distance_km'] as num?)?.toDouble() ??
           _selectedDriver?.distanceKm ??
@@ -777,6 +776,19 @@ class _RideRequestFlowPageState extends State<RideRequestFlowPage> {
                     vehicleLabel: widget.requestData.vehicleLabel,
                     paymentLabel: widget.requestData.paymentLabel,
                   ),
+                  const SizedBox(height: 12),
+                  _EtaOverviewCard(
+                    driverEtaMinutes: _tripStage == _TripStage.searching ||
+                        _tripStage == _TripStage.noDrivers
+                        ? null
+                        : _ride.driverEtaMinutes,
+                    tripEtaMinutes: _ride.tripEtaMinutes,
+                    tripDistanceKm: _ride.distanceKm,
+                    tripComplete: _tripStage == _TripStage.completed,
+                    driverArrived:
+                    _tripStage == _TripStage.arrived ||
+                        _tripStage == _TripStage.onTrip,
+                  ),
                   const SizedBox(height: 14),
                   _buildStageCard(driver),
                 ],
@@ -876,6 +888,104 @@ class _RideRequestFlowPageState extends State<RideRequestFlowPage> {
         setState(() => _isBusy = false);
       }
     }
+  }
+}
+
+int? _estimatedTripMinutes(double distanceKm) {
+  if (!distanceKm.isFinite || distanceKm <= 0) return null;
+
+  const double averageCitySpeedKmH = 25.0;
+
+  return (distanceKm / averageCitySpeedKmH * 60)
+      .ceil()
+      .clamp(1, 1440);
+}
+
+String _tripEtaLabel(double distanceKm) {
+  final minutes = _estimatedTripMinutes(distanceKm);
+  if (minutes == null) return 'غير متاح';
+  if (minutes < 60) return '$minutes دقيقة';
+  final hours = minutes ~/ 60;
+  final remaining = minutes % 60;
+  return remaining == 0 ? '$hours ساعة' : '$hours ساعة و$remaining دقيقة';
+}
+
+String _driverEtaLabel(int? minutes) {
+  if (minutes == null) return 'بانتظار الموقع';
+  if (minutes <= 0) return 'وصل السائق';
+  return '$minutes دقيقة';
+}
+
+String _serverEtaLabel(int? minutes) {
+  if (minutes == null) return 'غير متاح حالياً';
+  if (minutes <= 0) return 'تم الوصول';
+  if (minutes < 60) return '$minutes دقيقة';
+  final hours = minutes ~/ 60;
+  final rest = minutes % 60;
+  return rest == 0 ? '$hours ساعة' : '$hours ساعة و$rest دقيقة';
+}
+
+class _EtaOverviewCard extends StatelessWidget {
+  const _EtaOverviewCard({
+    required this.driverEtaMinutes,
+    required this.tripDistanceKm,
+    required this.tripEtaMinutes,
+    required this.tripComplete,
+    required this.driverArrived,
+  });
+
+  final int? driverEtaMinutes;
+  final double tripDistanceKm;
+  final int? tripEtaMinutes;
+  final bool tripComplete;
+  final bool driverArrived;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppTheme.surface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppTheme.outline),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: _RideInfoBox(
+                  label: 'وصول السائق للعميل',
+                  value: tripComplete
+                      ? 'وصل'
+                      : driverArrived
+                      ? 'وصل السائق'
+                      : _driverEtaLabel(driverEtaMinutes),
+                  valueFontSize: 16,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _RideInfoBox(
+                  label: 'مدة الرحلة للوجهة',
+                  value: tripComplete
+                      ? 'اكتملت'
+                      : _serverEtaLabel(tripEtaMinutes),
+                  valueFontSize: 16,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'الأوقات تقديرية من السيرفر، وتتحدث حسب موقع السائق المتاح، وليست مبنية على الزحام المباشر.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: AppTheme.mutedText, fontSize: 11),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -1089,13 +1199,16 @@ class _SearchingCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _RideInfoBox(label: 'المسافة الحالية', value: _formatDist(ride.distanceKm)),
+                child: _RideInfoBox(
+                  label: 'المسافة الحالية',
+                  value: _formatDist(ride.distanceKm),
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: const _RideInfoBox(
-                  label: 'زمن الوصول المتوقع',
-                  value: '5 دقائق',
+                child: _RideInfoBox(
+                  label: 'مدة الرحلة التقريبية',
+                  value: _serverEtaLabel(ride.tripEtaMinutes),
                 ),
               ),
             ],
@@ -1168,11 +1281,17 @@ class _OfferFoundCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _RideInfoBox(label: 'الوصول خلال', value: '${offer.etaMinutes} دقيقة'),
+                child: _RideInfoBox(
+                  label: 'الوصول خلال',
+                  value: _driverEtaLabel(offer.etaMinutes),
+                ),
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: _RideInfoBox(label: 'الكابتن يبعد', value: _formatDist(offer.distanceKm)),
+                child: _RideInfoBox(
+                  label: 'الكابتن يبعد',
+                  value: _formatDist(offer.distanceKm),
+                ),
               ),
             ],
           ),
@@ -1263,7 +1382,7 @@ class _TripTrackingCardState extends State<_TripTrackingCard> {
     super.didUpdateWidget(oldWidget);
     final nextSeconds = _initialSeconds();
     if (oldWidget.stage != widget.stage ||
-        oldWidget.offer?.etaMinutes != widget.offer?.etaMinutes) {
+        oldWidget.ride.driverEtaMinutes != widget.ride.driverEtaMinutes) {
       _remainingSeconds = nextSeconds;
       _configureCountdown();
     }
@@ -1279,7 +1398,7 @@ class _TripTrackingCardState extends State<_TripTrackingCard> {
     if (widget.stage != _TripStage.driverAssigned) {
       return 0;
     }
-    return (widget.offer?.etaMinutes ?? 5) * 60;
+    return (widget.ride.driverEtaMinutes ?? 0) * 60;
   }
 
   void _configureCountdown() {
@@ -1305,7 +1424,9 @@ class _TripTrackingCardState extends State<_TripTrackingCard> {
   String get _etaDisplay {
     final minutes = _remainingSeconds ~/ 60;
     final seconds = _remainingSeconds % 60;
-    return '$minutes:${seconds.toString().padLeft(2, '0')}';
+    return _remainingSeconds <= 0
+        ? 'غير متاح'
+        : '$minutes:${seconds.toString().padLeft(2, '0')}';
   }
 
   @override
@@ -2159,7 +2280,7 @@ class _DriverRequestedCard extends StatelessWidget {
               Expanded(
                 child: _RideInfoBox(
                   label: 'وقت الوصول',
-                  value: '${offer.etaMinutes} دقائق',
+                  value: _driverEtaLabel(offer.etaMinutes),
                 ),
               ),
             ],
@@ -2227,3 +2348,4 @@ class _DriverRequestedCard extends StatelessWidget {
     );
   }
 }
+
