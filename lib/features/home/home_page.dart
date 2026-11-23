@@ -845,18 +845,18 @@ class _HomeTabState extends State<_HomeTab> {
     required bool selected,
     required VoidCallback onTap,
   }) {
+    final foregroundColor = selected ? Colors.white : AppTheme.mutedText;
+
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 220),
         padding: const EdgeInsets.symmetric(vertical: 22),
         decoration: BoxDecoration(
-          color: selected ? AppTheme.accent : AppTheme.surface,
+          color: selected ? AppTheme.primary : AppTheme.surface,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: selected
-                ? AppTheme.primary
-                : AppTheme.outline,
+            color: selected ? AppTheme.primary : AppTheme.outline,
           ),
         ),
         child: Column(
@@ -864,15 +864,13 @@ class _HomeTabState extends State<_HomeTab> {
             Icon(
               icon,
               size: 30,
-              color: selected
-                  ? AppTheme.primary
-                  : AppTheme.mutedText,
+              color: foregroundColor,
             ),
             const SizedBox(height: 10),
             Text(
               label,
               style: TextStyle(
-                color: selected ? AppTheme.primary : AppTheme.mutedText,
+                color: foregroundColor,
                 fontWeight: FontWeight.w700,
               ),
             ),
