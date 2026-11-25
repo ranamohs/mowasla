@@ -8,9 +8,10 @@ import 'package:http/http.dart' as http;
 import '../config/app_config.dart';
 
 class ApiException implements Exception {
-  ApiException(this.message);
+  ApiException(this.message, {this.statusCode});
 
   final String message;
+  final int? statusCode;
 
   @override
   String toString() => message;
@@ -40,6 +41,8 @@ class ApiClient {
       throw ApiException('انتهت مهلة الاتصال بالخادم. تأكد أن السيرفر يعمل على ${AppConfig.apiBaseUrl}');
     } on SocketException {
       throw ApiException('تعذر الوصول إلى الخادم. تأكد من تشغيل السيرفر وأن العنوان ${AppConfig.apiBaseUrl} صحيح.');
+    } on http.ClientException {
+      throw ApiException('تعذر الاتصال بالخادم. حاول مرة أخرى.');
     } on FormatException {
       throw ApiException('استجابة الخادم غير صالحة.');
     }
@@ -108,25 +111,34 @@ class ApiClient {
       debugPrint('[ApiClient] ${response.request?.method} ${response.request?.url} => ${response.statusCode}');
     }
     if (response.body.isEmpty) {
-      throw ApiException('استجابة الخادم فارغة (status ${response.statusCode}).');
+      throw ApiException(
+        'استجابة الخادم فارغة (status ${response.statusCode}).',
+        statusCode: response.statusCode,
+      );
     }
 
     final Map<String, dynamic> decoded;
     try {
       decoded = jsonDecode(response.body) as Map<String, dynamic>;
     } on FormatException {
-      throw ApiException('استجابة الخادم غير صالحة (status ${response.statusCode}).');
+      throw ApiException(
+        'استجابة الخادم غير صالحة (status ${response.statusCode}).',
+        statusCode: response.statusCode,
+      );
     } on TypeError {
-      throw ApiException('استجابة الخادم غير صالحة (status ${response.statusCode}).');
+      throw ApiException(
+        'استجابة الخادم غير صالحة (status ${response.statusCode}).',
+        statusCode: response.statusCode,
+      );
     }
 
     if (response.statusCode >= 400 || decoded['success'] == false) {
       final message = (decoded['message'] ?? 'Request failed.').toString();
       final details = decoded['details'];
       if (details is String && details.trim().isNotEmpty && details.trim() != message.trim()) {
-        throw ApiException('$message\n$details');
+        throw ApiException('$message\n$details', statusCode: response.statusCode);
       }
-      throw ApiException(message);
+      throw ApiException(message, statusCode: response.statusCode);
     }
     return decoded;
   }

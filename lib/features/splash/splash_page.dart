@@ -34,26 +34,29 @@ class _SplashPageState extends State<SplashPage>
   }
 
   Future<void> _handleStartupNavigation() async {
-    bool isLoggedIn = await RiderSessionStore.isLoggedIn();
-    final bool hasSeenOnboarding = await RiderSessionStore.isOnboardingSeen();
-    final Map<String, dynamic>? savedUser = await RiderSessionStore.user();
+    final token = await RiderSessionStore.token();
+    var isLoggedIn = token != null && token.trim().isNotEmpty;
+    final hasSeenOnboarding = await RiderSessionStore.isOnboardingSeen();
 
-    if (savedUser != null) {
-      ProfileState.instance.updateFromApi(savedUser);
-    }
+    if (token != null && isLoggedIn) {
+      final savedUser = await RiderSessionStore.user();
+      if (savedUser != null) {
+        ProfileState.instance.updateFromApi(savedUser);
+      }
 
-    if (isLoggedIn) {
-      final token = await RiderSessionStore.token();
       try {
         final response = await _apiClient.get('/me', token: token);
-        final user = Map<String, dynamic>.from(
-          response['user'] as Map<String, dynamic>,
-        );
-        ProfileState.instance.updateFromApi(user);
-        await RiderSessionStore.save(token: token ?? '', user: user);
-      } on ApiException {
-        await RiderSessionStore.clear();
-        isLoggedIn = false;
+        final user = response['user'];
+        if (user is Map<String, dynamic>) {
+          await RiderSessionStore.save(token: token, user: user);
+          ProfileState.instance.updateFromApi(user);
+        }
+      } on ApiException catch (error) {
+        // Keep the saved session when the profile refresh temporarily fails.
+        if (error.statusCode == 401) {
+          await RiderSessionStore.clear();
+          isLoggedIn = false;
+        }
       }
     }
 
