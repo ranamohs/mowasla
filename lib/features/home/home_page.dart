@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -106,29 +107,14 @@ class _HomeTabState extends State<_HomeTab> {
   Place? get _primaryDestination =>
       _selectedDestinations.isEmpty ? null : _selectedDestinations.last;
 
-  double _straightLineDistanceKm() {
-    if (_pickupLat == null ||
-        _pickupLng == null ||
-        _selectedDestinations.isEmpty) {
-      return 0;
-    }
-
-    var totalMeters = 0.0;
-    var currentLat = _pickupLat!;
-    var currentLng = _pickupLng!;
-
-    for (final destination in _selectedDestinations) {
-      totalMeters += Geolocator.distanceBetween(
-        currentLat,
-        currentLng,
-        destination.latitude,
-        destination.longitude,
-      );
-      currentLat = destination.latitude;
-      currentLng = destination.longitude;
-    }
-
-    return totalMeters / 1000;
+  String get _routeDistanceLabel {
+    if (_isCalculatingRouteDistance) return 'جارٍ حساب مسافة الطريق...';
+    final distanceKm = _distanceToDestinationKm;
+    if (distanceKm == null) return 'مسافة الطريق غير متاحة حالياً';
+    final formattedDistance = distanceKm < 1
+        ? '${(distanceKm * 1000).round()} م'
+        : '${distanceKm.toStringAsFixed(1)} كم';
+    return 'مسافة الطريق: $formattedDistance';
   }
 
   Future<void> _updateDistanceToDestination() async {
@@ -147,7 +133,7 @@ class _HomeTabState extends State<_HomeTab> {
 
     setState(() {
       _isCalculatingRouteDistance = true;
-      _distanceToDestinationKm = _straightLineDistanceKm();
+      _distanceToDestinationKm = null;
     });
 
     final points = [
@@ -157,21 +143,46 @@ class _HomeTabState extends State<_HomeTab> {
       ),
     ];
 
+    if (kDebugMode) {
+      debugPrint('========== ROUTE DEBUG ==========');
+      debugPrint('Pickup: $_pickupLat, $_pickupLng');
+      for (final place in _selectedDestinations) {
+        debugPrint('Destination: ${place.latitude}, ${place.longitude}');
+      }
+      debugPrint('Route points: ${jsonEncode(points)}');
+    }
+
     try {
       final response = await _apiClient.get(
         '/route-distance',
         query: {'points': jsonEncode(points)},
       );
-      final routeDistanceKm = (response['distance_km'] as num).toDouble();
+      if (kDebugMode) {
+        debugPrint('Distance response: $response');
+        debugPrint('Provider: ${response['provider'] ?? 'not provided'}');
+        debugPrint('Distance km: ${response['distance_km']}');
+        debugPrint('=================================');
+      }
+      final value = response['distance_km'];
+      final routeDistanceKm = value is num ? value.toDouble() : null;
       if (!mounted || requestSerial != _distanceRequestSerial) {
         return;
       }
 
       setState(() {
-        _distanceToDestinationKm = routeDistanceKm;
+        _distanceToDestinationKm =
+        routeDistanceKm != null &&
+            routeDistanceKm.isFinite &&
+            routeDistanceKm >= 0
+            ? routeDistanceKm
+            : null;
         _isCalculatingRouteDistance = false;
       });
-    } on ApiException {
+    } on ApiException catch (error) {
+      if (kDebugMode) {
+        debugPrint('ROUTE DEBUG ERROR: ${error.message}');
+        debugPrint('=================================');
+      }
       if (!mounted || requestSerial != _distanceRequestSerial) {
         return;
       }
@@ -325,8 +336,14 @@ class _HomeTabState extends State<_HomeTab> {
         ),
       );
 
-      _pickupLat = position.latitude;
-      _pickupLng = position.longitude;
+      final latitude = position.latitude;
+      final longitude = position.longitude;
+      if (!latitude.isFinite || !longitude.isFinite ||
+          latitude < -90 || latitude > 90 ||
+          longitude < -180 || longitude > 180) {
+        if (showErrors) _showMessage('إحداثيات الموقع غير صالحة');
+        return false;
+      }
 
       String label =
           '${position.latitude.toStringAsFixed(5)}, ${position.longitude.toStringAsFixed(5)}';
@@ -357,7 +374,18 @@ class _HomeTabState extends State<_HomeTab> {
         return false;
       }
 
-      setState(() => _currentLocationLabel = label);
+      await RiderSessionStore.savePickupLocation(
+        label: label,
+        lat: latitude,
+        lng: longitude,
+      );
+      if (!mounted) return false;
+
+      setState(() {
+        _pickupLat = latitude;
+        _pickupLng = longitude;
+        _currentLocationLabel = label;
+      });
       unawaited(_updateDistanceToDestination());
       return true;
     } catch (_) {
@@ -383,7 +411,7 @@ class _HomeTabState extends State<_HomeTab> {
   }
 
   Future<void> _searchForRide() async {
-    await _refreshCurrentLocation(showErrors: true);
+    if (_isSubmittingRide || _isGettingCurrentLocation) return;
 
     final pickup = _currentLocationLabel?.trim();
     final token = await RiderSessionStore.token();
@@ -578,10 +606,13 @@ class _HomeTabState extends State<_HomeTab> {
                 child: _toggleButton(
                   label: 'خارج المدينة',
                   selected: !_insideCity,
-                  onTap: () => setState(() {
-                    _insideCity = false;
-                    _selectedDestinations = const [];
-                  }),
+                  onTap: () {
+                    setState(() {
+                      _insideCity = false;
+                      _selectedDestinations = const [];
+                    });
+                    unawaited(_updateDistanceToDestination());
+                  },
                 ),
               ),
               const SizedBox(width: 6),
@@ -589,10 +620,13 @@ class _HomeTabState extends State<_HomeTab> {
                 child: _toggleButton(
                   label: 'داخل المدينة',
                   selected: _insideCity,
-                  onTap: () => setState(() {
-                    _insideCity = true;
-                    _selectedDestinations = const [];
-                  }),
+                  onTap: () {
+                    setState(() {
+                      _insideCity = true;
+                      _selectedDestinations = const [];
+                    });
+                    unawaited(_updateDistanceToDestination());
+                  },
                 ),
               ),
             ],
@@ -710,7 +744,9 @@ class _HomeTabState extends State<_HomeTab> {
           hint: _destinationSummary,
           onTap: _pickDestination,
         ),
-        if (_primaryDestination != null && _distanceToDestinationKm != null) ...[
+        if (_primaryDestination != null &&
+            _pickupLat != null &&
+            _pickupLng != null) ...[
           const SizedBox(height: 8),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
@@ -724,7 +760,7 @@ class _HomeTabState extends State<_HomeTab> {
               ),
               const SizedBox(width: 5),
               Text(
-                '${_isCalculatingRouteDistance ? 'جارٍ حساب مسافة الطريق: ' : 'مسافة الطريق: '}${_distanceToDestinationKm! < 1.0 ? '${(_distanceToDestinationKm! * 1000).round()} م' : '${_distanceToDestinationKm!.toStringAsFixed(1)} كم'}',
+                _routeDistanceLabel,
                 style: const TextStyle(
                   color: AppTheme.primary,
                   fontSize: 13,

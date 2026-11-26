@@ -3,6 +3,7 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/widgets/rider_map.dart';
 import '../../core/theme/app_theme.dart';
 import '../../app/router/app_router.dart';
 import '../../core/models/driver_offer.dart';
@@ -11,7 +12,6 @@ import '../../core/network/api_client.dart';
 import '../../core/services/notification_service.dart';
 import '../auth/data/rider_session_store.dart';
 import '../profile/profile_state.dart';
-import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
 class RideRequestData {
@@ -747,23 +747,27 @@ class _RideRequestFlowPageState extends State<RideRequestFlowPage> {
               destinationLng: _ride.destinationLng,
             ),
           ),
-          Positioned.fill(
-            child: Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Color(0x26FFFFFF),
-                    Color(0x99F6F8FC),
-                    AppTheme.background,
-                  ],
+          const Positioned.fill(
+            bottom: 32,
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Color(0x26FFFFFF),
+                      Color(0x99F6F8FC),
+                      Color(0xC2F6F8FC),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
           SafeArea(
             top: false,
+            minimum: const EdgeInsets.only(bottom: 32),
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 20),
               child: Column(
@@ -1007,34 +1011,12 @@ class _FullScreenMapBackground extends StatelessWidget {
         ? LatLng(destinationLat!, destinationLng!)
         : const LatLng(29.3084, 30.8428); // مركز الفيوم الافتراضي
 
-    return FlutterMap(
-      options: MapOptions(
-        initialCenter: center,
-        initialZoom: 13.0,
-        interactionOptions: const InteractionOptions(
-          flags: InteractiveFlag.pinchZoom | InteractiveFlag.drag,
-        ),
-      ),
-      children: [
-        TileLayer(
-          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-          userAgentPackageName: 'com.example.mowasla',
-        ),
+    return RiderMap(
+      center: center,
+      zoom: 13,
+      pins: [
         if (destinationLat != null && destinationLng != null)
-          MarkerLayer(
-            markers: [
-              Marker(
-                width: 60.0,
-                height: 60.0,
-                point: LatLng(destinationLat!, destinationLng!),
-                child: const Icon(
-                  Icons.location_on,
-                  color: AppTheme.error,
-                  size: 40,
-                ),
-              ),
-            ],
-          ),
+          RiderMapPin('destination', center),
       ],
     );
   }

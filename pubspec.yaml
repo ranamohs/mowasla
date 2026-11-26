@@ -39,6 +39,8 @@ dependencies:
   http: ^1.5.0
   image_picker: ^1.1.2
   flutter_map: ^8.2.2
+  google_maps_flutter: ^2.18.1
+  google_maps_flutter_ios_sdk9: ^2.19.0
   latlong2: ^0.9.1
   permission_handler: ^11.3.1
   path_provider: ^2.1.5
