@@ -1,4 +1,4 @@
-package com.example.mowsla
+package com.khalij.mowsla
 
 import io.flutter.embedding.android.FlutterActivity
 

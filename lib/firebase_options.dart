@@ -64,7 +64,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '1009982189078',
     projectId: 'mowasla-78c00',
     storageBucket: 'mowasla-78c00.firebasestorage.app',
-    iosBundleId: 'com.example.mowsla',
+    iosBundleId: 'com.khalij.mowsla',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
@@ -73,7 +73,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '1009982189078',
     projectId: 'mowasla-78c00',
     storageBucket: 'mowasla-78c00.firebasestorage.app',
-    iosBundleId: 'com.example.mowsla',
+    iosBundleId: 'com.khalij.mowsla',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(

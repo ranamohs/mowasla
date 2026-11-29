@@ -132,7 +132,7 @@ class _RiderMapState extends State<RiderMap> {
       children: [
         tiles.TileLayer(
           urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-          userAgentPackageName: 'com.example.mowsla',
+          userAgentPackageName: 'com.khalij.mowsla',
         ),
         tiles.MarkerLayer(
           markers: [
