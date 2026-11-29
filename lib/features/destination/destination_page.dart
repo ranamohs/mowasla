@@ -47,7 +47,8 @@ class DestinationBrowserPage extends StatefulWidget {
   final List<Place> initialSelectedPlaces;
 
   @override
-  State<DestinationBrowserPage> createState() => _DestinationBrowserPageState();
+  State<DestinationBrowserPage> createState() =>
+      _DestinationBrowserPageState();
 }
 
 class _DestinationBrowserPageState extends State<DestinationBrowserPage> {
@@ -207,9 +208,8 @@ class _DestinationBrowserPageState extends State<DestinationBrowserPage> {
           initialQuery: initialQuery,
           multiSelect: widget.multiSelect,
           initialSelectedPlaces: _selectedPlaces,
-          center: widget.scope == 'inside'
-              ? _fayoumCenter
-              : _fayoumOutsideCenter,
+          center:
+          widget.scope == 'inside' ? _fayoumCenter : _fayoumOutsideCenter,
         ),
       ),
     );
@@ -351,7 +351,9 @@ class _DestinationBrowserPageState extends State<DestinationBrowserPage> {
 }
 
 class _DestinationHeader extends StatelessWidget {
-  const _DestinationHeader({required this.onNotificationsTap});
+  const _DestinationHeader({
+    required this.onNotificationsTap,
+  });
 
   final VoidCallback onNotificationsTap;
 
@@ -433,7 +435,10 @@ class _SearchBar extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: GestureDetector(
               onTap: onSearchTap,
-              child: const Icon(Icons.search_rounded, color: AppTheme.primary),
+              child: const Icon(
+                Icons.search_rounded,
+                color: AppTheme.primary,
+              ),
             ),
           ),
         ],
@@ -490,7 +495,10 @@ class _NearbyBanner extends StatelessWidget {
                 Text(
                   'اعثر على أفضل الخدمات في منطقتك',
                   textAlign: TextAlign.right,
-                  style: TextStyle(color: AppTheme.mutedText, fontSize: 13),
+                  style: TextStyle(
+                    color: AppTheme.mutedText,
+                    fontSize: 13,
+                  ),
                 ),
               ],
             ),
@@ -502,7 +510,9 @@ class _NearbyBanner extends StatelessWidget {
 }
 
 class _MapLauncherCard extends StatelessWidget {
-  const _MapLauncherCard({required this.onTap});
+  const _MapLauncherCard({
+    required this.onTap,
+  });
 
   final VoidCallback onTap;
 
@@ -555,7 +565,10 @@ class _MapLauncherCard extends StatelessWidget {
 }
 
 class _CategoryGrid extends StatelessWidget {
-  const _CategoryGrid({required this.categories, required this.onCategoryTap});
+  const _CategoryGrid({
+    required this.categories,
+    required this.onCategoryTap,
+  });
 
   final List<String> categories;
   final ValueChanged<String> onCategoryTap;
@@ -638,7 +651,11 @@ class _CategoryCard extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, color: AppTheme.primary, size: 30),
+              Icon(
+                icon,
+                color: AppTheme.primary,
+                size: 30,
+              ),
               const SizedBox(height: 16),
               Text(
                 title,
@@ -657,7 +674,9 @@ class _CategoryCard extends StatelessWidget {
 }
 
 class _SearchResultsList extends StatelessWidget {
-  const _SearchResultsList({required this.results});
+  const _SearchResultsList({
+    required this.results,
+  });
 
   final List<Place> results;
 
@@ -693,7 +712,10 @@ class _SearchResultsList extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.location_on_rounded, color: AppTheme.primary),
+                const Icon(
+                  Icons.location_on_rounded,
+                  color: AppTheme.primary,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -710,7 +732,9 @@ class _SearchResultsList extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         place.category,
-                        style: const TextStyle(color: AppTheme.mutedText),
+                        style: const TextStyle(
+                          color: AppTheme.mutedText,
+                        ),
                       ),
                     ],
                   ),
@@ -725,7 +749,10 @@ class _SearchResultsList extends StatelessWidget {
 }
 
 class _SelectedPlacesPanel extends StatelessWidget {
-  const _SelectedPlacesPanel({required this.places, required this.onRemove});
+  const _SelectedPlacesPanel({
+    required this.places,
+    required this.onRemove,
+  });
 
   final List<Place> places;
   final ValueChanged<Place> onRemove;
@@ -843,7 +870,10 @@ class _CategoryPlacesPageState extends State<_CategoryPlacesPage> {
     try {
       final response = await _apiClient.get(
         '/places',
-        query: {'scope': widget.scope, 'category': widget.category},
+        query: {
+          'scope': widget.scope,
+          'category': widget.category,
+        },
       );
 
       final places = (response['places'] as List<dynamic>)
@@ -881,19 +911,19 @@ class _CategoryPlacesPageState extends State<_CategoryPlacesPage> {
         centerTitle: true,
         actions: widget.multiSelect
             ? [
-                TextButton(
-                  onPressed: _selectedPlaces.isEmpty
-                      ? null
-                      : () => Navigator.of(context).pop(_selectedPlaces),
-                  child: Text(
-                    'تأكيد (${_selectedPlaces.length})',
-                    style: const TextStyle(
-                      color: AppTheme.primary,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ]
+          TextButton(
+            onPressed: _selectedPlaces.isEmpty
+                ? null
+                : () => Navigator.of(context).pop(_selectedPlaces),
+            child: Text(
+              'تأكيد (${_selectedPlaces.length})',
+              style: const TextStyle(
+                color: AppTheme.primary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ]
             : null,
       ),
       body: SafeArea(
@@ -904,93 +934,98 @@ class _CategoryPlacesPageState extends State<_CategoryPlacesPage> {
               ? const Center(child: CircularProgressIndicator())
               : _errorMessage != null
               ? Center(
-                  child: Text(
-                    _errorMessage!,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(color: AppTheme.mutedText),
-                  ),
-                )
+            child: Text(
+              _errorMessage!,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: AppTheme.mutedText),
+            ),
+          )
               : _places.isEmpty
               ? const Center(
-                  child: Text(
-                    'لا توجد أماكن داخل هذا القسم حاليا',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: AppTheme.mutedText, fontSize: 16),
-                  ),
-                )
+            child: Text(
+              'لا توجد أماكن داخل هذا القسم حاليا',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppTheme.mutedText,
+                fontSize: 16,
+              ),
+            ),
+          )
               : ListView.separated(
-                  itemCount: _places.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 10),
-                  itemBuilder: (context, index) {
-                    final place = _places[index];
-                    final isSelected = _isSelected(place);
-                    return InkWell(
-                      onTap: () {
-                        if (widget.multiSelect) {
-                          _togglePlace(place);
-                          return;
-                        }
-                        Navigator.of(context).pop(place);
-                      },
-                      borderRadius: BorderRadius.circular(18),
-                      child: Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: AppTheme.surface,
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(
-                            color: isSelected
-                                ? AppTheme.primary
-                                : AppTheme.outline,
-                          ),
+            itemCount: _places.length,
+            separatorBuilder: (_, _) =>
+            const SizedBox(height: 10),
+            itemBuilder: (context, index) {
+              final place = _places[index];
+              final isSelected = _isSelected(place);
+              return InkWell(
+                onTap: () {
+                  if (widget.multiSelect) {
+                    _togglePlace(place);
+                    return;
+                  }
+                  Navigator.of(context).pop(place);
+                },
+                borderRadius: BorderRadius.circular(18),
+                child: Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: AppTheme.surface,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: isSelected
+                          ? AppTheme.primary
+                          : AppTheme.outline,
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      if (widget.multiSelect) ...[
+                        Icon(
+                          isSelected
+                              ? Icons.check_circle_rounded
+                              : Icons.radio_button_unchecked_rounded,
+                          color: isSelected
+                              ? const Color(0xFF187548)
+                              : AppTheme.mutedText,
                         ),
-                        child: Row(
+                        const SizedBox(width: 12),
+                      ],
+                      const Icon(
+                        Icons.location_on_rounded,
+                        color: AppTheme.primary,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment:
+                          CrossAxisAlignment.end,
                           children: [
-                            if (widget.multiSelect) ...[
-                              Icon(
-                                isSelected
-                                    ? Icons.check_circle_rounded
-                                    : Icons.radio_button_unchecked_rounded,
-                                color: isSelected
-                                    ? const Color(0xFF187548)
-                                    : AppTheme.mutedText,
+                            Text(
+                              place.name,
+                              textAlign: TextAlign.right,
+                              style: const TextStyle(
+                                color: AppTheme.text,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 16,
                               ),
-                              const SizedBox(width: 12),
-                            ],
-                            const Icon(
-                              Icons.location_on_rounded,
-                              color: AppTheme.primary,
                             ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    place.name,
-                                    textAlign: TextAlign.right,
-                                    style: const TextStyle(
-                                      color: AppTheme.text,
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 16,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    place.category,
-                                    style: const TextStyle(
-                                      color: AppTheme.mutedText,
-                                    ),
-                                  ),
-                                ],
+                            const SizedBox(height: 4),
+                            Text(
+                              place.category,
+                              style: const TextStyle(
+                                color: AppTheme.mutedText,
                               ),
                             ),
                           ],
                         ),
                       ),
-                    );
-                  },
+                    ],
+                  ),
                 ),
+              );
+            },
+          ),
         ),
       ),
     );
@@ -998,7 +1033,10 @@ class _CategoryPlacesPageState extends State<_CategoryPlacesPage> {
 }
 
 class _CircleButton extends StatelessWidget {
-  const _CircleButton({required this.icon, required this.onTap});
+  const _CircleButton({
+    required this.icon,
+    required this.onTap,
+  });
 
   final IconData icon;
   final VoidCallback onTap;
@@ -1044,10 +1082,6 @@ class _DestinationMapPickerPage extends StatefulWidget {
 }
 
 class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
-  static const LatLng _fayoumBoundaryCenter = LatLng(29.3084, 30.8428);
-  static const double _fayoumCityRadiusKm = 1;
-  static const double _outsideServiceExtensionKm = 7;
-
   final ApiClient _apiClient = ApiClient();
   final _mapController = RiderMapController();
   final TextEditingController _mapSearchController = TextEditingController();
@@ -1094,8 +1128,6 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
     super.dispose();
   }
 
-  bool _isConfirmingSelection = false;
-
   void _onMapSearchChanged(String value) {
     _mapSearchDebounce?.cancel();
     final query = value.trim();
@@ -1110,32 +1142,34 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
 
     _mapSearchDebounce = Timer(
       const Duration(milliseconds: 350),
-      () => _searchMapPlaces(query),
+          () => _searchMapPlaces(query),
     );
   }
 
   Future<void> _searchMapPlaces(String query) async {
-    setState(() {
-      _isSearchingMap = true;
-      _selectedPoint = null;
-    });
+    setState(() => _isSearchingMap = true);
 
     try {
       final response = await _apiClient.get(
         '',
         baseUrl: AppConfig.mapApiBaseUrl,
-        query: {'route': 'search', 'q': query},
+        query: {
+          'route': 'search',
+          'q': query,
+        },
       );
 
       final data = response['data'] as Map<String, dynamic>? ?? const {};
       final results = (data['results'] as List<dynamic>? ?? const [])
           .map(
             (item) => Place.fromMapSearchResult(
-              item as Map<String, dynamic>,
-              scope: widget.scope,
-            ),
-          )
-          .where((place) => place.latitude != 0 || place.longitude != 0)
+          item as Map<String, dynamic>,
+          scope: widget.scope,
+        ),
+      )
+          .where(
+            (place) => place.latitude != 0 || place.longitude != 0,
+      )
           .toList();
 
       if (!mounted || _mapSearchController.text.trim() != query) {
@@ -1177,16 +1211,16 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
       final fallbackResults = locations
           .map(
             (location) => Place(
-              id: Object.hash(query, location.latitude, location.longitude),
-              category: widget.scope == 'inside'
-                  ? 'خريطة الفيوم'
-                  : 'خريطة خارج المدينة',
-              name: query,
-              scope: widget.scope,
-              latitude: location.latitude,
-              longitude: location.longitude,
-            ),
-          )
+          id: Object.hash(query, location.latitude, location.longitude),
+          category: widget.scope == 'inside'
+              ? 'خريطة الفيوم'
+              : 'خريطة خارج المدينة',
+          name: query,
+          scope: widget.scope,
+          latitude: location.latitude,
+          longitude: location.longitude,
+        ),
+      )
           .toList();
 
       setState(() {
@@ -1212,8 +1246,8 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
     _mapController.move(point, widget.scope == 'inside' ? 15.5 : 13.5);
 
     setState(() {
+      _selectedPoint = point;
       if (!animateOnly) {
-        _selectedPoint = point;
         _mapSearchController.text = place.name;
         if (widget.multiSelect) {
           final exists = _selectedPlaces.any((item) => item.id == place.id);
@@ -1234,11 +1268,10 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
         widget.scope,
         _selectedPlaces.length,
       ),
-      category: widget.scope == 'inside'
-          ? 'خريطة الفيوم'
-          : 'خريطة خارج المدينة',
+      category:
+      widget.scope == 'inside' ? 'خريطة الفيوم' : 'خريطة خارج المدينة',
       name:
-          'موقع مختار (${point.latitude.toStringAsFixed(4)}, ${point.longitude.toStringAsFixed(4)})',
+      'موقع مختار (${point.latitude.toStringAsFixed(4)}, ${point.longitude.toStringAsFixed(4)})',
       scope: widget.scope,
       latitude: point.latitude,
       longitude: point.longitude,
@@ -1252,8 +1285,8 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
     }
 
     final exists = _selectedPlaces.any(
-      (place) =>
-          (place.latitude - point.latitude).abs() < 0.00001 &&
+          (place) =>
+      (place.latitude - point.latitude).abs() < 0.00001 &&
           (place.longitude - point.longitude).abs() < 0.00001,
     );
 
@@ -1279,102 +1312,24 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
     });
   }
 
-  double _distanceFromFayoumCenterKm(LatLng point) {
-    const distance = Distance();
-    return distance.as(LengthUnit.Kilometer, _fayoumBoundaryCenter, point);
-  }
-
-  bool _isSelectionAllowed(LatLng point) {
-    final distanceKm = _distanceFromFayoumCenterKm(point);
-    return distanceKm <= _fayoumCityRadiusKm + _outsideServiceExtensionKm;
-  }
-
-  Future<bool> _isInsideFayoumCity(LatLng point) async {
-    final distanceKm = _distanceFromFayoumCenterKm(point);
-    if (distanceKm <= _fayoumCityRadiusKm) {
-      return true;
-    }
-
-    try {
-      final placemarks = await placemarkFromCoordinates(
-        point.latitude,
-        point.longitude,
-      );
-
-      for (final placemark in placemarks) {
-        final values = [placemark.locality, placemark.subLocality];
-
-        final normalized = values
-            .whereType<String>()
-            .map((value) => value.trim().toLowerCase())
-            .where((value) => value.isNotEmpty)
-            .toList();
-
-        if (normalized.any(
-          (value) => value.contains('fayoum') || value.contains('الفيوم'),
-        )) {
-          return true;
-        }
-      }
-    } catch (_) {}
-
-    return false;
-  }
-
-  String _validationMessage() {
-    if (widget.scope == 'inside') {
-      return 'لقد اخترت أن تكون داخل المدينة';
-    }
-
-    return 'لا توجد خدمة حاليا في هذه المنطقة';
-  }
-
-  Future<void> _confirmSelection() async {
+  void _confirmSelection() {
     final point = _selectedPoint;
-    if (point == null || _isConfirmingSelection) {
+    if (point == null) return;
+
+    if (widget.multiSelect) {
+      final exists = _selectedPlaces.any(
+            (place) =>
+        (place.latitude - point.latitude).abs() < 0.00001 &&
+            (place.longitude - point.longitude).abs() < 0.00001,
+      );
+      final places = exists
+          ? _selectedPlaces
+          : [..._selectedPlaces, _buildPlaceFromPoint(point)];
+      Navigator.of(context).pop(places);
       return;
     }
 
-    setState(() => _isConfirmingSelection = true);
-
-    try {
-      final bool isAllowed;
-      if (widget.scope == 'inside') {
-        isAllowed = await _isInsideFayoumCity(point);
-      } else {
-        isAllowed = _isSelectionAllowed(point);
-      }
-
-      if (!mounted) {
-        return;
-      }
-
-      if (!isAllowed) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(_validationMessage())));
-        return;
-      }
-
-      if (widget.multiSelect) {
-        final exists = _selectedPlaces.any(
-          (place) =>
-              (place.latitude - point.latitude).abs() < 0.00001 &&
-              (place.longitude - point.longitude).abs() < 0.00001,
-        );
-        final places = exists
-            ? _selectedPlaces
-            : [..._selectedPlaces, _buildPlaceFromPoint(point)];
-        Navigator.of(context).pop(places);
-        return;
-      }
-
-      Navigator.of(context).pop(_buildPlaceFromPoint(point));
-    } finally {
-      if (mounted) {
-        setState(() => _isConfirmingSelection = false);
-      }
-    }
+    Navigator.of(context).pop(_buildPlaceFromPoint(point));
   }
 
   @override
@@ -1437,20 +1392,20 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
                             ),
                             prefixIcon: _isSearchingMap
                                 ? const Padding(
-                                    padding: EdgeInsets.all(12),
-                                    child: SizedBox(
-                                      width: 18,
-                                      height: 18,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: AppTheme.primary,
-                                      ),
-                                    ),
-                                  )
+                              padding: EdgeInsets.all(12),
+                              child: SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: AppTheme.primary,
+                                ),
+                              ),
+                            )
                                 : const Icon(
-                                    Icons.search_rounded,
-                                    color: AppTheme.primary,
-                                  ),
+                              Icons.search_rounded,
+                              color: AppTheme.primary,
+                            ),
                           ),
                         ),
                       ),
@@ -1544,13 +1499,7 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
             child: SizedBox(
               width: double.infinity,
               child: FilledButton(
-                onPressed:
-                    ((widget.multiSelect
-                            ? _selectedPlaces.isEmpty && _selectedPoint == null
-                            : _selectedPoint == null) ||
-                        _isConfirmingSelection)
-                    ? null
-                    : _confirmSelection,
+                onPressed: _selectedPoint == null ? null : _confirmSelection,
                 style: FilledButton.styleFrom(
                   backgroundColor: const Color(0xFF49D17D),
                   foregroundColor: Colors.black,
@@ -1560,11 +1509,9 @@ class _DestinationMapPickerPageState extends State<_DestinationMapPickerPage> {
                   ),
                 ),
                 child: Text(
-                  _isConfirmingSelection
-                      ? 'جارٍ التحقق من الوجهة...'
-                      : (widget.multiSelect
-                            ? 'تأكيد الوجهات من الخريطة'
-                            : 'تأكيد الوجهة من الخريطة'),
+                  widget.multiSelect
+                      ? 'تأكيد الوجهات من الخريطة'
+                      : 'تأكيد الوجهة من الخريطة',
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
