@@ -7,8 +7,8 @@ import 'package:latlong2/latlong.dart';
 
 import '../../../../core/widgets/rider_map.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../../app/router/app_router.dart';
 import '../../../../core/widgets/primary_action_button.dart';
+import '../../../home/ride_request_page.dart';
 import '../../data/rider_session_store.dart';
 
 class InitialLocationPickerPage extends StatefulWidget {
@@ -105,7 +105,7 @@ class _InitialLocationPickerPageState extends State<InitialLocationPickerPage> {
       _currentSelectedPoint = point;
       _isGeocoding = true;
       _locationAddress =
-          '${point.latitude.toStringAsFixed(6)}, ${point.longitude.toStringAsFixed(6)}';
+      '${point.latitude.toStringAsFixed(6)}, ${point.longitude.toStringAsFixed(6)}';
     });
     _geocodeDebounce = Timer(const Duration(milliseconds: 500), () {
       _reverseGeocode(point, requestId);
@@ -175,14 +175,14 @@ class _InitialLocationPickerPageState extends State<InitialLocationPickerPage> {
         lng: point.longitude,
       );
       if (!mounted) return;
-      Navigator.pushReplacementNamed(
-        context,
-        AppRouter.riderHome,
-        arguments: {
-          'pickupLabel': label,
-          'pickupLat': point.latitude,
-          'pickupLng': point.longitude,
-        },
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => RideRequestPage(
+            pickupLabel: label,
+            pickupLat: point.latitude,
+            pickupLng: point.longitude,
+          ),
+        ),
       );
     } catch (_) {
       if (mounted) _showLocationHint('تعذر حفظ الموقع، حاولي مرة أخرى.');
@@ -268,17 +268,17 @@ class _InitialLocationPickerPageState extends State<InitialLocationPickerPage> {
                           : _fetchCurrentLocation,
                       child: _isLoadingCurrentLocation
                           ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: AppTheme.primary,
-                              ),
-                            )
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: AppTheme.primary,
+                        ),
+                      )
                           : const Icon(
-                              Icons.my_location_rounded,
-                              color: AppTheme.primary,
-                            ),
+                        Icons.my_location_rounded,
+                        color: AppTheme.primary,
+                      ),
                     ),
                   ),
                 ],
@@ -312,35 +312,35 @@ class _InitialLocationPickerPageState extends State<InitialLocationPickerPage> {
                       Expanded(
                         child: _isGeocoding
                             ? const Row(
-                                children: [
-                                  SizedBox(
-                                    width: 14,
-                                    height: 14,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      color: AppTheme.primary,
-                                    ),
-                                  ),
-                                  SizedBox(width: 8),
-                                  Text(
-                                    'جارٍ جلب العنوان...',
-                                    style: TextStyle(
-                                      color: AppTheme.mutedText,
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                ],
-                              )
-                            : Text(
-                                _locationAddress,
-                                style: const TextStyle(
-                                  color: Colors.black54,
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                          children: [
+                            SizedBox(
+                              width: 14,
+                              height: 14,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: AppTheme.primary,
                               ),
+                            ),
+                            SizedBox(width: 8),
+                            Text(
+                              'جارٍ جلب العنوان...',
+                              style: TextStyle(
+                                color: AppTheme.mutedText,
+                                fontSize: 14,
+                              ),
+                            ),
+                          ],
+                        )
+                            : Text(
+                          _locationAddress,
+                          style: const TextStyle(
+                            color: Colors.black54,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
                   ),

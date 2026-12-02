@@ -69,7 +69,7 @@ class _LoginPageState extends State<LoginPage> {
       if (!mounted) return;
       Navigator.of(
         context,
-      ).pushNamedAndRemoveUntil(AppRouter.initialLocation, (route) => false);
+      ).pushNamedAndRemoveUntil(AppRouter.riderHome, (route) => false);
     } on ApiException catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(
@@ -236,7 +236,7 @@ class _LoginPageState extends State<LoginPage> {
                           ],
                           decoration: _inputDecoration('01XXXXXXXXX'),
                           validator: (value) =>
-                              _normalizePhone(value ?? '') == null
+                          _normalizePhone(value ?? '') == null
                               ? 'أدخل رقم هاتف مصري صحيح'
                               : null,
                         ),
@@ -256,7 +256,7 @@ class _LoginPageState extends State<LoginPage> {
                       'كلمة المرور',
                       suffix: IconButton(
                         onPressed: () => setState(
-                          () => _passwordVisible = !_passwordVisible,
+                              () => _passwordVisible = !_passwordVisible,
                         ),
                         icon: Icon(
                           _passwordVisible
@@ -293,7 +293,7 @@ class _LoginPageState extends State<LoginPage> {
                         'أعد كتابة كلمة المرور',
                         suffix: IconButton(
                           onPressed: () => setState(
-                            () => _confirmationVisible = !_confirmationVisible,
+                                () => _confirmationVisible = !_confirmationVisible,
                           ),
                           icon: Icon(
                             _confirmationVisible

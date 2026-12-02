@@ -201,7 +201,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
       ProfileState.instance.updateFromApi(user);
 
       if (!mounted) return;
-      Navigator.pushReplacementNamed(context, AppRouter.initialLocation);
+      Navigator.pushReplacementNamed(context, AppRouter.riderHome);
     } on FirebaseAuthException catch (error) {
       _showMessage(error.message ?? 'رمز التحقق غير صحيح');
     } on ApiException catch (error) {

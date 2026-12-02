@@ -123,7 +123,6 @@ class _ProfilePageState extends State<ProfilePage> {
             const SizedBox(height: 18),
             const _LogoutButton(),
             const SizedBox(height: 16),
-            const _NivexFooter(),
           ],
         );
       },
@@ -1067,42 +1066,3 @@ class _SettingsItemData {
   final bool opensContactUs;
 }
 
-class _NivexFooter extends StatelessWidget {
-  const _NivexFooter();
-
-  static final Uri _nivexUri = Uri.parse('https://nivex.com.eg');
-
-  Future<void> _openWebsite() async {
-    await launchUrl(_nivexUri, mode: LaunchMode.externalApplication);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Wrap(
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          const Text(
-            'صنع من خلال ',
-            style: TextStyle(
-              color: AppTheme.mutedText,
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          GestureDetector(
-            onTap: _openWebsite,
-            child: const Text(
-              'Nivex',
-              style: TextStyle(
-                color: AppTheme.primary,
-                fontSize: 13,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
